@@ -21,7 +21,7 @@ const pitcherByNameMap = new Map();
 let isCompareInitialized = false;
 
 // 球団・年度別メンバー表 (Yearbook) 管理変数
-let rosterYear = 2025;
+let rosterYear = 2026;
 let rosterTeam = "阪神";
 let allAvailableYears = [];
 
@@ -82,8 +82,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function loadData() {
   try {
     const [bRes, pRes] = await Promise.all([
-      fetch("data/batters.json?v=20261017_3"),
-      fetch("data/pitchers.json?v=20261017_3")
+      fetch("data/batters.json?v=20261213_1"),
+      fetch("data/pitchers.json?v=20261213_1")
     ]);
     allBatters = await bRes.json();
     allPitchers = await pRes.json();
@@ -518,7 +518,7 @@ function renderTeamRoster() {
 
   // 前年・翌年ボタンの活性制御と年度セレクト・タイトル更新
   const minYear = allAvailableYears[allAvailableYears.length - 1] || 1950;
-  const maxYear = allAvailableYears[0] || 2025;
+  const maxYear = allAvailableYears[0] || 2026;
   const prevBtn = document.getElementById("rosterPrevYearBtn");
   const nextBtn = document.getElementById("rosterNextYearBtn");
   const rosterYearSelect = document.getElementById("rosterYearSelect");

@@ -14,7 +14,7 @@ CACHE_DIR = os.path.join(BASE_DIR, "data", "cache")
 BASE_URL = "https://2689web.com"
 
 from scraper import scrape_year_data
-from metrics import safe_int, safe_float, parse_ip
+from metrics import safe_int, safe_float, parse_ip, calc_league_aggregates
 from pawa_eval import eval_batter_pawa, eval_pitcher_pawa
 
 def normalize_name(s):
@@ -23,7 +23,7 @@ def normalize_name(s):
 def resolve_team(rel_url):
     clean = rel_url.lower().strip().lstrip('/')
     m = re.search(r'([0-9]{4})[/_\-]([a-z0-9_\-]+)\.html', clean)
-    year = int(m.group(1)) if m else 2025
+    year = int(m.group(1)) if m else 2026
     slug = m.group(2) if m else clean
 
     if slug == "giants": return "巨人", "セ"
@@ -302,6 +302,23 @@ def calc_pitcher_sabermetrics(stats, lg):
         "hr9": round(hr9, 2)
     }
 
+def _build_league_entry(lg_data):
+    """リーグのチーム集計および規定投手テーブルからリーグ環境指標を算出"""
+    lg = {k: round(v, 4) for k, v in calc_league_aggregates(lg_data["team_bat"], lg_data["team_pitch"]).items()}
+    ind_pitch = lg_data.get("ind_pitch", [])
+    if len(ind_pitch) > 1:
+        headers = ind_pitch[0]["text"]
+        ip_idx = next((i for i, h in enumerate(headers) if "投回" in h or "投球回" in h), 13)
+        cg_idx = next((i for i, h in enumerate(headers) if "完投" in h), 6)
+        rows = ind_pitch[1:]
+        ips = [parse_ip(r["text"][ip_idx]) for r in rows if len(r["text"]) > ip_idx]
+        cgs = [safe_int(r["text"][cg_idx]) for r in rows if len(r["text"]) > cg_idx]
+        if ips:
+            lg["qual_avg_ip"] = round(sum(ips) / len(ips), 1)
+        if cgs:
+            lg["max_cg"] = max(cgs)
+    return lg
+
 def main():
     print(">>> 1. Loading league info & fielding cache...")
     leagues_path = os.path.join(BASE_DIR, "site", "data", "leagues.json")
@@ -315,13 +332,21 @@ def main():
         with open(fielding_cache_path, "r", encoding="utf-8") as fp:
             fielding_db = json.load(fp)
 
-    print(">>> 2. Building qualified player sets from year pages (1950-2025)...")
+    print(">>> 2. Building qualified player sets from year pages (1950-2026)...")
     qual_batters = set()
     qual_pitchers = set()
+    leagues_updated = False
 
-    for year in range(1950, 2026):
+    for year in range(1950, 2027):
         data = scrape_year_data(year)
         if not data: continue
+        if year not in leagues_map and data.get("cl"):
+            cl_lg = _build_league_entry(data["cl"])
+            pl_lg = _build_league_entry(data["pl"]) if data.get("pl") else None
+            entry = {"year": year, "cl": cl_lg, "pl": pl_lg}
+            leagues_list.append(entry)
+            leagues_map[year] = entry
+            leagues_updated = True
         for lg in ['cl', 'pl']:
             if not data.get(lg): continue
             for r in data[lg]['ind_bat'][1:]:
@@ -329,11 +354,19 @@ def main():
             for r in data[lg]['ind_pitch'][1:]:
                 qual_pitchers.add((year, normalize_name(r['text'][1])))
 
+    if leagues_updated:
+        leagues_list.sort(key=lambda x: x["year"])
+        data_leagues_path = os.path.join(BASE_DIR, "data", "processed", "leagues.json")
+        for lp in [leagues_path, data_leagues_path]:
+            with open(lp, "w", encoding="utf-8") as fp:
+                json.dump(leagues_list, fp, ensure_ascii=False, indent=2)
+        print(f"  Updated leagues.json (total {len(leagues_list)} years).")
+
     print(f"  Loaded {len(qual_batters)} qualified batter seasons, {len(qual_pitchers)} qualified pitcher seasons.")
 
     print("\n>>> 3. Collecting team pages and parsing players (PA >= 150, IP >= 30.0)...")
     all_team_urls = []
-    for year in range(1950, 2026):
+    for year in range(1950, 2027):
         year_cache = os.path.join(CACHE_DIR, f'year_{year}.html')
         if os.path.exists(year_cache):
             with open(year_cache, 'r', encoding='utf-8', errors='ignore') as fp:
@@ -347,7 +380,7 @@ def main():
                     if pname not in ['stats', 'allstar'] and not pname.isdigit():
                         all_team_urls.append(l)
     all_team_urls = list(dict.fromkeys(all_team_urls))
-    print(f"  Found {len(all_team_urls)} team pages across 76 seasons.")
+    print(f"  Found {len(all_team_urls)} team pages across 77 seasons.")
 
     raw_batters = []
     raw_pitchers = []
