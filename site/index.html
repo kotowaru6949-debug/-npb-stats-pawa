@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20261213_1">
+  <link rel="stylesheet" href="css/style.css?v=20261214_1">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -28,8 +28,9 @@
       <button class="tab-btn active" data-tab="battersTab">🏏 野手一覧・査定</button>
       <button class="tab-btn" data-tab="pitchersTab">🎯 投手一覧・査定</button>
       <button class="tab-btn" data-tab="teamRosterTab">🏟️ 球団・年度別メンバー表</button>
-      <button class="tab-btn" data-tab="scatterTab">📊 世代比較・散布図</button>
       <button class="tab-btn" data-tab="compareTab">⚖️ 選手直接比較</button>
+      <button class="tab-btn" data-tab="glossaryTab">📖 用語解説</button>
+      <button class="tab-btn" data-tab="formulasTab">🧮 計算式・査定ロジック</button>
     </nav>
   </header>
 
@@ -287,25 +288,6 @@
       </div>
     </section>
 
-    <!-- Tab 3: Scatter Plot Visualization -->
-    <section id="scatterTab" class="tab-pane">
-      <div class="chart-controls">
-        <label for="chartTypeSelect">グラフ種類:</label>
-        <select id="chartTypeSelect">
-          <option value="batter_obp_isop">野手: OBP+ (出塁傑出度) × ISO+ (長打傑出度) ★おすすめ</option>
-          <option value="batter_ops_wsb">野手: OPS+ (攻撃力) × wSB (走塁貢献)</option>
-          <option value="batter_meet_power">野手: ミート × パワー (パワプロ打撃散布図)</option>
-          <option value="batter_def_field">野手: 守備力(守備範囲/RRF) × 捕球(エラー回避/守備率) ★新指標</option>
-          <option value="pitcher_k_bb_era">投手: K%+ (奪三振傑出度) × BB%- (与四球抑止力) ★時代補正</option>
-          <option value="pitcher_fip_kbb">投手: FIP- (失点抑止力) × K-BB% (支配力)</option>
-          <option value="pitcher_ctrl_stuff">投手: コントロール × 球威 (パワプロ散布図)</option>
-        </select>
-      </div>
-      <div class="chart-wrapper">
-        <canvas id="scatterCanvas"></canvas>
-      </div>
-    </section>
-
     <!-- Tab 4: Player Direct Comparison -->
     <section id="compareTab" class="tab-pane">
       <div class="compare-selector">
@@ -326,6 +308,439 @@
       <div class="compare-chart-wrapper">
         <canvas id="compareRadarCanvas"></canvas>
       </div>
+    </section>
+
+    <!-- Tab 5: Glossary / Terminology Guide -->
+    <section id="glossaryTab" class="tab-pane">
+      <div class="doc-hero">
+        <div class="doc-hero-top">
+          <div>
+            <h2>📖 用語解説（セイバーメトリクス ＆ パワプロ査定用語集）</h2>
+            <p class="doc-lead">当サイトで使用している時代補正指標・セイバーメトリクス指標・パワプロ風査定ランクや役割バッジの意味をわかりやすく解説します。</p>
+          </div>
+          <button type="button" class="btn btn-outline doc-jump-btn" data-jump-tab="formulasTab">🧮 計算式・査定ロジックを見る</button>
+        </div>
+        <div class="doc-controls">
+          <input type="text" id="glossarySearchInput" class="doc-search-input" placeholder="🔍 用語を検索 (例: OPS+, FIP-, K-BB, スタミナ, RRF)...">
+          <div class="doc-filter-bar">
+            <button type="button" class="doc-filter-btn active" data-category="all">すべて</button>
+            <button type="button" class="doc-filter-btn" data-category="batter">🏏 打者指標</button>
+            <button type="button" class="doc-filter-btn" data-category="pitcher">🎯 投手指標</button>
+            <button type="button" class="doc-filter-btn" data-category="defense">🛡️ 守備・走塁</button>
+            <button type="button" class="doc-filter-btn" data-category="pawa">🎮 パワプロ査定・見方</button>
+          </div>
+          <span id="glossaryCount" class="count-badge">表示: 21項目</span>
+        </div>
+      </div>
+
+      <div id="glossaryGrid" class="glossary-grid">
+        <!-- 打者指標 -->
+        <article class="glossary-card" data-category="batter" data-keywords="OPS+ 打撃傑出度 時代補正 打高投低 100 平均">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">OPS+ <small>(打撃傑出度)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">その年・そのリーグの平均打撃成績を <strong>100</strong> として、打者の出塁力と長打力を合算評価した<strong>時代補正済みの総合攻撃指標</strong>です。飛ばないボール（投高打低）の時代と打高時代の打者を公平に比較できます。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 120=主力 ／ 150=タイトル級 ／ 180+=歴史的</p>
+        </article>
+
+        <article class="glossary-card" data-category="batter" data-keywords="OBP+ 出塁率傑出度 時代補正 ミート 選球眼">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">OBP+ <small>(出塁率傑出度)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">リーグ平均出塁率を <strong>100</strong> としたときの出塁能力の傑出度です。ヒットだけでなく四死球でアウトにならずに出塁する力を測り、当サイトの<strong>「ミート」査定の主軸</strong>になっています。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 115=優秀 ／ 130+=リーグ屈指の選球・安打力</p>
+        </article>
+
+        <article class="glossary-card" data-category="batter" data-keywords="ISO+ 純長打力傑出度 時代補正 パワー SLG AVG">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">ISO+ <small>(純長打力傑出度)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">長打率から打率を引いた純粋な長打力（ISO＝単打を除いた二塁打・三塁打・本塁打の稼ぎ）を、リーグ平均 <strong>100</strong> で時代補正した指標です。当サイトの<strong>「パワー」査定の主軸</strong>です。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 140=中軸級 ／ 180+=強打者 ／ 220+=スラッガーS級</p>
+        </article>
+
+        <article class="glossary-card" data-category="batter" data-keywords="塁打+四球 TB+BB 攻撃総量 量的貢献 ボリューム">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">塁打+四球 <small>(TB+BB / 攻撃総量)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">安打で稼いだ「塁打（TB）」と「四球（BB）」を足し合わせた、<strong>野手の量的貢献（ボリューム）</strong>を測る指標です。打点と違い前後の打者の運に左右されず、「1シーズンで自力でいくつベースを稼いだか」がわかります。</p>
+          <p class="glossary-benchmark">目安：200=レギュラー ／ 280+=中軸(ピンク) ／ 350+=MVP・歴史級(赤)</p>
+        </article>
+
+        <article class="glossary-card" data-category="batter" data-keywords="OPS 出塁率 長打率 総合攻撃力">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">OPS <small>(On-base Plus Slugging)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">「出塁率＋長打率」で計算される打者の標準的な総合攻撃指標です。時代補正前の生の成績であり、同じ年度内での強打者比較に適しています。</p>
+          <p class="glossary-benchmark">目安：.750=良好 ／ .850=優秀 ／ .950+=球界トップ</p>
+        </article>
+
+        <article class="glossary-card" data-category="batter" data-keywords="打率 AVG 出塁率 OBP 長打率 SLG">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">打率 / 出塁率 / 長打率</h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc"><strong>打率(AVG)</strong>は安打÷打数。<strong>出塁率(OBP)</strong>は四死球を含めた出塁割合。<strong>長打率(SLG)</strong>は1打数あたりの平均進塁数（塁打÷打数）で、単打＝1・二塁打＝2・三塁打＝3・本塁打＝4で計算します。</p>
+          <p class="glossary-benchmark">目安（現代）：打率.300 ／ 出塁率.380 ／ 長打率.500 で強打者</p>
+        </article>
+
+        <!-- 投手指標 -->
+        <article class="glossary-card" data-category="pitcher" data-keywords="FIP 守備非依存防御率 被本塁打 与四死球 奪三振">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">FIP <small>(守備非依存防御率)</small></h3>
+            <span class="glossary-badge dir-low">低いほど優秀</span>
+          </div>
+          <p class="glossary-desc">野手の守備力やヒットの運を排除し、投手が自力でコントロールできる<strong>「被本塁打・与四死球・奪三振」</strong>の3要素だけで実力を防御率スケールに換算した指標です。</p>
+          <p class="glossary-benchmark">目安：防御率と同スケール（現代なら2.50前後でエース級）</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="FIP- 時代補正FIP 失点抑止力 100 平均">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">FIP- <small>(時代補正FIP)</small></h3>
+            <span class="glossary-badge dir-low">低いほど優秀</span>
+          </div>
+          <p class="glossary-desc">その年・そのリーグの平均防御率を <strong>100</strong> としてFIPを相対化した指標です。数値が小さいほど失点抑止力が高く、異なる時代のエース同士を比較できます。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 85以下=優秀 ／ 75以下=エース級 ／ 70以下=歴史的</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="K-BB% 奪三振率 与四球率 支配力">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">K-BB% <small>(投球支配力)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">対戦打者に対する「奪三振率（K%）− 与四球率（BB%）」の差です。四球で崩れず三振でアウトを奪う能力を示し、先発・リリーフを問わず投手の質を最も端的に表します。</p>
+          <p class="glossary-benchmark">目安：10%未満=並 ／ 15%+=優秀(ピンク) ／ 20%+=圧倒的(赤)</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="K-BB 奪三振 与四球 量的貢献 ボリューム">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">K-BB <small>(奪三振 − 与四球 実数)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">年間の奪三振数から与四球数を引いた実数であり、<strong>投手の量的貢献（支配力 × イニング消化量）</strong>を測ります。リリーフは率が良くてもイニングが少ないため、フル回転した先発エースが上位に並びます。</p>
+          <p class="glossary-benchmark">目安：+50〜+80=主力先発・優秀救援 ／ +100+=エース級(ピンク)</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="K%+ 奪三振傑出度 時代補正 球威">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">K%+ <small>(奪三振傑出度・時代補正)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">リーグ平均奪三振率（K%）を <strong>100</strong> として時代補正した指標です。三振が少ない昭和の投手と、三振が増えた現代の投手を公平に比べられ、<strong>「球威」査定の主軸</strong>です。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 125+=高い奪三振力 ／ 150+=ドクターK</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="BB%- 与四球抑止傑出度 時代補正 コントロール 制球">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">BB%- <small>(与四球抑止力・時代補正)</small></h3>
+            <span class="glossary-badge dir-low">低いほど優秀</span>
+          </div>
+          <p class="glossary-desc">リーグ平均与四球率（BB%）を <strong>100</strong> としたときの四球の少なさです。低いほど制球が良く（80なら平均より2割四球が少ない）、<strong>「コントロール（制球）」査定の主軸</strong>です。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 70以下=好制球(緑) ／ 50以下=精密機械</p>
+        </article>
+
+        <article class="glossary-card" data-category="pitcher" data-keywords="HR%- 被本塁打抑止傑出度 時代補正 球威 被弾">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">HR%- <small>(被本塁打抑止力・時代補正)</small></h3>
+            <span class="glossary-badge dir-low">低いほど優秀</span>
+          </div>
+          <p class="glossary-desc">リーグ平均被本塁打率（HR%）を <strong>100</strong> として時代補正した被弾しにくさです。打高・飛びやすいボールの時代でも平均より一発を浴びなければ高く評価され、<strong>「球威」査定に加味</strong>されます。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 70以下=被弾を極めて抑える重い球(緑)</p>
+        </article>
+
+        <!-- 守備・走塁 -->
+        <article class="glossary-card" data-category="defense" data-keywords="wSB 走塁得点貢献 盗塁 盗塁死">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">wSB <small>(走塁得点貢献)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">盗塁成功による得点期待値プラス（+0.20点）と、盗塁死によるマイナス（−0.38点）を合算した<strong>純粋な盗塁得点貢献</strong>です。企図数が多くても成功率が約65.5%未満だとマイナスになります。</p>
+          <p class="glossary-benchmark">目安：0=平均 ／ +2.0以上=良走塁 ／ +5.0以上=球界屈指の韋駄天</p>
+        </article>
+
+        <article class="glossary-card" data-category="defense" data-keywords="RRF 相対レンジファクター 守備範囲 守備力 刺殺 補殺">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">RRF <small>(相対レンジファクター)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">1試合あたりのアウト関与数（刺殺＋補殺）であるRFを、<strong>同年度・同ポジションのリーグ平均を 100</strong> として相対化した指標です。外野手は左・中・右を合算して比較し、<strong>「守備力」査定の100%根拠</strong>となります。</p>
+          <p class="glossary-benchmark">目安：100=平均 ／ 110+=守備範囲が広い名手（ポジション補正なし）</p>
+        </article>
+
+        <article class="glossary-card" data-category="defense" data-keywords="FPCT 守備率 捕球 エラー回避 失策">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">FPCT <small>(守備率 / 捕球査定根拠)</small></h3>
+            <span class="glossary-badge dir-high">高いほど優秀</span>
+          </div>
+          <p class="glossary-desc">守備機会（刺殺＋補殺＋失策）のうち失策せずにアウト処理できた割合です。同年度・同ポジションの平均守備率との差分から、エラーの少なさ＝<strong>「捕球」能力</strong>を査定しています。</p>
+          <p class="glossary-benchmark">目安：ポジションごとの平均守備率を上回るほど高評価（例：遊撃.980+）</p>
+        </article>
+
+        <!-- パワプロ査定・見方 -->
+        <article class="glossary-card" data-category="pawa" data-keywords="パワプロ ランク S A B C D E F G 1〜100">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">パワプロ風ランク <small>(1〜100 / G〜S)</small></h3>
+            <span class="glossary-badge dir-neutral">8段階評価</span>
+          </div>
+          <p class="glossary-desc">セイバーメトリクス等の客観データから算出した能力値（1〜99/100）を8段階のカラーバッジで表示しています。<br>
+            <span class="badge badge-s">S</span>90+ <span class="badge badge-a">A</span>80-89 <span class="badge badge-b">B</span>70-79 <span class="badge badge-c">C</span>60-69 <span class="badge badge-d">D</span>50-59 <span class="badge badge-e">E</span>40-49 <span class="badge badge-f">F</span>20-39 <span class="badge badge-g">G</span>1-19
+          </p>
+          <p class="glossary-benchmark">目安：D(50-59)がリーグ平均〜レギュラー水準、A〜Sが球界トップクラス</p>
+        </article>
+
+        <article class="glossary-card" data-category="pawa" data-keywords="野手能力 ミート パワー 走力 守備力 捕球">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">野手5能力の査定根拠</h3>
+            <span class="glossary-badge dir-neutral">自動算出</span>
+          </div>
+          <p class="glossary-desc"><strong>ミート</strong>＝OBP+とAVG+のブレンド ／ <strong>パワー</strong>＝ISO+（純長打力傑出度） ／ <strong>走力</strong>＝盗塁・盗塁死・三塁打・併打率 ／ <strong>守備力</strong>＝RRF（守備範囲） ／ <strong>捕球</strong>＝同位置平均比の守備率。すべて年度・ポジション環境を補正済みです。</p>
+          <p class="glossary-benchmark">※指名打者(DH)は守備力25・捕球30の固定値としています</p>
+        </article>
+
+        <article class="glossary-card" data-category="pawa" data-keywords="投手能力 コントロール 制球 球威 スタミナ 時代補正">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">投手3能力の査定根拠</h3>
+            <span class="glossary-badge dir-neutral">自動算出</span>
+          </div>
+          <p class="glossary-desc"><strong>コントロール</strong>＝BB%-（与四球抑止力） ／ <strong>球威</strong>＝K%+（奪三振力）とHR%-（被弾抑止力） ／ <strong>スタミナ</strong>＝当時の規定投球回平均・最多完投数を基準とした時代補正イニング比＋先発割合ブレンドで算出します。</p>
+          <p class="glossary-benchmark">※救援投手は先発登板数に応じて35〜60点帯へ自動調整されます</p>
+        </article>
+
+        <article class="glossary-card" data-category="pawa" data-keywords="収録基準 準規定 150打席 30投球回 1950 2026">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">収録基準と「準規定」タグ</h3>
+            <span class="glossary-badge dir-neutral">データ仕様</span>
+          </div>
+          <p class="glossary-desc">1950〜2026年（全77シーズン）において、一定の出場機会がある<strong>野手（150打席以上）</strong>と<strong>投手（30投球回以上）</strong>をすべて収録しています。規定打席・規定投球回に満たない控え野手やリリーフ投手には <span class="tag-sub">準規定</span> タグが付きます。</p>
+          <p class="glossary-benchmark">上部「対象」フィルターで「規定到達者のみ」へ瞬時に切り替え可能です</p>
+        </article>
+
+        <article class="glossary-card" data-category="pawa" data-keywords="役割バッジ 主力 控え 先発柱 先発ローテ 守護神 主力救援">
+          <div class="glossary-card-header">
+            <h3 class="glossary-term">メンバー表の役割バッジ</h3>
+            <span class="glossary-badge dir-neutral">自動判定</span>
+          </div>
+          <p class="glossary-desc">「🏟️ 球団・年度別メンバー表」では出場実績から役割を自動判定します。野手は各守備枠の最多打席者を <span class="role-badge role-starter">主力</span>、他を <span class="role-badge role-bench">控え</span>。投手は <span class="role-badge role-ace">先発柱</span> <span class="role-badge role-rotation">先発ローテ</span> <span class="role-badge role-closer">守護神</span> <span class="role-badge role-relief">主力救援</span> 等に分類されます。</p>
+          <p class="glossary-benchmark">並び順プルダウンで「打席順」「OPS+順」「FIP-順」「K-BB順」等へ変更できます</p>
+        </article>
+      </div>
+      <div id="glossaryEmpty" class="doc-empty-msg" style="display:none;">条件に一致する用語が見つかりませんでした。検索ワードを変えてお試しください。</div>
+    </section>
+
+    <!-- Tab 6: Calculation Formulas & Rating Logic -->
+    <section id="formulasTab" class="tab-pane">
+      <div class="doc-hero">
+        <div class="doc-hero-top">
+          <div>
+            <h2>🧮 計算式・パワプロ査定ロジック完全解説</h2>
+            <p class="doc-lead">当サイトの全セイバーメトリクス指標およびパワプロ風能力値（1〜100）は、以下の数式によってソースデータから一貫して自動算出されています。</p>
+          </div>
+          <button type="button" class="btn btn-outline doc-jump-btn" data-jump-tab="glossaryTab">📖 用語解説に戻る</button>
+        </div>
+        <nav class="doc-toc" aria-label="計算式セクション目次">
+          <a href="#formula-league">1. リーグ環境基準値</a>
+          <a href="#formula-batter-saber">2. 野手セイバー指標</a>
+          <a href="#formula-batter-pawa">3. 野手パワプロ査定式</a>
+          <a href="#formula-pitcher-saber">4. 投手セイバー指標</a>
+          <a href="#formula-pitcher-pawa">5. 投手パワプロ査定式</a>
+          <a href="#formula-roster-rank">6. ランク表・メンバー表集計</a>
+        </nav>
+      </div>
+
+      <!-- 1. リーグ環境基準値 -->
+      <section id="formula-league" class="formula-section">
+        <h3>1. リーグ環境基準値（年度・セ／パ別）</h3>
+        <p class="formula-section-desc">すべての時代補正指標（OPS+, OBP+, ISO+, FIP-, K%+, BB%-, HR%-, スタミナ）は、その年のセ・リーグ／パ・リーグのチーム合算成績から算出した以下の基準値を分母にしています。</p>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>打撃環境（lg_AVG / lg_OBP / lg_SLG / lg_ISO）</h4>
+            <div class="formula-box">
+lg_AVG = Σ安打(H) / Σ打数(AB)<br>
+lg_OBP = (ΣH + Σ四球BB + Σ死球HBP) / (ΣAB + ΣBB + ΣHBP + Σ犠飛SF)<br>
+lg_SLG = Σ塁打(TB) / ΣAB<br>
+lg_ISO = lg_SLG − lg_AVG
+            </div>
+            <p class="formula-note">1950〜2026年の各年・両リーグごとに、チーム合計スタッツから厳密に算出しています。</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>投手環境・FIP定数・時代スタミナ基準</h4>
+            <div class="formula-box">
+lg_ERA = (Σ自責点ER × 9.0) / Σ投球回(IP)<br>
+FIP定数 C = lg_ERA − (13×ΣHR + 3×(ΣBB + ΣHBP) − 2×ΣSO) / ΣIP<br>
+lg_K%  = (ΣSO / Σ対戦打者TBF) × 100<br>
+lg_BB% = (ΣBB / ΣTBF) × 100 ／ lg_HR% = (ΣHR / ΣTBF) × 100<br>
+qual_avg_ip = 規定投球回到達者の平均投球回 ／ max_cg = 規定到達者の最多完投数
+            </div>
+            <p class="formula-note">FIP定数 C により、リーグ全体のFIP平均がリーグ平均防御率（lg_ERA）と一致するよう毎シーズン調整されます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 野手セイバー指標 -->
+      <section id="formula-batter-saber" class="formula-section">
+        <h3>2. 野手セイバーメトリクス計算式</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>時代補正 打撃傑出度（OPS+ / OBP+ / AVG+ / ISO+）</h4>
+            <div class="formula-box">
+OPS+ = 100 × ( (OBP / lg_OBP) + (SLG / lg_SLG) − 1 )<br>
+OBP+ = 100 × (OBP / lg_OBP)<br>
+AVG+ = 100 × (AVG / lg_AVG)<br>
+ISO  = SLG − AVG<br>
+ISO+ = 100 × (ISO / lg_ISO)
+            </div>
+            <p class="formula-note">いずれも <strong>100 がその年のリーグ平均</strong> です。出塁率と長打率の寄与をそれぞれリーグ平均で割ってから合算する標準的な OPS+ 定義を採用しています。</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>量的貢献・走塁・守備指標（塁打+四球 / wSB / RRF / FPCT）</h4>
+            <div class="formula-box">
+塁打+四球 = 塁打(TB) + 四球(BB)<br>
+wSB = 0.20 × 盗塁(SB) − 0.38 × 盗塁死(CS)<br>
+RF  = (刺殺(PO) + 補殺(A)) / 守備試合数(G)<br>
+RRF = (個人RF / 同年度・同ポジション平均RF) × 100<br>
+FPCT = (PO + A) / (PO + A + 失策(E))
+            </div>
+            <p class="formula-note">複数ポジションを守った年は、最も出場試合数が多いポジションを主守備位置とし、外野（左・中・右）は外野全体で平均RF・平均FPCTを算出しています。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 野手パワプロ査定式 -->
+      <section id="formula-batter-pawa" class="formula-section">
+        <h3>3. 野手パワプロ能力査定式（1〜99）</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>ミート・パワー・走力</h4>
+            <div class="formula-box">
+<strong>ミート</strong> (範囲 15〜99):<br>
+  round( 52.0 + (OBP+ − 100) × 0.55 + (AVG+ − 100) × 0.55 )<br><br>
+<strong>パワー</strong> (範囲 15〜99):<br>
+  round( 30.0 + ISO+ × 0.25 )<br><br>
+<strong>走力</strong> (範囲 18〜99):<br>
+  round( 50.0 + SB × 1.25 − CS × 0.8 + 三塁打 × 2.5 − (併打GDP / 打席PA) × 120.0 )
+            </div>
+            <p class="formula-note">ミートは出塁傑出度(OBP+)と打率傑出度(AVG+)を均等にブレンド（平均で52点）、パワーは純長打力傑出度(ISO+)から算出（平均100で55点、ISO+ 240で90点/S）します。</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>守備力（RRF）・捕球（守備率FPCT）</h4>
+            <div class="formula-box">
+<strong>守備力</strong> (範囲 15〜99 / ポジション補正なし):<br>
+  通常野手: round( 52.0 + (RRF − 100) × 2.3 )<br>
+  ※ 指名打者(DH) = 25固定 ／ 投手 = 50固定<br><br>
+<strong>捕球 / エラー回避</strong> (範囲 15〜99):<br>
+  守備詳細あり: round( 52.0 + (個人FPCT − 同年度同位置平均FPCT) × 1800.0 )<br>
+  詳細なし(フォールバック): clamp( round(55.0 − 失策E × 1.2), 20, 90 )<br>
+  ※ 指名打者(DH) = 30固定 ／ 投手 = 50固定
+            </div>
+            <p class="formula-note">守備力は1試合あたりのアウト関与（RRF）を100%根拠とし、平均RRF=100で52点(D)。捕球は同年度・同ポジションの平均守備率との差分を 1800 倍して評価します（+0.010 良ければ +18点）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 投手セイバー指標 -->
+      <section id="formula-pitcher-saber" class="formula-section">
+        <h3>4. 投手セイバーメトリクス計算式</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>守備非依存指標（FIP / FIP- / ERA-）</h4>
+            <div class="formula-box">
+FIP  = (13 × 被本塁打HR + 3 × (与四球BB + 与死球HBP) − 2 × 奪三振SO) / 投球回IP + FIP定数C<br>
+FIP- = 100 × (FIP / lg_ERA)    ※ 低いほど優秀 (100 = 平均)<br>
+ERA- = 100 × (防御率ERA / lg_ERA)
+            </div>
+            <p class="formula-note">被本塁打・四死球・奪三振の係数（13, 3, -2）で失点への影響を数値化し、時代ごとの平均防御率で割ることで世代横断比較を可能にしています。</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>奪三振・制球・被弾・支配力指標</h4>
+            <div class="formula-box">
+K%  = (SO / 対戦打者TBF) × 100 ／ BB% = (BB / TBF) × 100 ／ HR% = (HR / TBF) × 100<br>
+K-BB% = K% − BB%<br>
+K-BB  = SO − BB<br>
+K%+   = 100 × (K% / lg_K%)      ※ 高いほど優秀<br>
+BB%-  = 100 × (BB% / lg_BB%)    ※ 低いほど優秀<br>
+HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
+            </div>
+            <p class="formula-note">打者数(TBF)を分母にすることでイニングあたりの走者の多寡に左右されない純粋な確率を算出し、各リーグ平均で割って時代補正しています。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 投手パワプロ査定式 -->
+      <section id="formula-pitcher-pawa" class="formula-section">
+        <h3>5. 投手パワプロ能力査定式（1〜99）</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>コントロール（制球）・球威（奪三振＆被弾抑止）</h4>
+            <div class="formula-box">
+<strong>コントロール</strong> (範囲 15〜99):<br>
+  round( 96.0 − BB%- × 0.38 )<br>
+  ※ 平均(BB%-=100)で約58点(D)、BB%-=42以下で80+(A)<br><br>
+<strong>球威 / キレ</strong> (範囲 15〜99):<br>
+  round( 30.0 + K%+ × 0.32 − (HR%- − 100) × 0.12 )<br>
+  ※ 平均(100/100)で約62点(C)、K%+ 150以上で80+(A)級
+            </div>
+            <p class="formula-note">制球は与四球の少なさ（BB%-）、球威は三振奪取力（K%+）を主軸に、平均より被本塁打が少なければ加点・多ければ減点する時代補正査定です。</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>スタミナ（完全時代補正 ＆ 先発・救援ブレンド）</h4>
+            <div class="formula-box">
+先発スコア = 40.0 + (IP / qual_avg_ip) × 40.0 + min( (完投CG / max_cg) × 10.0, 10.0 )<br>
+救援スコア = min( 30.0 + IP × 0.28, 60.0 )<br>
+先発重み w = clamp( (先発登板GS − 2) / 8.0, 0.0, 1.0 )<br>
+<strong>スタミナ</strong> (範囲 25〜99) = round( 先発スコア × w + 救援スコア × (1 − w) )
+            </div>
+            <p class="formula-note">先発（GS ≥ 10）は「当時の規定平均投球回比」と「最多完投数比」で評価するため、300イニング時代の昭和の大投手と現代の160イニング投手が同じ基準で公平に評価されます。救援（GS ≤ 2）は救援専用式（30〜60点帯）で査定します。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ランク換算表・メンバー表ロジック -->
+      <section id="formula-roster-rank" class="formula-section">
+        <h3>6. パワプロ風ランク換算表 ＆ メンバー表の自動判定</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>能力スコア → G〜S ランク換算表</h4>
+            <table class="rank-table">
+              <thead>
+                <tr><th>ランク</th><th>能力値範囲</th><th>評価イメージ</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="badge badge-s">S</span></td><td>90 〜 100</td><td>球史に残る・リーグ圧倒的水準</td></tr>
+                <tr><td><span class="badge badge-a">A</span></td><td>80 〜 89</td><td>球界トップクラス・タイトル争い級</td></tr>
+                <tr><td><span class="badge badge-b">B</span></td><td>70 〜 79</td><td>主力・オールスター級</td></tr>
+                <tr><td><span class="badge badge-c">C</span></td><td>60 〜 69</td><td>平均以上・優秀なレギュラー／ローテ</td></tr>
+                <tr><td><span class="badge badge-d">D</span></td><td>50 〜 59</td><td>リーグ平均前後</td></tr>
+                <tr><td><span class="badge badge-e">E</span></td><td>40 〜 49</td><td>やや平均未満・一軍控え級</td></tr>
+                <tr><td><span class="badge badge-f">F</span></td><td>20 〜 39</td><td>苦手・専門外</td></tr>
+                <tr><td><span class="badge badge-g">G</span></td><td>1 〜 19</td><td>極端に低い</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-card">
+            <h4>メンバー表の集計・自動分類ルール</h4>
+            <div class="formula-box">
+<strong>チーム戦力サマリー（加重平均）</strong>:<br>
+  打線加重OPS+   = Σ(OPS+ × 打席PA) / ΣPA<br>
+  投手加重FIP-   = Σ(FIP- × 投球回IP) / ΣIP<br>
+  投手加重K-BB%  = Σ(K-BB% × IP) / ΣIP<br><br>
+<strong>主力スタメン判定</strong>: PA降順で各枠(捕1/一1/二1/三1/遊1/外3/指1)の最多PA(200PA+)を「主力」認定<br>
+<strong>先発／救援判定</strong>: GS ≥ 6 または GS/G ≥ 0.35 を先発陣、それ以外をリリーフ陣に分類
+            </div>
+            <p class="formula-note">先発最多IP（100回+）を「先発柱」、規定到達または90回+・15先発+を「先発ローテ」、チーム最多S（5S+）または15S+を「守護神」、40登板+・12H+・5S+を「主力救援」と判定しています。</p>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- Player Career Trend Modal -->
@@ -362,6 +777,6 @@
     <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(守備率 100%) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20261213_1"></script>
+  <script src="js/app.js?v=20261214_1"></script>
 </body>
 </html>

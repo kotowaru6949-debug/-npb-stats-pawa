@@ -366,31 +366,6 @@ th:nth-child(1), th:nth-child(2), th:nth-child(3), th:nth-child(4) {
   display: block;
 }
 
-/* Scatter Plot */
-.chart-controls {
-  margin-bottom: 1rem;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.chart-controls select {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  font-size: 0.95rem;
-}
-
-.chart-wrapper {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.5rem;
-  height: 600px;
-}
-
 /* Compare View */
 .compare-selector {
   display: grid;
@@ -1197,24 +1172,7 @@ th:nth-child(1), th:nth-child(2), th:nth-child(3), th:nth-child(4) {
     font-size: 0.78rem;
   }
 
-  /* 散布図・選手比較・モーダルのスマホ対応 */
-  .chart-controls {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.4rem;
-  }
-
-  .chart-controls select {
-    width: 100%;
-    font-size: 0.82rem;
-    padding: 0.45rem;
-  }
-
-  .chart-wrapper {
-    height: 360px;
-    padding: 0.65rem;
-  }
-
+  /* 選手比較・モーダルのスマホ対応 */
   .compare-selector {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -1258,6 +1216,378 @@ th:nth-child(1), th:nth-child(2), th:nth-child(3), th:nth-child(4) {
     padding: 0.5rem;
     margin-bottom: 1rem;
   }
+
+  /* 用語解説・計算式ページのスマホ最適化 */
+  .doc-hero {
+    padding: 0.9rem;
+  }
+
+  .doc-hero-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .doc-hero-top h2 {
+    font-size: 1.1rem;
+  }
+
+  .doc-jump-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .doc-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .doc-search-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .doc-filter-bar {
+    gap: 0.35rem;
+  }
+
+  .doc-filter-btn {
+    font-size: 0.76rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .glossary-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .glossary-card {
+    padding: 0.9rem;
+  }
+
+  .doc-toc {
+    gap: 0.35rem;
+  }
+
+  .doc-toc a {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .formula-section {
+    padding: 0.9rem;
+    scroll-margin-top: 95px;
+  }
+
+  .formula-section h3 {
+    font-size: 1rem;
+  }
+
+  .formula-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .formula-box {
+    font-size: 0.74rem;
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+/* =========================================
+   Glossary & Calculation Formulas Pages
+========================================= */
+.doc-hero {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.doc-hero-top h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.doc-lead {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.doc-jump-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.doc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.doc-search-input {
+  flex: 1;
+  min-width: 240px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.doc-search-input:focus {
+  border-color: var(--accent);
+}
+
+.doc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.doc-filter-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.doc-filter-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.doc-filter-btn.active {
+  background: var(--accent);
+  color: #0f172a;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.glossary-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.glossary-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+
+.glossary-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.glossary-term {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.glossary-term small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.glossary-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dir-high {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.dir-low {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.dir-neutral {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.glossary-desc {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.glossary-benchmark {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.doc-empty-msg {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+/* Formulas Page */
+.doc-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.doc-toc a {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.doc-toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.formula-section {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.15rem;
+  scroll-margin-top: 130px;
+}
+
+.formula-section h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.formula-section-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1rem;
+}
+
+.formula-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.formula-card h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.formula-box {
+  background: #0b1220;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.8rem 0.95rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.formula-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.rank-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.rank-table th,
+.rank-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left !important;
+}
+
+.rank-table th {
+  position: static;
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-muted);
 }
 
 

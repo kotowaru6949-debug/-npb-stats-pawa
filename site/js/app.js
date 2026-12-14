@@ -3,7 +3,6 @@ let allPitchers = [];
 let currentTab = "battersTab";
 let sortKey = "ops_plus";
 let sortOrder = "desc";
-let scatterChart = null;
 let radarChart = null;
 
 // ページネーション・仮想スクロール管理
@@ -73,6 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupSorting();
   setupTableInteractions();
   setupRosterControls();
+  setupDocPages();
   setupCsvDownload();
   setupPlayerModal();
   await loadData();
@@ -181,7 +181,8 @@ function setupTabs() {
       const filterPanel = document.querySelector(".filter-panel");
       const posFilterGroup = document.getElementById("posFilterGroup");
       if (filterPanel) {
-        filterPanel.style.display = (currentTab === "teamRosterTab" || currentTab === "compareTab") ? "none" : "block";
+        const hideFilterTabs = ["teamRosterTab", "compareTab", "glossaryTab", "formulasTab"];
+        filterPanel.style.display = hideFilterTabs.includes(currentTab) ? "none" : "block";
       }
       if (currentTab === "battersTab") {
         posFilterGroup.style.display = "flex";
@@ -220,11 +221,6 @@ function setupFilters() {
   const searchInput = document.getElementById("searchQuery");
   if (searchInput) {
     searchInput.addEventListener("input", debounce(() => renderCurrentTab(), 150));
-  }
-
-  const chartSelect = document.getElementById("chartTypeSelect");
-  if (chartSelect) {
-    chartSelect.addEventListener("change", () => renderScatterChart());
   }
 
   const compA = document.getElementById("compareSelectA");
@@ -464,8 +460,6 @@ function renderCurrentTab() {
     renderPitchers();
   } else if (currentTab === "teamRosterTab") {
     renderTeamRoster();
-  } else if (currentTab === "scatterTab") {
-    renderScatterChart();
   } else if (currentTab === "compareTab") {
     if (!isCompareInitialized) {
       initCompareSelects();
@@ -931,159 +925,77 @@ function appendMorePitchers() {
   }
 }
 
-// 散布図描画（最大800点サンプリング＆高速描画）
-function renderScatterChart() {
-  const chartType = document.getElementById("chartTypeSelect").value;
-  const ctx = document.getElementById("scatterCanvas").getContext("2d");
-  const MAX_SCATTER_POINTS = 800;
+// 用語解説・計算式ページの検索、絞り込み、タブジャンプ設定
+function setupDocPages() {
+  const searchInput = document.getElementById("glossarySearchInput");
+  const filterBtns = document.querySelectorAll(".doc-filter-btn");
+  const cards = document.querySelectorAll(".glossary-card");
+  const countEl = document.getElementById("glossaryCount");
+  const emptyEl = document.getElementById("glossaryEmpty");
 
-  let points = [];
-  let xLabel = "";
-  let yLabel = "";
-  let chartTitle = "";
-  let totalMatched = 0;
+  let activeCategory = "all";
 
-  const capList = (list, isBatter) => {
-    totalMatched = list.length;
-    if (list.length <= MAX_SCATTER_POINTS) return list;
-    const copy = list.slice();
-    if (isBatter) {
-      copy.sort((a, b) => b.ops_plus - a.ops_plus);
-    } else {
-      copy.sort((a, b) => a.fip_minus - b.fip_minus);
-    }
-    return copy.slice(0, MAX_SCATTER_POINTS);
+  const applyGlossaryFilter = () => {
+    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    const qNoSpace = q.replace(/[\s\u3000]+/g, "");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const cat = card.dataset.category || "";
+      const catOk = activeCategory === "all" || cat === activeCategory;
+      let textOk = true;
+      if (q) {
+        const hay = ((card.dataset.keywords || "") + " " + card.textContent).toLowerCase();
+        const hayNoSpace = hay.replace(/[\s\u3000]+/g, "");
+        textOk = hay.includes(q) || hayNoSpace.includes(qNoSpace);
+      }
+      const show = catOk && textOk;
+      card.style.display = show ? "" : "none";
+      if (show) visibleCount++;
+    });
+
+    if (countEl) countEl.textContent = `表示: ${visibleCount}項目`;
+    if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
   };
 
-  if (chartType === "batter_obp_isop") {
-    const list = capList(getFilteredData(allBatters, true), true);
-    xLabel = "OBP+ (出塁率傑出度 / 100=平均)";
-    yLabel = "ISO+ (純長打力傑出度 / 100=平均)";
-    chartTitle = "野手: OBP+ (出塁力) × ISO+ (純長打力)";
-    points = list.map(b => ({
-      x: b.obp_plus || 100,
-      y: b.isop_plus || 100,
-      name: `[${b.year} ${b.team}] ${b.name}`,
-      detail: `出塁率.${b.obp.toFixed(3)} HR:${b.hr} OBP+:${(b.obp_plus||100).toFixed(1)} ISO+:${(b.isop_plus||100).toFixed(1)}`
-    }));
-  } else if (chartType === "batter_ops_wsb") {
-    const list = capList(getFilteredData(allBatters, true), true);
-    xLabel = "wSB (走塁得点貢献)";
-    yLabel = "OPS+ (打撃傑出度 / 100=平均)";
-    chartTitle = "野手: OPS+ × wSB (攻撃力 & 走塁力)";
-    points = list.map(b => ({
-      x: b.wsb,
-      y: b.ops_plus,
-      name: `[${b.year} ${b.team}] ${b.name}`,
-      detail: `打率.${b.avg.toFixed(3)} HR:${b.hr} 盗塁:${b.sb} OPS+:${b.ops_plus}`
-    }));
-  } else if (chartType === "batter_meet_power") {
-    const list = capList(getFilteredData(allBatters, true), true);
-    xLabel = "ミート能力 (1〜100)";
-    yLabel = "パワー能力 (1〜100)";
-    chartTitle = "野手: ミート × パワー (パワプロ打撃散布図)";
-    points = list.map(b => ({
-      x: b.meet,
-      y: b.power,
-      name: `[${b.year} ${b.team}] ${b.name}`,
-      detail: `ミート:${b.meet}(${b.meet_rank}) パワー:${b.power}(${b.power_rank}) HR:${b.hr}`
-    }));
-  } else if (chartType === "batter_def_field") {
-    const list = capList(getFilteredData(allBatters, true), true);
-    xLabel = "守備力 (RRF 守備範囲 / 1〜100)";
-    yLabel = "捕球 (エラー回避・守備率 / 1〜100)";
-    chartTitle = "野手: 守備力 (守備範囲) × 捕球 (エラー回避)";
-    points = list.map(b => ({
-      x: b.defense,
-      y: b.fielding,
-      name: `[${b.year} ${b.team}] ${b.name} (${b.primary_pos})`,
-      detail: `守備力:${b.defense}(${b.defense_rank}) 捕球:${b.fielding}(${b.fielding_rank}) RRF:${b.rrf}% 守備率:${b.fpct}`
-    }));
-  } else if (chartType === "pitcher_k_bb_era") {
-    const list = capList(getFilteredData(allPitchers, false), false);
-    xLabel = "K%+ (奪三振傑出度 / 100=平均・高いほど優秀)";
-    yLabel = "BB%- (与四球抑止力 / 100=平均・低いほど優秀)";
-    chartTitle = "投手: K%+ (奪三振力) × BB%- (制球力) 【時代補正】";
-    points = list.map(p => ({
-      x: p.k_pct_plus || 100,
-      y: p.bb_pct_minus || 100,
-      name: `[${p.year} ${p.team}] ${p.name}`,
-      detail: `K%+:${(p.k_pct_plus||100).toFixed(1)} BB%-:${(p.bb_pct_minus||100).toFixed(1)} HR%-:${(p.hr_pct_minus||100).toFixed(1)} 防御率:${p.era}`
-    }));
-  } else if (chartType === "pitcher_fip_kbb") {
-    const list = capList(getFilteredData(allPitchers, false), false);
-    xLabel = "K-BB% (奪三振率 - 与四球率 / 支配力)";
-    yLabel = "FIP- (時代補正FIP / 100=平均・低いほど優秀)";
-    chartTitle = "投手: FIP- × K-BB% (最強支配力マトリクス)";
-    points = list.map(p => ({
-      x: p.k_bb_pct,
-      y: p.fip_minus,
-      name: `[${p.year} ${p.team}] ${p.name}`,
-      detail: `FIP-:${p.fip_minus} K-BB%:${p.k_bb_pct}% 防御率:${p.era} 奪三振:${p.so}`
-    }));
-  } else if (chartType === "pitcher_ctrl_stuff") {
-    const list = capList(getFilteredData(allPitchers, false), false);
-    xLabel = "コントロール能力 (1〜100)";
-    yLabel = "球威/キレ能力 (1〜100)";
-    chartTitle = "投手: コントロール × 球威 (パワプロ散布図)";
-    points = list.map(p => ({
-      x: p.control,
-      y: p.stuff,
-      name: `[${p.year} ${p.team}] ${p.name}`,
-      detail: `制球:${p.control}(${p.control_rank}) 球威:${p.stuff}(${p.stuff_rank}) K-BB:${p.k_bb}`
-    }));
+  if (searchInput) {
+    searchInput.addEventListener("input", debounce(applyGlossaryFilter, 120));
   }
 
-  if (totalMatched > MAX_SCATTER_POINTS) {
-    chartTitle += ` (上位${MAX_SCATTER_POINTS}名を表示中 / 該当${totalMatched.toLocaleString()}名)`;
-  } else {
-    chartTitle += ` (${totalMatched.toLocaleString()}名)`;
-  }
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category || "all";
+      applyGlossaryFilter();
+    });
+  });
 
-  if (scatterChart) {
-    scatterChart.destroy();
-  }
-
-  scatterChart = new Chart(ctx, {
-    type: "scatter",
-    data: {
-      datasets: [{
-        label: chartTitle,
-        data: points,
-        backgroundColor: "rgba(56, 189, 248, 0.7)",
-        borderColor: "#38bdf8",
-        pointRadius: points.length > 300 ? 4 : 6,
-        pointHoverRadius: 8
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: points.length > 250 ? false : { duration: 300 },
-      plugins: {
-        legend: { labels: { color: "#f8fafc", font: { size: 13 } } },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const p = ctx.raw;
-              return [`${p.name}`, `${xLabel}: ${p.x}`, `${yLabel}: ${p.y}`, `${p.detail}`];
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          title: { display: true, text: xLabel, color: "#94a3b8" },
-          grid: { color: "#334155" },
-          ticks: { color: "#cbd5e1" }
-        },
-        y: {
-          title: { display: true, text: yLabel, color: "#94a3b8" },
-          grid: { color: "#334155" },
-          ticks: { color: "#cbd5e1" }
-        }
+  // タブ間ジャンプボタン（用語解説 ↔ 計算式・査定ロジック）
+  document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetTab = btn.dataset.jumpTab;
+      const tabBtn = document.querySelector(`.tab-btn[data-tab="${targetTab}"]`);
+      if (tabBtn) {
+        tabBtn.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-    }
+    });
+  });
+
+  // 計算式ページ内の目次アンカースクロール（固定ヘッダーに隠れないようオフセット調整）
+  document.querySelectorAll('.doc-toc a[href^="#"]').forEach(link => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        const header = document.querySelector(".header");
+        const offset = (header ? header.offsetHeight : 110) + 14;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    });
   });
 }
 
@@ -1249,7 +1161,7 @@ function renderCompareRadar(a, b) {
 function setupCsvDownload() {
   const btn = document.getElementById("downloadCsvBtn");
   btn.addEventListener("click", () => {
-    const isBatter = currentTab === "battersTab" || currentTab === "scatterTab";
+    const isBatter = currentTab !== "pitchersTab";
     const data = isBatter ? getFilteredData(allBatters, true) : getFilteredData(allPitchers, false);
     if (!data.length) return;
 
