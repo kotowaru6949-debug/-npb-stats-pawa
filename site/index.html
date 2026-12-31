@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20261231_3">
+  <link rel="stylesheet" href="css/style.css?v=20270101_1">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -28,6 +28,7 @@
       <button class="tab-btn active" data-tab="battersTab">🏏 野手一覧・査定</button>
       <button class="tab-btn" data-tab="pitchersTab">🎯 投手一覧・査定</button>
       <button class="tab-btn" data-tab="teamRosterTab">🏟️ 球団・年度別メンバー表</button>
+      <button class="tab-btn" data-tab="careerTab">🏆 通算成績・歴代ランキング</button>
       <button class="tab-btn" data-tab="compareTab">⚖️ 選手直接比較</button>
       <button class="tab-btn" data-tab="glossaryTab">📖 用語解説</button>
       <button class="tab-btn" data-tab="formulasTab">🧮 計算式・査定ロジック</button>
@@ -306,6 +307,151 @@
             </thead>
             <tbody id="rosterPitchersBody"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Career Rankings -->
+    <section id="careerTab" class="tab-pane">
+      <div class="career-controls">
+        <div class="career-top-row">
+          <div class="career-type-toggle">
+            <button type="button" id="careerTypeBatter" class="career-type-btn active">🏏 野手通算</button>
+            <button type="button" id="careerTypePitcher" class="career-type-btn">🎯 投手通算</button>
+          </div>
+          <span id="careerCount" class="count-badge">表示: 0名</span>
+        </div>
+        <div class="career-filter-row">
+          <div class="filter-group">
+            <label for="careerDecadeFilter">生まれ年代</label>
+            <select id="careerDecadeFilter">
+              <option value="all">全年代</option>
+              <option value="2000">2000年代〜生</option>
+              <option value="1990">1990年代生</option>
+              <option value="1980">1980年代生</option>
+              <option value="1970">1970年代生</option>
+              <option value="1960">1960年代生</option>
+              <option value="1950">1950年代生</option>
+              <option value="1940_pre">1940年代以前生</option>
+            </select>
+          </div>
+          <div class="filter-group" id="careerPosFilterGroup">
+            <label for="careerPosFilter">守備位置</label>
+            <select id="careerPosFilter">
+              <option value="all">全ポジション</option>
+              <option value="捕">捕手 (C)</option>
+              <option value="一">一塁手 (1B)</option>
+              <option value="二">二塁手 (2B)</option>
+              <option value="三">三塁手 (3B)</option>
+              <option value="遊">遊撃手 (SS)</option>
+              <option value="外">外野手 (OF)</option>
+              <option value="指">指名打者 (DH)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="careerHandFilter">投打</label>
+            <select id="careerHandFilter">
+              <option value="all">すべて</option>
+              <option value="右投右打">右投右打</option>
+              <option value="右投左打">右投左打</option>
+              <option value="右投両打">右投両打</option>
+              <option value="左投左打">左投左打</option>
+              <option value="左投右打">左投右打</option>
+              <option value="左投両打">左投両打</option>
+              <option value="throw_R">右投 (すべて)</option>
+              <option value="throw_L">左投 (すべて)</option>
+              <option value="bat_R">右打 (すべて)</option>
+              <option value="bat_L">左打 (すべて)</option>
+              <option value="bat_S">両打 (すべて)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="careerMinFilter">最低出場基準</label>
+            <select id="careerMinFilter">
+              <option value="0">すべて</option>
+              <option value="1000">1,000打席以上</option>
+              <option value="3000">3,000打席以上</option>
+              <option value="5000">5,000打席以上</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="careerSearchQuery">選手名・球団・生年検索</label>
+            <input type="text" id="careerSearchQuery" placeholder="例: 王, 落合, 坂本, 1994, 阪神...">
+          </div>
+        </div>
+        <p class="career-summary-note">※ 通算実数は2689web.comの<strong>NPB国内通算公式値</strong>（150打席/30回未満の年度や戦前分を含む）。加重OPS+/FIP-・通算パワプロ能力値は集計対象年度（1950〜2026年 / 150打席・30回以上）の出場量加重平均です。選手名クリックで通算サマリー＆推移グラフを表示します。</p>
+      </div>
+
+      <div id="careerBattersWrap">
+        <div class="table-container" id="careerBattersTableContainer">
+          <table id="careerBattersTable">
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th data-career-sort="name">選手名 ⬍</th>
+                <th data-career-sort="birth_date">生年月日 ⬍</th>
+                <th data-career-sort="hand">投打 ⬍</th>
+                <th data-career-sort="primary_pos">守備 ⬍</th>
+                <th data-career-sort="seasons">実働 ⬍</th>
+                <th data-career-sort="g">試合 ⬍</th>
+                <th data-career-sort="pa">打席 ⬍</th>
+                <th data-career-sort="h" class="highlight-th">安打 ⬍</th>
+                <th data-career-sort="hr" class="highlight-th">本塁打 ⬍</th>
+                <th data-career-sort="rbi">打点 ⬍</th>
+                <th data-career-sort="sb">盗塁 ⬍</th>
+                <th data-career-sort="tb_bb" class="highlight-th">塁打+四球 ⬍</th>
+                <th data-career-sort="avg">打率 ⬍</th>
+                <th data-career-sort="ops">OPS ⬍</th>
+                <th data-career-sort="ops_plus" class="highlight-th">加重OPS+ ⬍</th>
+                <th data-career-sort="peak_ops_plus">最高OPS+ ⬍</th>
+                <th data-career-sort="meet">通算ミート ⬍</th>
+                <th data-career-sort="power">通算パワー ⬍</th>
+                <th data-career-sort="speed">通算走力 ⬍</th>
+                <th data-career-sort="defense">通算守備 ⬍</th>
+                <th data-career-sort="fielding">通算捕球 ⬍</th>
+              </tr>
+            </thead>
+            <tbody id="careerBattersBody"></tbody>
+          </table>
+          <div id="careerBattersLoadMoreWrap" class="load-more-wrap" style="display:none;">
+            <button id="careerBattersLoadMoreBtn" class="btn-secondary">さらに200件を表示</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="careerPitchersWrap" style="display:none;">
+        <div class="table-container" id="careerPitchersTableContainer">
+          <table id="careerPitchersTable">
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th data-career-sort="name">選手名 ⬍</th>
+                <th data-career-sort="birth_date">生年月日 ⬍</th>
+                <th data-career-sort="hand">投打 ⬍</th>
+                <th data-career-sort="seasons">実働 ⬍</th>
+                <th data-career-sort="g">登板 ⬍</th>
+                <th data-career-sort="w" class="highlight-th">勝 ⬍</th>
+                <th data-career-sort="l">敗 ⬍</th>
+                <th data-career-sort="sv">S ⬍</th>
+                <th data-career-sort="hld">H ⬍</th>
+                <th data-career-sort="ip">投球回 ⬍</th>
+                <th data-career-sort="so" class="highlight-th">奪三振 ⬍</th>
+                <th data-career-sort="bb">与四球 ⬍</th>
+                <th data-career-sort="era">防御率 ⬍</th>
+                <th data-career-sort="fip_minus" class="highlight-th">加重FIP- ⬍</th>
+                <th data-career-sort="peak_fip_minus">最高FIP- ⬍</th>
+                <th data-career-sort="k_bb_pct" class="highlight-th">加重K-BB% ⬍</th>
+                <th data-career-sort="k_bb">通算K-BB ⬍</th>
+                <th data-career-sort="control">通算制球 ⬍</th>
+                <th data-career-sort="stuff">通算球威 ⬍</th>
+                <th data-career-sort="stamina">通算スタミナ ⬍</th>
+              </tr>
+            </thead>
+            <tbody id="careerPitchersBody"></tbody>
+          </table>
+          <div id="careerPitchersLoadMoreWrap" class="load-more-wrap" style="display:none;">
+            <button id="careerPitchersLoadMoreBtn" class="btn-secondary">さらに200件を表示</button>
+          </div>
         </div>
       </div>
     </section>
@@ -785,9 +931,11 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
           <button id="modalCloseBtn" class="modal-close">&times;</button>
         </div>
         <div class="modal-body">
+          <div id="modalCareerSummary" class="career-summary-section"></div>
           <div class="modal-chart-tabs">
             <button id="modalChartTabPawa" class="modal-tab-btn active">🎮 パワプロ能力推移</button>
             <button id="modalChartTabSaber" class="modal-tab-btn">📈 セイバー指標推移</button>
+            <button id="modalChartTabCum" class="modal-tab-btn">📊 累積成績推移</button>
           </div>
           <div class="modal-chart-wrapper">
             <canvas id="playerTrendCanvas"></canvas>
@@ -808,6 +956,6 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
     <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(相対エラー率 ERR-) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20261231_3"></script>
+  <script src="js/app.js?v=20270101_1"></script>
 </body>
 </html>

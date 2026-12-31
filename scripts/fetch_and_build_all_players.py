@@ -338,6 +338,12 @@ def main():
         with open(hand_cache_path, "r", encoding="utf-8") as fp:
             handedness_db = json.load(fp)
 
+    profiles_cache_path = os.path.join(BASE_DIR, "data", "player_profiles_cache.json")
+    profiles_db = {}
+    if os.path.exists(profiles_cache_path):
+        with open(profiles_cache_path, "r", encoding="utf-8") as fp:
+            profiles_db = json.load(fp)
+
     print(">>> 2. Building qualified player sets from year pages (1950-2026)...")
     qual_batters = set()
     qual_pitchers = set()
@@ -526,6 +532,7 @@ def main():
         final_batters.append({
             "year": year, "league": b["league"], "team": b["team"], "name": name,
             "hand": handedness_db.get(u, ""),
+            "birth_date": profiles_db.get(u, {}).get("birth_date", ""),
             "is_qual": is_qual,
             **metrics, **pawa,
             "player_url": b["player_url"]
@@ -550,6 +557,7 @@ def main():
         final_pitchers.append({
             "year": year, "league": p["league"], "team": p["team"], "name": name,
             "hand": handedness_db.get(pu, ""),
+            "birth_date": profiles_db.get(pu, {}).get("birth_date", ""),
             "is_qual": is_qual,
             **metrics, **pawa,
             "player_url": p["player_url"]
