@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20261214_1">
+  <link rel="stylesheet" href="css/style.css?v=20261231_1">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -498,7 +498,7 @@
             <h3 class="glossary-term">野手5能力の査定根拠</h3>
             <span class="glossary-badge dir-neutral">自動算出</span>
           </div>
-          <p class="glossary-desc"><strong>ミート</strong>＝OBP+とAVG+のブレンド ／ <strong>パワー</strong>＝ISO+（純長打力傑出度） ／ <strong>走力</strong>＝盗塁・盗塁死・三塁打・併打率 ／ <strong>守備力</strong>＝RRF（守備範囲） ／ <strong>捕球</strong>＝同位置平均比の守備率。すべて年度・ポジション環境を補正済みです。</p>
+          <p class="glossary-desc"><strong>ミート</strong>＝OBP+とAVG+のブレンド ／ <strong>パワー</strong>＝ISO+（純長打力傑出度） ／ <strong>走力</strong>＝時代補正した盗塁・三塁打ペース、併打回避、盗塁成功率 ／ <strong>守備力</strong>＝RRF（守備範囲） ／ <strong>捕球</strong>＝同位置平均比の守備率。すべて年度・ポジション環境を補正済みです。</p>
           <p class="glossary-benchmark">※指名打者(DH)は守備力25・捕球30の固定値としています</p>
         </article>
 
@@ -558,12 +558,15 @@
         <p class="formula-section-desc">すべての時代補正指標（OPS+, OBP+, ISO+, FIP-, K%+, BB%-, HR%-, スタミナ）は、その年のセ・リーグ／パ・リーグのチーム合算成績から算出した以下の基準値を分母にしています。</p>
         <div class="formula-grid">
           <div class="formula-card">
-            <h4>打撃環境（lg_AVG / lg_OBP / lg_SLG / lg_ISO）</h4>
+            <h4>打撃・走塁環境（lg_AVG / lg_OBP / lg_SLG / lg_ISO / lg_sb_rate 等）</h4>
             <div class="formula-box">
 lg_AVG = Σ安打(H) / Σ打数(AB)<br>
 lg_OBP = (ΣH + Σ四球BB + Σ死球HBP) / (ΣAB + ΣBB + ΣHBP + Σ犠飛SF)<br>
-lg_SLG = Σ塁打(TB) / ΣAB<br>
-lg_ISO = lg_SLG − lg_AVG
+lg_SLG = Σ塁打(TB) / ΣAB ／ lg_ISO = lg_SLG − lg_AVG<br>
+lg_sb_rate  = (Σ盗塁SB / Σ打席PA) × 100<br>
+lg_3b_rate  = (Σ三塁打3B / ΣPA) × 100<br>
+lg_gdp_rate = (Σ併打GDP / ΣPA) × 100<br>
+lg_sb_succ  = (ΣSB / (ΣSB + Σ盗塁死CS)) × 100
             </div>
             <p class="formula-note">1950〜2026年の各年・両リーグごとに、チーム合計スタッツから厳密に算出しています。</p>
           </div>
@@ -623,10 +626,14 @@ FPCT = (PO + A) / (PO + A + 失策(E))
   round( 52.0 + (OBP+ − 100) × 0.55 + (AVG+ − 100) × 0.55 )<br><br>
 <strong>パワー</strong> (範囲 15〜99):<br>
   round( 30.0 + ISO+ × 0.25 )<br><br>
-<strong>走力</strong> (範囲 18〜99):<br>
-  round( 50.0 + SB × 1.25 − CS × 0.8 + 三塁打 × 2.5 − (併打GDP / 打席PA) × 120.0 )
+<strong>走力</strong> (範囲 18〜99 / 完全時代補正 ＆ 小サンプル平滑化):<br>
+  SB+  = 100 × ((SB + lg_sb_rate×1.0) / (PA + 100) × 100) / lg_sb_rate<br>
+  3B+  = 100 × ((3B + lg_3b_rate×2.5) / (PA + 250) × 100) / lg_3b_rate<br>
+  GDP- = 100 × ((GDP + lg_gdp_rate×2.0) / (PA + 200) × 100) / lg_gdp_rate<br>
+  成功率補正 = ((個人SB% − lg_sb_succ) / 100) × min(企図数, 25) × 0.45 ※企図5+時<br>
+  round( 54.0 + (SB+ − 100)×0.13 + (min(3B+,300) − 100)×0.065 − (min(GDP-,250) − 100)×0.10 + 成功率補正 )
             </div>
-            <p class="formula-note">ミートは出塁傑出度(OBP+)と打率傑出度(AVG+)を均等にブレンド（平均で52点）、パワーは純長打力傑出度(ISO+)から算出（平均100で55点、ISO+ 240で90点/S）します。</p>
+            <p class="formula-note">ミートはOBP+とAVG+の均等ブレンド、パワーはISO+で算出。走力は時代ごとの盗塁・三塁打・併打環境を100=平均で相対化し、ダミー打席（100 / 250 / 200）で少打席の偶然の暴走を抑えつつ、盗塁成功率の良否（係数0.45）を加減点します。</p>
           </div>
 
           <div class="formula-card">
@@ -777,6 +784,6 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
     <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(守備率 100%) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20261214_1"></script>
+  <script src="js/app.js?v=20261231_1"></script>
 </body>
 </html>

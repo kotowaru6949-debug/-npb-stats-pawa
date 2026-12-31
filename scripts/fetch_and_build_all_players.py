@@ -340,12 +340,11 @@ def main():
     for year in range(1950, 2027):
         data = scrape_year_data(year)
         if not data: continue
-        if year not in leagues_map and data.get("cl"):
+        needs_lg = year not in leagues_map or "lg_sb_rate" not in leagues_map[year].get("cl", {})
+        if needs_lg and data.get("cl"):
             cl_lg = _build_league_entry(data["cl"])
             pl_lg = _build_league_entry(data["pl"]) if data.get("pl") else None
-            entry = {"year": year, "cl": cl_lg, "pl": pl_lg}
-            leagues_list.append(entry)
-            leagues_map[year] = entry
+            leagues_map[year] = {"year": year, "cl": cl_lg, "pl": pl_lg}
             leagues_updated = True
         for lg in ['cl', 'pl']:
             if not data.get(lg): continue
@@ -355,7 +354,7 @@ def main():
                 qual_pitchers.add((year, normalize_name(r['text'][1])))
 
     if leagues_updated:
-        leagues_list.sort(key=lambda x: x["year"])
+        leagues_list = sorted(leagues_map.values(), key=lambda x: x["year"])
         data_leagues_path = os.path.join(BASE_DIR, "data", "processed", "leagues.json")
         for lp in [leagues_path, data_leagues_path]:
             with open(lp, "w", encoding="utf-8") as fp:

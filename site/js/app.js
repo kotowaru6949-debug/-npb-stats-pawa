@@ -82,8 +82,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function loadData() {
   try {
     const [bRes, pRes] = await Promise.all([
-      fetch("data/batters.json?v=20261213_1"),
-      fetch("data/pitchers.json?v=20261213_1")
+      fetch("data/batters.json?v=20261231_1"),
+      fetch("data/pitchers.json?v=20261231_1")
     ]);
     allBatters = await bRes.json();
     allPitchers = await pRes.json();

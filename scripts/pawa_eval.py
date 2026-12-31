@@ -40,9 +40,37 @@ def eval_batter_pawa(stats: Dict[str, Any], lg: Dict[str, float], position: str,
     power_score = 30.0 + (isop_plus * 0.25)
     power = int(min(max(round(power_score), 15), 99))
 
-    # 3. 走力 (1〜99) : 盗塁数、三塁打、併打率から算出
-    gdp_penalty = (gdp / max(pa, 1)) * 120.0
-    speed_score = 50.0 + (sb * 1.25) - (cs * 0.8) + (b3 * 2.5) - gdp_penalty
+    # 3. 走力 (1〜99) : 盗塁・三塁打・併打回避の時代補正ペース＋盗塁成功率補正（小サンプル平滑化付き）
+    lg_sb_rate = lg.get("lg_sb_rate", 1.5) if lg else 1.5
+    lg_3b_rate = lg.get("lg_3b_rate", 0.35) if lg else 0.35
+    lg_gdp_rate = lg.get("lg_gdp_rate", 1.9) if lg else 1.9
+    lg_sb_succ = lg.get("lg_sb_succ", 68.0) if lg else 68.0
+
+    # ベイズ平滑化（ダミー打席にリーグ平均を付与し、少打席の偶然による暴走を防止）
+    eff_sb_rate = ((sb + lg_sb_rate * 1.0) / (pa + 100.0)) * 100.0
+    sb_plus = 100.0 * (eff_sb_rate / max(lg_sb_rate, 0.01))
+
+    eff_3b_rate = ((b3 + lg_3b_rate * 2.5) / (pa + 250.0)) * 100.0
+    t3_plus = 100.0 * (eff_3b_rate / max(lg_3b_rate, 0.01))
+
+    eff_gdp_rate = ((gdp + lg_gdp_rate * 2.0) / (pa + 200.0)) * 100.0
+    gdp_minus = 100.0 * (eff_gdp_rate / max(lg_gdp_rate, 0.01))
+
+    # 盗塁成功率のリーグ平均比較ボーナス／ペナルティ（企図5回以上）
+    sb_att = sb + cs
+    if sb_att >= 5:
+        player_sb_succ = (sb / sb_att) * 100.0
+        succ_adj = ((player_sb_succ - lg_sb_succ) / 100.0) * min(sb_att, 25) * 0.45
+    else:
+        succ_adj = 0.0
+
+    speed_score = (
+        54.0
+        + (sb_plus - 100.0) * 0.13
+        + (min(t3_plus, 300.0) - 100.0) * 0.065
+        - (min(gdp_minus, 250.0) - 100.0) * 0.10
+        + succ_adj
+    )
     speed = int(min(max(round(speed_score), 18), 99))
 
     # 4. 守備力 (1〜99) : RRF (相対レンジファクター) 100% で査定（ポジション補正なし）

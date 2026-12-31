@@ -37,16 +37,20 @@ def get_cell(row_list: List[str], idx: int, default: str = "") -> str:
 def calc_league_aggregates(team_bat_rows: List[Dict[str, Any]], team_pitch_rows: List[Dict[str, Any]]) -> Dict[str, float]:
     """各リーグのチーム合計からリーグ環境（平均値）を算出"""
     # 打撃集計 (Row 0 is header)
+    total_pa = sum(safe_float(get_cell(r["text"], 2)) for r in team_bat_rows[1:])
     total_ab = sum(safe_float(get_cell(r["text"], 3)) for r in team_bat_rows[1:])
     total_h = sum(safe_float(get_cell(r["text"], 5)) for r in team_bat_rows[1:])
     total_2b = sum(safe_float(get_cell(r["text"], 6)) for r in team_bat_rows[1:])
     total_3b = sum(safe_float(get_cell(r["text"], 7)) for r in team_bat_rows[1:])
     total_hr = sum(safe_float(get_cell(r["text"], 8)) for r in team_bat_rows[1:])
     total_tb = sum(safe_float(get_cell(r["text"], 9)) for r in team_bat_rows[1:])
+    total_sb = sum(safe_float(get_cell(r["text"], 11)) for r in team_bat_rows[1:])
+    total_cs = sum(safe_float(get_cell(r["text"], 12)) for r in team_bat_rows[1:])
     total_sf = sum(safe_float(get_cell(r["text"], 14)) for r in team_bat_rows[1:])
     total_bb = sum(safe_float(get_cell(r["text"], 15)) for r in team_bat_rows[1:])
     total_hbp = sum(safe_float(get_cell(r["text"], 17)) for r in team_bat_rows[1:])
     total_so = sum(safe_float(get_cell(r["text"], 18)) for r in team_bat_rows[1:])
+    total_gdp = sum(safe_float(get_cell(r["text"], 19)) for r in team_bat_rows[1:])
 
     lg_avg = total_h / max(total_ab, 1.0)
     denom_obp = total_ab + total_bb + total_hbp + total_sf
@@ -83,7 +87,11 @@ def calc_league_aggregates(team_bat_rows: List[Dict[str, Any]], team_pitch_rows:
         "total_ip": total_ip,
         "lg_k_pct": round(lg_k_pct, 2),
         "lg_bb_pct": round(lg_bb_pct, 2),
-        "lg_hr_pct": round(lg_hr_pct, 2)
+        "lg_hr_pct": round(lg_hr_pct, 2),
+        "lg_sb_rate": round((total_sb / max(total_pa, 1.0)) * 100.0, 3),
+        "lg_3b_rate": round((total_3b / max(total_pa, 1.0)) * 100.0, 3),
+        "lg_gdp_rate": round((total_gdp / max(total_pa, 1.0)) * 100.0, 3),
+        "lg_sb_succ": round((total_sb / max(total_sb + total_cs, 1.0)) * 100.0, 1)
     }
 
 def calc_batter_metrics(cells: List[str], lg: Dict[str, float]) -> Dict[str, Any]:
