@@ -91,12 +91,20 @@ def eval_batter_pawa(stats: Dict[str, Any], lg: Dict[str, float], position: str,
         def_score = 52.0 + (rrf - 100.0) * 2.3
         defense = int(min(max(round(def_score), 15), 99))
 
-    # 5. 捕球 / エラー回避 (1〜99) : 守備率 (FPCT) 100% で査定
-    # 同ポジションのリーグ平均守備率との差分から算出。ポロリや悪送球の少なさを評価。
+    # 5. 捕球 / エラー回避 (1〜99) : 相対エラー率 (ERR-) による時代・ポジション完全補正査定
+    # 同年度・同ポジションの平均エラー率を基準(100)とし、期待失策数 K=1.5 のベイズ平滑化で小サンプル暴走を防止
     if primary_pos == "指":
         fielding = 30
     elif primary_pos == "投":
         fielding = 50
+    elif avg_fpct > 0 and f_info.get("chances", 0) > 0:
+        chances = f_info["chances"]
+        pos_e = f_info.get("pos_e", 0)
+        avg_err = max(1.0 - avg_fpct, 0.002)
+        k_e = 1.5
+        err_minus = 100.0 * (pos_e + k_e) / max(chances * avg_err + k_e, 0.1)
+        field_score = 102.0 - (err_minus * 0.48)
+        fielding = int(min(max(round(field_score), 15), 99))
     elif avg_fpct > 0 and fpct > 0:
         delta_fpct = fpct - avg_fpct
         field_score = 52.0 + (delta_fpct * 1800.0)

@@ -49,7 +49,8 @@ def main():
 
         f_info = {
             "primary_pos": b.get("primary_pos", "指"),
-            "rf": 0.0, "rrf": 100.0, "fpct": 0.0, "avg_fpct": 0.0
+            "rf": 0.0, "rrf": 100.0, "fpct": 0.0, "avg_fpct": 0.0,
+            "chances": 0, "pos_e": 0
         }
 
         if y_str in p_data and p_data[y_str]:
@@ -76,7 +77,9 @@ def main():
                 "rf": p_rf,
                 "rrf": rrf,
                 "fpct": st["fpct"],
-                "avg_fpct": avg_fpct
+                "avg_fpct": avg_fpct,
+                "chances": st["po"] + st["a"] + st["e"],
+                "pos_e": st["e"]
             }
 
         lg_info = leagues_map.get(b["year"], {})

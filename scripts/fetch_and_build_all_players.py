@@ -491,7 +491,7 @@ def main():
         primary_pos = pos_match.group(1) if pos_match else "外"
         if primary_pos in ["左", "中", "右"]: primary_pos = "外"
 
-        f_info = {"primary_pos": primary_pos, "rf": 0.0, "rrf": 100.0, "fpct": 0.0, "avg_fpct": 0.0}
+        f_info = {"primary_pos": primary_pos, "rf": 0.0, "rrf": 100.0, "fpct": 0.0, "avg_fpct": 0.0, "chances": 0, "pos_e": 0}
         if y_str in p_data and p_data[y_str]:
             best_pos = None
             max_g = -1
@@ -509,7 +509,9 @@ def main():
                 rrf = (p_rf / max(avg_rf, 0.001)) * 100.0 if avg_rf > 0 else 100.0
                 f_info = {
                     "primary_pos": best_pos, "rf": p_rf, "rrf": rrf,
-                    "fpct": st["fpct"], "avg_fpct": avg_fpct
+                    "fpct": st["fpct"], "avg_fpct": avg_fpct,
+                    "chances": st["po"] + st["a"] + st["e"],
+                    "pos_e": st["e"]
                 }
 
         pawa = eval_batter_pawa(metrics, lg_league, f_info["primary_pos"], f_info)

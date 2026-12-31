@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20261231_1">
+  <link rel="stylesheet" href="css/style.css?v=20261231_2">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -477,7 +477,7 @@
             <h3 class="glossary-term">FPCT <small>(守備率 / 捕球査定根拠)</small></h3>
             <span class="glossary-badge dir-high">高いほど優秀</span>
           </div>
-          <p class="glossary-desc">守備機会（刺殺＋補殺＋失策）のうち失策せずにアウト処理できた割合です。同年度・同ポジションの平均守備率との差分から、エラーの少なさ＝<strong>「捕球」能力</strong>を査定しています。</p>
+          <p class="glossary-desc">守備機会（刺殺＋補殺＋失策）のうち失策せずにアウト処理できた割合です。同年度・同ポジションの平均エラー率に対する<strong>相対エラー率（ERR-）</strong>へ変換し、時代差・ポジション差を完全補正して<strong>「捕球」能力</strong>を査定しています。</p>
           <p class="glossary-benchmark">目安：ポジションごとの平均守備率を上回るほど高評価（例：遊撃.980+）</p>
         </article>
 
@@ -498,7 +498,7 @@
             <h3 class="glossary-term">野手5能力の査定根拠</h3>
             <span class="glossary-badge dir-neutral">自動算出</span>
           </div>
-          <p class="glossary-desc"><strong>ミート</strong>＝OBP+とAVG+のブレンド ／ <strong>パワー</strong>＝ISO+（純長打力傑出度） ／ <strong>走力</strong>＝時代補正した盗塁・三塁打ペース、併打回避、盗塁成功率 ／ <strong>守備力</strong>＝RRF（守備範囲） ／ <strong>捕球</strong>＝同位置平均比の守備率。すべて年度・ポジション環境を補正済みです。</p>
+          <p class="glossary-desc"><strong>ミート</strong>＝OBP+とAVG+のブレンド ／ <strong>パワー</strong>＝ISO+（純長打力傑出度） ／ <strong>走力</strong>＝時代補正した盗塁・三塁打ペース、併打回避、盗塁成功率 ／ <strong>守備力</strong>＝RRF（守備範囲） ／ <strong>捕球</strong>＝相対エラー率(ERR-)による時代・ポジション補正。すべて年度・ポジション環境を補正済みです。</p>
           <p class="glossary-benchmark">※指名打者(DH)は守備力25・捕球30の固定値としています</p>
         </article>
 
@@ -637,17 +637,19 @@ FPCT = (PO + A) / (PO + A + 失策(E))
           </div>
 
           <div class="formula-card">
-            <h4>守備力（RRF）・捕球（守備率FPCT）</h4>
+            <h4>守備力（RRF）・捕球（相対エラー率 ERR-）</h4>
             <div class="formula-box">
 <strong>守備力</strong> (範囲 15〜99 / ポジション補正なし):<br>
   通常野手: round( 52.0 + (RRF − 100) × 2.3 )<br>
   ※ 指名打者(DH) = 25固定 ／ 投手 = 50固定<br><br>
-<strong>捕球 / エラー回避</strong> (範囲 15〜99):<br>
-  守備詳細あり: round( 52.0 + (個人FPCT − 同年度同位置平均FPCT) × 1800.0 )<br>
+<strong>捕球 / エラー回避</strong> (範囲 15〜99 / 時代・ポジション完全補正):<br>
+  avg_err = max( 1 − 同年度同位置平均FPCT, 0.002 )<br>
+  ERR- = 100 × (失策E + 1.5) / (守備機会 × avg_err + 1.5)<br>
+  守備詳細あり: round( 102.0 − ERR- × 0.48 )<br>
   詳細なし(フォールバック): clamp( round(55.0 − 失策E × 1.2), 20, 90 )<br>
   ※ 指名打者(DH) = 30固定 ／ 投手 = 50固定
             </div>
-            <p class="formula-note">守備力は1試合あたりのアウト関与（RRF）を100%根拠とし、平均RRF=100で52点(D)。捕球は同年度・同ポジションの平均守備率との差分を 1800 倍して評価します（+0.010 良ければ +18点）。</p>
+            <p class="formula-note">守備力は1試合あたりのアウト関与（RRF）を100%根拠とし、平均RRF=100で52点(D)。捕球は同年度・同ポジションの平均エラー率に対する比率（ERR-）と期待失策数 1.5 個分のベイズ平滑化で算出するため、昭和〜令和のエラー率差やポジション差の影響を受けず公平に評価されます。</p>
           </div>
         </div>
       </section>
@@ -781,9 +783,9 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
   </main>
 
   <footer class="footer">
-    <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(守備率 100%) | 1950〜2026年 全77年間網羅</p>
+    <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(相対エラー率 ERR-) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20261231_1"></script>
+  <script src="js/app.js?v=20261231_2"></script>
 </body>
 </html>
