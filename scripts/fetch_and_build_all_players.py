@@ -332,6 +332,12 @@ def main():
         with open(fielding_cache_path, "r", encoding="utf-8") as fp:
             fielding_db = json.load(fp)
 
+    hand_cache_path = os.path.join(BASE_DIR, "data", "handedness_cache.json")
+    handedness_db = {}
+    if os.path.exists(hand_cache_path):
+        with open(hand_cache_path, "r", encoding="utf-8") as fp:
+            handedness_db = json.load(fp)
+
     print(">>> 2. Building qualified player sets from year pages (1950-2026)...")
     qual_batters = set()
     qual_pitchers = set()
@@ -519,6 +525,7 @@ def main():
 
         final_batters.append({
             "year": year, "league": b["league"], "team": b["team"], "name": name,
+            "hand": handedness_db.get(u, ""),
             "is_qual": is_qual,
             **metrics, **pawa,
             "player_url": b["player_url"]
@@ -538,9 +545,11 @@ def main():
         metrics = calc_pitcher_sabermetrics(row_data, lg_league)
         pawa = eval_pitcher_pawa(metrics, lg_league)
         is_qual = (year, normalize_name(name)) in qual_pitchers
+        pu = p["player_url"].strip().lstrip("/")
 
         final_pitchers.append({
             "year": year, "league": p["league"], "team": p["team"], "name": name,
+            "hand": handedness_db.get(pu, ""),
             "is_qual": is_qual,
             **metrics, **pawa,
             "player_url": p["player_url"]

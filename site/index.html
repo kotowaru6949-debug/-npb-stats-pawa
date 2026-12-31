@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20261231_2">
+  <link rel="stylesheet" href="css/style.css?v=20261231_3">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -87,6 +87,24 @@
           </select>
         </div>
 
+        <div class="filter-group">
+          <label for="handFilter">投打</label>
+          <select id="handFilter">
+            <option value="all">すべて</option>
+            <option value="右投右打">右投右打</option>
+            <option value="右投左打">右投左打</option>
+            <option value="右投両打">右投両打</option>
+            <option value="左投左打">左投左打</option>
+            <option value="左投右打">左投右打</option>
+            <option value="左投両打">左投両打</option>
+            <option value="throw_R">右投 (すべて)</option>
+            <option value="throw_L">左投 (すべて)</option>
+            <option value="bat_R">右打 (すべて)</option>
+            <option value="bat_L">左打 (すべて)</option>
+            <option value="bat_S">両打 (すべて)</option>
+          </select>
+        </div>
+
         <div class="filter-group search-group">
           <label for="searchQuery">選手名検索</label>
           <input type="text" id="searchQuery" placeholder="例: 坂本、村上、菅野...">
@@ -117,6 +135,7 @@
               <th data-sort="team">球団 ⬍</th>
               <th data-sort="name">選手名 ⬍</th>
               <th data-sort="primary_pos">位置 ⬍</th>
+              <th data-sort="hand">投打 ⬍</th>
               <th data-sort="ops_plus" class="highlight-th">OPS+ ⬍</th>
               <th data-sort="obp_plus" class="highlight-th">OBP+ ⬍</th>
               <th data-sort="isop_plus" class="highlight-th">ISO+ ⬍</th>
@@ -153,6 +172,7 @@
               <th data-sort="year">年度 ⬍</th>
               <th data-sort="team">球団 ⬍</th>
               <th data-sort="name">選手名 ⬍</th>
+              <th data-sort="hand">投打 ⬍</th>
               <th data-sort="fip_minus" class="highlight-th">FIP- ⬍</th>
               <th data-sort="k_bb_pct" class="highlight-th">K-BB% ⬍</th>
               <th data-sort="k_bb" class="highlight-th">K-BB ⬍</th>
@@ -217,6 +237,7 @@
                 <th>区分</th>
                 <th>位置</th>
                 <th>選手名</th>
+                <th>投打</th>
                 <th>試合</th>
                 <th>打席</th>
                 <th class="highlight-th">OPS+</th>
@@ -260,6 +281,7 @@
               <tr>
                 <th>役割</th>
                 <th>選手名</th>
+                <th>投打</th>
                 <th>登板</th>
                 <th>先発</th>
                 <th>完投</th>
@@ -786,6 +808,6 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
     <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(相対エラー率 ERR-) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20261231_2"></script>
+  <script src="js/app.js?v=20261231_3"></script>
 </body>
 </html>

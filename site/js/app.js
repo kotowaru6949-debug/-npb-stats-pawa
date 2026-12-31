@@ -65,6 +65,17 @@ function getRankBadge(rank, score) {
   return `<span class="pawa-cell"><span class="badge badge-${r}">${rank}</span><span>${score}</span></span>`;
 }
 
+// 投打（利き手）バッジ生成
+function getHandBadge(hand) {
+  if (!hand) return "-";
+  let cls = "hand-rr";
+  if (hand === "右投左打") cls = "hand-rl";
+  else if (hand === "左投左打") cls = "hand-ll";
+  else if (hand.endsWith("両打")) cls = "hand-sw";
+  else if (hand === "左投右打") cls = "hand-lr";
+  return `<span class="hand-badge ${cls}">${hand}</span>`;
+}
+
 // 初期化
 document.addEventListener("DOMContentLoaded", async () => {
   setupTabs();
@@ -82,8 +93,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function loadData() {
   try {
     const [bRes, pRes] = await Promise.all([
-      fetch("data/batters.json?v=20261231_2"),
-      fetch("data/pitchers.json?v=20261231_2")
+      fetch("data/batters.json?v=20261231_3"),
+      fetch("data/pitchers.json?v=20261231_3")
     ]);
     allBatters = await bRes.json();
     allPitchers = await pRes.json();
@@ -93,7 +104,7 @@ async function loadData() {
       b._idx = i;
       b._yearStr = b.year.toString();
       b.tb_bb = (b.tb || 0) + (b.bb || 0);
-      const raw = `${b.name} ${b.team} ${b._yearStr}`.toLowerCase();
+      const raw = `${b.name} ${b.team} ${b._yearStr} ${b.hand || ""}`.toLowerCase();
       b._searchRaw = raw;
       b._searchNoSpace = raw.replace(/[\s\u3000]+/g, "");
 
@@ -110,7 +121,7 @@ async function loadData() {
     allPitchers.forEach((p, i) => {
       p._idx = i;
       p._yearStr = p.year.toString();
-      const raw = `${p.name} ${p.team} ${p._yearStr}`.toLowerCase();
+      const raw = `${p.name} ${p.team} ${p._yearStr} ${p.hand || ""}`.toLowerCase();
       p._searchRaw = raw;
       p._searchNoSpace = raw.replace(/[\s\u3000]+/g, "");
 
@@ -203,7 +214,7 @@ function setupTabs() {
 
 // フィルターイベント設定
 function setupFilters() {
-  ["yearFilter", "leagueFilter", "teamFilter", "posFilter", "qualFilter"].forEach(id => {
+  ["yearFilter", "leagueFilter", "teamFilter", "posFilter", "qualFilter", "handFilter"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener("change", () => {
@@ -438,6 +449,7 @@ function getFilteredData(dataList, isBatter = true) {
   const team = document.getElementById("teamFilter").value;
   const pos = document.getElementById("posFilter").value;
   const qual = document.getElementById("qualFilter") ? document.getElementById("qualFilter").value : "all";
+  const hand = document.getElementById("handFilter") ? document.getElementById("handFilter").value : "all";
   const query = document.getElementById("searchQuery").value.trim().toLowerCase();
   const queryNoSpace = query.replace(/[\s\u3000]+/g, "");
 
@@ -447,6 +459,15 @@ function getFilteredData(dataList, isBatter = true) {
     if (team !== "all" && item.team !== team) return false;
     if (isBatter && pos !== "all" && item.primary_pos !== pos) return false;
     if (qual === "qual" && !item.is_qual) return false;
+    if (hand !== "all") {
+      const h = item.hand || "";
+      if (hand === "throw_R") { if (!h.startsWith("右投")) return false; }
+      else if (hand === "throw_L") { if (!h.startsWith("左投")) return false; }
+      else if (hand === "bat_R") { if (!h.endsWith("右打")) return false; }
+      else if (hand === "bat_L") { if (!h.endsWith("左打")) return false; }
+      else if (hand === "bat_S") { if (!h.endsWith("両打")) return false; }
+      else if (h !== hand) return false;
+    }
     if (query && !item._searchRaw.includes(query) && !item._searchNoSpace.includes(queryNoSpace)) return false;
     return true;
   });
@@ -621,6 +642,7 @@ function renderTeamRoster() {
       <td>${roleBadge}</td>
       <td><span class="pos-tag">${b.primary_pos}</span></td>
       <td class="player-name" data-url="${b.player_url || ''}" data-name="${b.name}" title="クリックしてキャリア推移を表示">${b.name} <small>(${b.age})</small>${qualTag}</td>
+      <td>${getHandBadge(b.hand)}</td>
       <td>${b.g || '-'}</td>
       <td><strong>${b.pa || '-'}</strong></td>
       <td><strong style="color:${b.ops_plus >= 140 ? '#ef4444' : b.ops_plus >= 115 ? '#38bdf8' : '#fff'}">${b.ops_plus.toFixed(1)}</strong></td>
@@ -642,7 +664,7 @@ function renderTeamRoster() {
   const rbBody = document.getElementById("rosterBattersBody");
   if (rbBody) {
     if (teamBatters.length === 0) {
-      rbBody.innerHTML = `<tr><td colspan="18" style="text-align:center; padding:1.5rem; color:#94a3b8;">該当する野手データがありません</td></tr>`;
+      rbBody.innerHTML = `<tr><td colspan="19" style="text-align:center; padding:1.5rem; color:#94a3b8;">該当する野手データがありません</td></tr>`;
     } else if (bSortMode === "lineup") {
       const starters = teamBatters.filter(b => starterSet.has(b)).sort((a, b) => {
         const oa = POS_ORDER[a.primary_pos] || 9;
@@ -652,10 +674,10 @@ function renderTeamRoster() {
       });
       const bench = teamBatters.filter(b => !starterSet.has(b)).sort((a, b) => (b.pa || 0) - (a.pa || 0));
 
-      let html = `<tr class="roster-divider-row"><td colspan="18">▼ 主力スタメン（守備位置順：捕・一・二・三・遊・外・指）</td></tr>`;
+      let html = `<tr class="roster-divider-row"><td colspan="19">▼ 主力スタメン（守備位置順：捕・一・二・三・遊・外・指）</td></tr>`;
       html += starters.map(renderBatterRosterRow).join("");
       if (bench.length > 0) {
-        html += `<tr class="roster-divider-row"><td colspan="18">▼ 準主力・控え野手（打席数順 / 150打席以上）</td></tr>`;
+        html += `<tr class="roster-divider-row"><td colspan="19">▼ 準主力・控え野手（打席数順 / 150打席以上）</td></tr>`;
         html += bench.map(renderBatterRosterRow).join("");
       }
       rbBody.innerHTML = html;
@@ -720,6 +742,7 @@ function renderTeamRoster() {
     return `<tr>
       <td>${getPitcherRoleBadge(p)}</td>
       <td class="player-name" data-url="${p.player_url || ''}" data-name="${p.name}" title="クリックしてキャリア推移を表示">${p.name} <small>(${p.age})</small>${qualTag}</td>
+      <td>${getHandBadge(p.hand)}</td>
       <td><strong>${p.g || '-'}</strong></td>
       <td>${p.gs != null ? p.gs : '-'}</td>
       <td>${p.cg != null ? p.cg : '-'}</td>
@@ -750,15 +773,15 @@ function renderTeamRoster() {
   const rpBody = document.getElementById("rosterPitchersBody");
   if (rpBody) {
     if (teamPitchers.length === 0) {
-      rpBody.innerHTML = `<tr><td colspan="22" style="text-align:center; padding:1.5rem; color:#94a3b8;">該当する投手データがありません</td></tr>`;
+      rpBody.innerHTML = `<tr><td colspan="23" style="text-align:center; padding:1.5rem; color:#94a3b8;">該当する投手データがありません</td></tr>`;
     } else if (pSortMode === "role") {
       let html = "";
       if (startersP.length > 0) {
-        html += `<tr class="roster-divider-row"><td colspan="22">▼ 先発ローテーション・先発陣（投球回順）</td></tr>`;
+        html += `<tr class="roster-divider-row"><td colspan="23">▼ 先発ローテーション・先発陣（投球回順）</td></tr>`;
         html += startersP.map(renderPitcherRosterRow).join("");
       }
       if (relieversP.length > 0) {
-        html += `<tr class="roster-divider-row"><td colspan="22">▼ リリーフ・抑え陣（セーブ・ホールド・登板数順 / 30投球回以上）</td></tr>`;
+        html += `<tr class="roster-divider-row"><td colspan="23">▼ リリーフ・抑え陣（セーブ・ホールド・登板数順 / 30投球回以上）</td></tr>`;
         html += relieversP.map(renderPitcherRosterRow).join("");
       }
       rpBody.innerHTML = html;
@@ -781,6 +804,7 @@ function createBatterRowHtml(b) {
     <td>${b.team}</td>
     <td class="player-name" data-url="${b.player_url || ''}" data-name="${b.name}" title="クリックしてキャリア推移を表示">${b.name} <small>(${b.age})</small>${!b.is_qual ? '<span class="tag-sub">準規定</span>' : ''}</td>
     <td><span class="pos-tag">${b.primary_pos}</span></td>
+    <td>${getHandBadge(b.hand)}</td>
     <td><strong>${b.ops_plus.toFixed(1)}</strong></td>
     <td style="color:#38bdf8;">${(b.obp_plus || 100).toFixed(1)}</td>
     <td style="color:#f472b6;">${(b.isop_plus || 100).toFixed(1)}</td>
@@ -856,6 +880,7 @@ function createPitcherRowHtml(p) {
     <td>${p.year}</td>
     <td>${p.team}</td>
     <td class="player-name" data-url="${p.player_url || ''}" data-name="${p.name}" title="クリックしてキャリア推移を表示">${p.name} <small>(${p.age})</small>${!p.is_qual ? '<span class="tag-sub">準規定</span>' : ''}</td>
+    <td>${getHandBadge(p.hand)}</td>
     <td><strong style="color:${p.fip_minus <= 70 ? '#ef4444' : '#fff'}">${p.fip_minus.toFixed(1)}</strong></td>
     <td><strong style="color:${kbbColor}">${p.k_bb_pct.toFixed(1)}%</strong></td>
     <td><strong style="color:${kbbDiff >= 100 ? '#f472b6' : '#cbd5e1'}">${kbbDiff > 0 ? '+' : ''}${kbbDiff}</strong></td>
@@ -1060,7 +1085,7 @@ function renderCompareCard(cardId, item) {
   if (item.type === "b") {
     card.innerHTML = `
       <h4>${item.year}年 ${item.team}</h4>
-      <h2 style="color:var(--accent);">${item.name} <small>(${item.primary_pos})</small></h2>
+      <h2 style="color:var(--accent);">${item.name} <small>(${item.primary_pos})</small> ${getHandBadge(item.hand)}</h2>
       <p style="margin:0.5rem 0; font-size:0.9rem;">
         打率: <strong>.${item.avg.toFixed(3)}</strong> | 出塁率: <strong>.${item.obp.toFixed(3)}</strong> | HR: <strong>${item.hr}</strong> | 打点: <strong>${item.rbi}</strong><br>
         OPS+: <strong style="color:#ef4444;">${item.ops_plus}</strong> | OBP+: <strong style="color:#38bdf8;">${(item.obp_plus||100).toFixed(1)}</strong> | ISO+: <strong style="color:#f472b6;">${(item.isop_plus||100).toFixed(1)}</strong> | wSB: <strong>${item.wsb}</strong>
@@ -1076,7 +1101,7 @@ function renderCompareCard(cardId, item) {
   } else {
     card.innerHTML = `
       <h4>${item.year}年 ${item.team}</h4>
-      <h2 style="color:var(--accent);">${item.name}</h2>
+      <h2 style="color:var(--accent);">${item.name} ${getHandBadge(item.hand)}</h2>
       <p style="margin:0.5rem 0; font-size:0.9rem;">
         防御率: <strong>${item.era}</strong> | 勝利: <strong>${item.w}勝${item.l}敗${item.sv > 0 ? item.sv + 'S' : ''}</strong> | 奪三振: <strong>${item.so}</strong><br>
         FIP-: <strong style="color:#ef4444;">${item.fip_minus}</strong> | K%+: <strong style="color:#38bdf8;">${(item.k_pct_plus||100).toFixed(1)}</strong> | BB%-: <strong style="color:#4ade80;">${(item.bb_pct_minus||100).toFixed(1)}</strong> | HR%-: <strong>${(item.hr_pct_minus||100).toFixed(1)}</strong>
@@ -1284,15 +1309,17 @@ function openPlayerModal(playerUrl, playerName, isBatter) {
       if (!teamList.includes(r.team)) teamList.push(r.team);
     });
     const teamsStr = teamList.join(" → ");
+    const handStr = (records.find(r => r.hand) || {}).hand || "";
+    const handPart = handStr ? `投打: ${handStr} | ` : "";
 
     if (isBatter) {
       const bestOpsPlus = Math.max(...records.map(r => r.ops_plus));
       const posList = [...new Set(records.map(r => r.primary_pos))].join("/");
-      metaEl.textContent = `在籍球団: ${teamsStr} | 主な守備: ${posList} | 期間: ${minYear}〜${maxYear}年 (${records.length}シーズン) | キャリア最高OPS+: ${bestOpsPlus.toFixed(1)}`;
+      metaEl.textContent = `${handPart}在籍球団: ${teamsStr} | 主な守備: ${posList} | 期間: ${minYear}〜${maxYear}年 (${records.length}シーズン) | キャリア最高OPS+: ${bestOpsPlus.toFixed(1)}`;
     } else {
       const bestFipMinus = Math.min(...records.map(r => r.fip_minus));
       const totalWins = records.reduce((sum, r) => sum + (r.w || 0), 0);
-      metaEl.textContent = `在籍球団: ${teamsStr} | 期間: ${minYear}〜${maxYear}年 (${records.length}シーズン) | 通算${totalWins}勝 | キャリア最高FIP-: ${bestFipMinus.toFixed(1)}`;
+      metaEl.textContent = `${handPart}在籍球団: ${teamsStr} | 期間: ${minYear}〜${maxYear}年 (${records.length}シーズン) | 通算${totalWins}勝 | キャリア最高FIP-: ${bestFipMinus.toFixed(1)}`;
     }
   }
 
