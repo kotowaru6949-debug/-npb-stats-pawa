@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPB セイバーメトリクス & パワプロ査定アーカイブ</title>
-  <link rel="stylesheet" href="css/style.css?v=20270101_1">
+  <link rel="stylesheet" href="css/style.css?v=20270101_2">
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -83,7 +83,8 @@
         <div class="filter-group">
           <label for="qualFilter">対象</label>
           <select id="qualFilter">
-            <option value="all">全選手 (準規定・救援含む)</option>
+            <option value="all">全収録選手 (100打席 / 20回以上)</option>
+            <option value="mid">150打席 / 30投球回以上</option>
             <option value="qual">規定到達者のみ</option>
           </select>
         </div>
@@ -219,7 +220,7 @@
 
       <div class="roster-section">
         <div class="roster-section-header">
-          <h3>🏏 野手陣（主力スタメン ＆ 準主力・控え / 150打席以上）</h3>
+          <h3>🏏 野手陣（主力スタメン ＆ 準主力・控え / 100打席以上）</h3>
           <div class="roster-sort-group">
             <span>並び順:</span>
             <select id="rosterBatterSort">
@@ -263,7 +264,7 @@
 
       <div class="roster-section" style="margin-top: 1.5rem;">
         <div class="roster-section-header">
-          <h3>🎯 投手陣（先発ローテーション ＆ リリーフ陣 / 30投球回以上）</h3>
+          <h3>🎯 投手陣（先発ローテーション ＆ リリーフ陣 / 20投球回以上）</h3>
           <div class="roster-sort-group">
             <span>並び順:</span>
             <select id="rosterPitcherSort">
@@ -379,7 +380,7 @@
             <input type="text" id="careerSearchQuery" placeholder="例: 王, 落合, 坂本, 1994, 阪神...">
           </div>
         </div>
-        <p class="career-summary-note">※ 通算実数は2689web.comの<strong>NPB国内通算公式値</strong>（150打席/30回未満の年度や戦前分を含む）。加重OPS+/FIP-・通算パワプロ能力値は集計対象年度（1950〜2026年 / 150打席・30回以上）の出場量加重平均です。選手名クリックで通算サマリー＆推移グラフを表示します。</p>
+        <p class="career-summary-note">※ 通算実数は2689web.comの<strong>NPB国内通算公式値</strong>（100打席/20回未満の年度や戦前分を含む）。加重OPS+/FIP-・通算パワプロ能力値は集計対象年度（1950〜2026年 / 100打席・20回以上）の出場量加重平均です。選手名クリックで通算サマリー＆推移グラフを表示します。</p>
       </div>
 
       <div id="careerBattersWrap">
@@ -679,13 +680,13 @@
           <p class="glossary-benchmark">※救援投手は先発登板数に応じて35〜60点帯へ自動調整されます</p>
         </article>
 
-        <article class="glossary-card" data-category="pawa" data-keywords="収録基準 準規定 150打席 30投球回 1950 2026">
+        <article class="glossary-card" data-category="pawa" data-keywords="収録基準 準規定 100打席 20投球回 基準未満 1950 2026">
           <div class="glossary-card-header">
             <h3 class="glossary-term">収録基準と「準規定」タグ</h3>
             <span class="glossary-badge dir-neutral">データ仕様</span>
           </div>
-          <p class="glossary-desc">1950〜2026年（全77シーズン）において、一定の出場機会がある<strong>野手（150打席以上）</strong>と<strong>投手（30投球回以上）</strong>をすべて収録しています。規定打席・規定投球回に満たない控え野手やリリーフ投手には <span class="tag-sub">準規定</span> タグが付きます。</p>
-          <p class="glossary-benchmark">上部「対象」フィルターで「規定到達者のみ」へ瞬時に切り替え可能です</p>
+          <p class="glossary-desc">1950〜2026年（全77シーズン）において、一定の出場機会がある<strong>野手（100打席以上）</strong>と<strong>投手（20投球回以上）</strong>を一覧に収録しています。規定未達には <span class="tag-sub">準規定</span> タグが付きます。また、選手名クリックで開く<strong>通算画面</strong>では、100打席/20回未満の年度や1949年以前の1リーグ時代年度も含めた全一軍出場年度を確認できます。</p>
+          <p class="glossary-benchmark">上部「対象」フィルターで「150打席/30回以上」「規定到達者のみ」へ絞り込み可能です</p>
         </article>
 
         <article class="glossary-card" data-category="pawa" data-keywords="役割バッジ 主力 控え 先発柱 先発ローテ 守護神 主力救援">
@@ -940,7 +941,13 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
           <div class="modal-chart-wrapper">
             <canvas id="playerTrendCanvas"></canvas>
           </div>
-          <h3 class="modal-section-title">📅 年度別キャリア成績一覧</h3>
+          <div class="modal-table-header">
+            <h3 class="modal-section-title">📅 年度別キャリア成績一覧</h3>
+            <label class="modal-sub-toggle" id="modalSubToggleWrap">
+              <input type="checkbox" id="modalShowSubToggle" checked>
+              <span id="modalSubToggleLabel">基準未満の年度も表示 (100打席/20回未満)</span>
+            </label>
+          </div>
           <div class="modal-table-container">
             <table id="modalCareerTable">
               <thead id="modalCareerThead"></thead>
@@ -956,6 +963,6 @@ HR%-  = 100 × (HR% / lg_HR%)    ※ 低いほど優秀
     <p>データ提供元: <a href="https://2689web.com/" target="_blank" rel="noopener">2689web.com (日本プロ野球記録)</a> | 査定基準: パワー(ISO+) / ミート(OBP+・打率) / 守備力(RRF 100%・ポジション補正なし) / 捕球(相対エラー率 ERR-) | 1950〜2026年 全77年間網羅</p>
   </footer>
 
-  <script src="js/app.js?v=20270101_1"></script>
+  <script src="js/app.js?v=20270101_2"></script>
 </body>
 </html>

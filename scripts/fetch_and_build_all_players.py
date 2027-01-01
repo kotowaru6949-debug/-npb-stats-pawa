@@ -319,6 +319,21 @@ def _build_league_entry(lg_data):
             lg["max_cg"] = max(cgs)
     return lg
 
+def is_player_row_num(s):
+    s = s.strip()
+    if not s or "背番" in s or "計" in s:
+        return False
+    return any(ch.isdigit() for ch in s)
+
+def split_rows_fast(tbl_html):
+    parts = re.split(r"(?=<tr\b)", tbl_html, flags=re.I)
+    return [p for p in parts if p.lower().startswith("<tr")]
+
+def parse_row_cells(row_html):
+    raw_cells = re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', row_html, re.I | re.S)
+    cells = [re.sub(r'<[^>]+>', '', c).strip() for c in raw_cells]
+    return cells, raw_cells
+
 def main():
     print(">>> 1. Loading league info & fielding cache...")
     leagues_path = os.path.join(BASE_DIR, "site", "data", "leagues.json")
@@ -375,7 +390,7 @@ def main():
 
     print(f"  Loaded {len(qual_batters)} qualified batter seasons, {len(qual_pitchers)} qualified pitcher seasons.")
 
-    print("\n>>> 3. Collecting team pages and parsing players (PA >= 150, IP >= 30.0)...")
+    print("\n>>> 3. Collecting team pages and parsing players (PA >= 100, IP >= 20.0)...")
     all_team_urls = []
     for year in range(1950, 2027):
         year_cache = os.path.join(CACHE_DIR, f'year_{year}.html')
@@ -408,30 +423,28 @@ def main():
         content = fetch_team_page(t_url)
         if not content: continue
 
-        tables = re.findall(r'<table.*?>.*?</table>', content, re.I | re.S)
         bat_rows = None
         pitch_rows = None
 
-        for tbl in tables:
-            rows = re.findall(r'<tr.*?>.*?</tr>', tbl, re.I | re.S)
+        for tbl in content.split("<table")[1:]:
+            rows = split_rows_fast(tbl)
             if not rows: continue
-            r0 = [re.sub(r'<.*?>', '', c).strip() for c in re.findall(r'<t[hd].*?>(.*?)</t[hd]>', rows[0], re.I | re.S)]
+            r0, _ = parse_row_cells(rows[0])
             h_str = " ".join(r0)
             if "打席" in h_str and "打数" in h_str and "選手名" in h_str:
                 bat_rows = rows
             elif "登板" in h_str and "投球回" in h_str and "選手名" in h_str:
                 pitch_rows = rows
 
-        # 打者抽出 (PA >= 150)
+        # 打者抽出 (PA >= 100)
         if bat_rows:
-            r0 = [re.sub(r'<.*?>', '', c).strip() for c in re.findall(r'<t[hd].*?>(.*?)</t[hd]>', bat_rows[0], re.I | re.S)]
+            r0, _ = parse_row_cells(bat_rows[0])
             col_map = {col.strip(): i for i, col in enumerate(r0)}
             for r in bat_rows[1:]:
-                cells = [re.sub(r'<.*?>', '', c).strip() for c in re.findall(r'<t[hd].*?>(.*?)</t[hd]>', r, re.I | re.S)]
-                raw_cells = re.findall(r'<t[hd].*?>(.*?)</t[hd]>', r, re.I | re.S)
-                if len(cells) >= 15 and cells[0].isdigit():
+                cells, raw_cells = parse_row_cells(r)
+                if len(cells) >= 15 and is_player_row_num(cells[0]):
                     row_data = parse_team_batter_row(cells, col_map)
-                    if row_data["pa"] >= 150:
+                    if row_data["pa"] >= 100:
                         b_key = (year, team_name, normalize_name(row_data["name"]))
                         if b_key in seen_batter_keys: continue
                         seen_batter_keys.add(b_key)
@@ -443,16 +456,15 @@ def main():
                             "player_url": p_link, "row_data": row_data
                         })
 
-        # 投手抽出 (IP >= 30.0)
+        # 投手抽出 (IP >= 20.0)
         if pitch_rows:
-            r0 = [re.sub(r'<.*?>', '', c).strip() for c in re.findall(r'<t[hd].*?>(.*?)</t[hd]>', pitch_rows[0], re.I | re.S)]
+            r0, _ = parse_row_cells(pitch_rows[0])
             col_map = {col.strip(): i for i, col in enumerate(r0)}
             for r in pitch_rows[1:]:
-                cells = [re.sub(r'<.*?>', '', c).strip() for c in re.findall(r'<t[hd].*?>(.*?)</t[hd]>', r, re.I | re.S)]
-                raw_cells = re.findall(r'<t[hd].*?>(.*?)</t[hd]>', r, re.I | re.S)
-                if len(cells) >= 15 and cells[0].isdigit():
+                cells, raw_cells = parse_row_cells(r)
+                if len(cells) >= 15 and is_player_row_num(cells[0]):
                     row_data = parse_team_pitcher_row(cells, col_map)
-                    if row_data["ip"] >= 30.0:
+                    if row_data["ip"] >= 20.0:
                         p_key = (year, team_name, normalize_name(row_data["name"]))
                         if p_key in seen_pitcher_keys: continue
                         seen_pitcher_keys.add(p_key)
@@ -464,8 +476,8 @@ def main():
                             "player_url": p_link, "row_data": row_data
                         })
 
-    print(f"  Extracted total batters (PA >= 150): {len(raw_batters)}")
-    print(f"  Extracted total pitchers (IP >= 30.0): {len(raw_pitchers)}")
+    print(f"  Extracted total batters (PA >= 100): {len(raw_batters)}")
+    print(f"  Extracted total pitchers (IP >= 20.0): {len(raw_pitchers)}")
 
     print("\n>>> 4. Computing sabermetrics & pawa evaluations...")
     # 各年度・各守備位置の平均RF・平均守備率を集計
@@ -605,8 +617,8 @@ def main():
                 w.writerows(final_pitchers)
 
     print(f"\n[COMPLETE] Successfully generated datasets!")
-    print(f"  Total Batters (PA >= 150): {len(final_batters)} (Qual: {sum(1 for b in final_batters if b['is_qual'])})")
-    print(f"  Total Pitchers (IP >= 30.0): {len(final_pitchers)} (Qual: {sum(1 for p in final_pitchers if p['is_qual'])})")
+    print(f"  Total Batters (PA >= 100): {len(final_batters)} (Qual: {sum(1 for b in final_batters if b['is_qual'])})")
+    print(f"  Total Pitchers (IP >= 20.0): {len(final_pitchers)} (Qual: {sum(1 for p in final_pitchers if p['is_qual'])})")
 
 if __name__ == "__main__":
     main()

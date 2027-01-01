@@ -9,6 +9,16 @@
     "birth_year": 1917,
     "hand": "右投右打"
   },
+  "ind/1936032.html": {
+    "birth_date": "1910-01-19",
+    "birth_year": 1910,
+    "hand": "右投右打"
+  },
+  "ind/1936046.html": {
+    "birth_date": "1913-10-12",
+    "birth_year": 1913,
+    "hand": "右投右打"
+  },
   "ind/1936057.html": {
     "birth_date": "1916-09-16",
     "birth_year": 1916,
@@ -33,6 +43,11 @@
     "birth_date": "1916-03-25",
     "birth_year": 1916,
     "hand": "左投左打"
+  },
+  "ind/1936080.html": {
+    "birth_date": "1909-06-28",
+    "birth_year": 1909,
+    "hand": "右投右打"
   },
   "ind/1936093.html": {
     "birth_date": "1917-08-06",
@@ -88,6 +103,11 @@
     "birth_date": "1916-06-28",
     "birth_year": 1916,
     "hand": "左投左打"
+  },
+  "ind/1937034.html": {
+    "birth_date": "1916-03-10",
+    "birth_year": 1916,
+    "hand": "右投右打"
   },
   "ind/1937040.html": {
     "birth_date": "1918-10-14",
@@ -634,9 +654,19 @@
     "birth_year": 1920,
     "hand": "左投右打"
   },
+  "ind/1947022.html": {
+    "birth_date": "1901-12-10",
+    "birth_year": 1901,
+    "hand": "左投左打"
+  },
   "ind/1947024.html": {
     "birth_date": "1922-03-09",
     "birth_year": 1922,
+    "hand": "右投右打"
+  },
+  "ind/1947028.html": {
+    "birth_date": "1928-02-09",
+    "birth_year": 1928,
     "hand": "右投右打"
   },
   "ind/1948003.html": {
@@ -672,6 +702,11 @@
   "ind/1948015.html": {
     "birth_date": "1920-06-23",
     "birth_year": 1920,
+    "hand": "右投右打"
+  },
+  "ind/1948017.html": {
+    "birth_date": "1923-12-10",
+    "birth_year": 1923,
     "hand": "右投右打"
   },
   "ind/1948018.html": {
@@ -773,6 +808,11 @@
     "birth_date": "1922-07-09",
     "birth_year": 1922,
     "hand": "右投右打"
+  },
+  "ind/1948049.html": {
+    "birth_date": "1924-09-09",
+    "birth_year": 1924,
+    "hand": "左投左打"
   },
   "ind/1949001.html": {
     "birth_date": "1925-01-06",
@@ -924,10 +964,20 @@
     "birth_year": 1919,
     "hand": "右投右打"
   },
+  "ind/1950005.html": {
+    "birth_date": "1931-01-06",
+    "birth_year": 1931,
+    "hand": "右投右打"
+  },
   "ind/1950006.html": {
     "birth_date": "1926-11-16",
     "birth_year": 1926,
     "hand": "左投左打"
+  },
+  "ind/1950008.html": {
+    "birth_date": "1925-06-10",
+    "birth_year": 1925,
+    "hand": "右投右打"
   },
   "ind/1950009.html": {
     "birth_date": "1926-12-03",
@@ -942,6 +992,11 @@
   "ind/1950011.html": {
     "birth_date": "1924-06-10",
     "birth_year": 1924,
+    "hand": "右投右打"
+  },
+  "ind/1950012.html": {
+    "birth_date": "1917-07-10",
+    "birth_year": 1917,
     "hand": "右投右打"
   },
   "ind/1950013.html": {
@@ -1029,6 +1084,16 @@
     "birth_year": 1931,
     "hand": "右投右打"
   },
+  "ind/1950037.html": {
+    "birth_date": "1921-03-15",
+    "birth_year": 1921,
+    "hand": "右投右打"
+  },
+  "ind/1950039.html": {
+    "birth_date": "1925-04-24",
+    "birth_year": 1925,
+    "hand": "右投右打"
+  },
   "ind/1950040.html": {
     "birth_date": "1931-04-26",
     "birth_year": 1931,
@@ -1074,6 +1139,11 @@
     "birth_year": 1922,
     "hand": "左投左打"
   },
+  "ind/1950052.html": {
+    "birth_date": "1931-05-06",
+    "birth_year": 1931,
+    "hand": "右投右打"
+  },
   "ind/1950054.html": {
     "birth_date": "1933-08-01",
     "birth_year": 1933,
@@ -1112,6 +1182,11 @@
   "ind/1950073.html": {
     "birth_date": "1932-03-24",
     "birth_year": 1932,
+    "hand": "右投右打"
+  },
+  "ind/1950074.html": {
+    "birth_date": "1922-10-25",
+    "birth_year": 1922,
     "hand": "右投右打"
   },
   "ind/1950075.html": {
@@ -1159,6 +1234,11 @@
     "birth_year": 1918,
     "hand": "左投左打"
   },
+  "ind/1950091.html": {
+    "birth_date": "1925-01-24",
+    "birth_year": 1925,
+    "hand": "左投左打"
+  },
   "ind/1950094.html": {
     "birth_date": "1930-12-10",
     "birth_year": 1930,
@@ -1187,6 +1267,11 @@
   "ind/1950102.html": {
     "birth_date": "1926-11-04",
     "birth_year": 1926,
+    "hand": "右投右打"
+  },
+  "ind/1950103.html": {
+    "birth_date": "1924-02-12",
+    "birth_year": 1924,
     "hand": "右投右打"
   },
   "ind/1950104.html": {
@@ -1219,6 +1304,11 @@
     "birth_year": 1929,
     "hand": "右投右打"
   },
+  "ind/1950111.html": {
+    "birth_date": "1922-12-03",
+    "birth_year": 1922,
+    "hand": "右投右打"
+  },
   "ind/1950112.html": {
     "birth_date": "1926-01-01",
     "birth_year": 1926,
@@ -1237,6 +1327,11 @@
   "ind/1950116.html": {
     "birth_date": "1924-10-08",
     "birth_year": 1924,
+    "hand": "右投右打"
+  },
+  "ind/1950117.html": {
+    "birth_date": "",
+    "birth_year": null,
     "hand": "右投右打"
   },
   "ind/1950119.html": {
@@ -1309,6 +1404,11 @@
     "birth_year": 1932,
     "hand": "右投右打"
   },
+  "ind/1950143.html": {
+    "birth_date": "1923-09-12",
+    "birth_year": 1923,
+    "hand": "右投右打"
+  },
   "ind/1950144.html": {
     "birth_date": "",
     "birth_year": null,
@@ -1317,6 +1417,11 @@
   "ind/1950145.html": {
     "birth_date": "1923-11-30",
     "birth_year": 1923,
+    "hand": "右投右打"
+  },
+  "ind/1950147.html": {
+    "birth_date": "1924-01-02",
+    "birth_year": 1924,
     "hand": "右投右打"
   },
   "ind/1950148.html": {
@@ -1379,6 +1484,11 @@
     "birth_year": 1931,
     "hand": "左投左打"
   },
+  "ind/1950162.html": {
+    "birth_date": "1930-01-31",
+    "birth_year": 1930,
+    "hand": "右投右打"
+  },
   "ind/1950164.html": {
     "birth_date": "1921-08-16",
     "birth_year": 1921,
@@ -1419,6 +1529,16 @@
     "birth_year": 1921,
     "hand": "右投右打"
   },
+  "ind/1950175.html": {
+    "birth_date": "1930-12-13",
+    "birth_year": 1930,
+    "hand": "左投左打"
+  },
+  "ind/1950176.html": {
+    "birth_date": "1923-09-25",
+    "birth_year": 1923,
+    "hand": "左投左打"
+  },
   "ind/1950177.html": {
     "birth_date": "1931-05-07",
     "birth_year": 1931,
@@ -1439,10 +1559,20 @@
     "birth_year": 1926,
     "hand": "右投右打"
   },
+  "ind/1950187.html": {
+    "birth_date": "1931-02-26",
+    "birth_year": 1931,
+    "hand": "右投右打"
+  },
   "ind/1950188.html": {
     "birth_date": "1921-01-01",
     "birth_year": 1921,
     "hand": "右投右打"
+  },
+  "ind/1951001.html": {
+    "birth_date": "1930-09-21",
+    "birth_year": 1930,
+    "hand": "左投左打"
   },
   "ind/1951002.html": {
     "birth_date": "1933-10-15",
@@ -1467,6 +1597,16 @@
   "ind/1951008.html": {
     "birth_date": "1931-03-05",
     "birth_year": 1931,
+    "hand": "右投右打"
+  },
+  "ind/1951010.html": {
+    "birth_date": "1932-08-07",
+    "birth_year": 1932,
+    "hand": "左投左打"
+  },
+  "ind/1951012.html": {
+    "birth_date": "1924-10-07",
+    "birth_year": 1924,
     "hand": "右投右打"
   },
   "ind/1951017.html": {
@@ -1522,6 +1662,11 @@
   "ind/1951036.html": {
     "birth_date": "1932-02-01",
     "birth_year": 1932,
+    "hand": "右投右打"
+  },
+  "ind/1951039.html": {
+    "birth_date": "1931-10-13",
+    "birth_year": 1931,
     "hand": "右投右打"
   },
   "ind/1951042.html": {
@@ -1689,6 +1834,11 @@
     "birth_year": 1930,
     "hand": "右投右打"
   },
+  "ind/1952047.html": {
+    "birth_date": "1933-04-20",
+    "birth_year": 1933,
+    "hand": "右投右打"
+  },
   "ind/1952048.html": {
     "birth_date": "1931-07-01",
     "birth_year": 1931,
@@ -1758,6 +1908,11 @@
     "birth_date": "1928-09-23",
     "birth_year": 1928,
     "hand": "左投左打"
+  },
+  "ind/1952066.html": {
+    "birth_date": "1932-06-22",
+    "birth_year": 1932,
+    "hand": "右投右打"
   },
   "ind/1952068.html": {
     "birth_date": "1930-11-03",
@@ -1834,6 +1989,16 @@
     "birth_year": 1922,
     "hand": "右投右打"
   },
+  "ind/1952090.html": {
+    "birth_date": "1926-05-10",
+    "birth_year": 1926,
+    "hand": "右投右打"
+  },
+  "ind/1952091.html": {
+    "birth_date": "1930-07-28",
+    "birth_year": 1930,
+    "hand": "右投右打"
+  },
   "ind/1952092.html": {
     "birth_date": "1932-05-01",
     "birth_year": 1932,
@@ -1841,6 +2006,11 @@
   },
   "ind/1952093.html": {
     "birth_date": "1933-06-17",
+    "birth_year": 1933,
+    "hand": "右投右打"
+  },
+  "ind/1952094.html": {
+    "birth_date": "1933-01-01",
     "birth_year": 1933,
     "hand": "右投右打"
   },
@@ -2064,6 +2234,11 @@
     "birth_year": 1935,
     "hand": "右投右打"
   },
+  "ind/1953062.html": {
+    "birth_date": "1933-04-10",
+    "birth_year": 1933,
+    "hand": "右投右打"
+  },
   "ind/1953064.html": {
     "birth_date": "1935-07-18",
     "birth_year": 1935,
@@ -2081,6 +2256,11 @@
   },
   "ind/1953069.html": {
     "birth_date": "1934-09-08",
+    "birth_year": 1934,
+    "hand": "右投右打"
+  },
+  "ind/1953070.html": {
+    "birth_date": "1934-05-18",
     "birth_year": 1934,
     "hand": "右投右打"
   },
@@ -2103,6 +2283,16 @@
     "birth_date": "1934-08-09",
     "birth_year": 1934,
     "hand": "左投左打"
+  },
+  "ind/1953076.html": {
+    "birth_date": "",
+    "birth_year": null,
+    "hand": "右投左打"
+  },
+  "ind/1953077.html": {
+    "birth_date": "1934-04-03",
+    "birth_year": 1934,
+    "hand": "右投右打"
   },
   "ind/1953078.html": {
     "birth_date": "1931-02-13",
@@ -2179,6 +2369,11 @@
     "birth_year": 1933,
     "hand": "左投左打"
   },
+  "ind/1954001.html": {
+    "birth_date": "1935-06-06",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1954003.html": {
     "birth_date": "1935-11-13",
     "birth_year": 1935,
@@ -2186,6 +2381,11 @@
   },
   "ind/1954004.html": {
     "birth_date": "1935-06-28",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
+  "ind/1954005.html": {
+    "birth_date": "1935-02-03",
     "birth_year": 1935,
     "hand": "右投右打"
   },
@@ -2203,6 +2403,11 @@
     "birth_date": "1931-12-09",
     "birth_year": 1931,
     "hand": "左投左打"
+  },
+  "ind/1954010.html": {
+    "birth_date": "1934-04-25",
+    "birth_year": 1934,
+    "hand": "右投右打"
   },
   "ind/1954011.html": {
     "birth_date": "1935-05-17",
@@ -2249,10 +2454,20 @@
     "birth_year": 1935,
     "hand": "右投右打"
   },
+  "ind/1954035.html": {
+    "birth_date": "1932-06-13",
+    "birth_year": 1932,
+    "hand": "左投左打"
+  },
   "ind/1954039.html": {
     "birth_date": "1936-02-28",
     "birth_year": 1936,
     "hand": "左投右打"
+  },
+  "ind/1954043.html": {
+    "birth_date": "1934-04-03",
+    "birth_year": 1934,
+    "hand": "右投右打"
   },
   "ind/1954045.html": {
     "birth_date": "1933-07-01",
@@ -2334,6 +2549,11 @@
     "birth_year": 1935,
     "hand": "右投右打"
   },
+  "ind/1954072.html": {
+    "birth_date": "1932-05-15",
+    "birth_year": 1932,
+    "hand": "左投左打"
+  },
   "ind/1954073.html": {
     "birth_date": "1935-07-03",
     "birth_year": 1935,
@@ -2344,15 +2564,30 @@
     "birth_year": 1932,
     "hand": "右投右打"
   },
+  "ind/1954078.html": {
+    "birth_date": "1935-02-05",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1954079.html": {
     "birth_date": "1934-08-08",
     "birth_year": 1934,
+    "hand": "右投右打"
+  },
+  "ind/1954080.html": {
+    "birth_date": "1931-08-06",
+    "birth_year": 1931,
     "hand": "右投右打"
   },
   "ind/1954081.html": {
     "birth_date": "1934-02-27",
     "birth_year": 1934,
     "hand": "左投左打"
+  },
+  "ind/1954082.html": {
+    "birth_date": "1933-05-08",
+    "birth_year": 1933,
+    "hand": "右投右打"
   },
   "ind/1954083.html": {
     "birth_date": "1935-06-29",
@@ -2398,6 +2633,11 @@
     "birth_date": "1929-01-18",
     "birth_year": 1929,
     "hand": "右投右打"
+  },
+  "ind/1954099.html": {
+    "birth_date": "1931-02-17",
+    "birth_year": 1931,
+    "hand": "左投左打"
   },
   "ind/1954102.html": {
     "birth_date": "1932-02-16",
@@ -2499,6 +2739,11 @@
     "birth_year": 1936,
     "hand": "右投右打"
   },
+  "ind/1955002.html": {
+    "birth_date": "1934-09-07",
+    "birth_year": 1934,
+    "hand": "右投右打"
+  },
   "ind/1955004.html": {
     "birth_date": "1936-07-02",
     "birth_year": 1936,
@@ -2584,6 +2829,11 @@
     "birth_year": 1934,
     "hand": "左投左打"
   },
+  "ind/1955036.html": {
+    "birth_date": "1936-06-27",
+    "birth_year": 1936,
+    "hand": "右投右打"
+  },
   "ind/1955037.html": {
     "birth_date": "1933-12-04",
     "birth_year": 1933,
@@ -2629,9 +2879,19 @@
     "birth_year": 1935,
     "hand": "右投右打"
   },
+  "ind/1955052.html": {
+    "birth_date": "1933-12-17",
+    "birth_year": 1933,
+    "hand": "左投右打"
+  },
   "ind/1955053.html": {
     "birth_date": "1934-04-01",
     "birth_year": 1934,
+    "hand": "左投左打"
+  },
+  "ind/1955056.html": {
+    "birth_date": "1935-11-11",
+    "birth_year": 1935,
     "hand": "左投左打"
   },
   "ind/1955057.html": {
@@ -2789,6 +3049,16 @@
     "birth_year": 1933,
     "hand": "右投右打"
   },
+  "ind/1955121.html": {
+    "birth_date": "1935-07-07",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
+  "ind/1955122.html": {
+    "birth_date": "1935-08-01",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1955123.html": {
     "birth_date": "1933-04-26",
     "birth_year": 1933,
@@ -2817,6 +3087,11 @@
   "ind/1955131.html": {
     "birth_date": "1936-05-23",
     "birth_year": 1936,
+    "hand": "右投右打"
+  },
+  "ind/1955132.html": {
+    "birth_date": "1937-09-20",
+    "birth_year": 1937,
     "hand": "右投右打"
   },
   "ind/1955134.html": {
@@ -2874,6 +3149,11 @@
     "birth_year": 1925,
     "hand": "右投右打"
   },
+  "ind/1956010.html": {
+    "birth_date": "1935-04-09",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1956011.html": {
     "birth_date": "1929-11-28",
     "birth_year": 1929,
@@ -2909,6 +3189,11 @@
     "birth_year": 1932,
     "hand": "右投右打"
   },
+  "ind/1956023.html": {
+    "birth_date": "1935-08-18",
+    "birth_year": 1935,
+    "hand": "左投左打"
+  },
   "ind/1956024.html": {
     "birth_date": "1932-01-02",
     "birth_year": 1932,
@@ -2924,6 +3209,11 @@
     "birth_year": 1933,
     "hand": "左投左打"
   },
+  "ind/1956032.html": {
+    "birth_date": "1937-01-12",
+    "birth_year": 1937,
+    "hand": "右投右打"
+  },
   "ind/1956033.html": {
     "birth_date": "1937-09-18",
     "birth_year": 1937,
@@ -2932,6 +3222,11 @@
   "ind/1956037.html": {
     "birth_date": "1936-08-28",
     "birth_year": 1936,
+    "hand": "右投右打"
+  },
+  "ind/1956041.html": {
+    "birth_date": "1934-01-12",
+    "birth_year": 1934,
     "hand": "右投右打"
   },
   "ind/1956042.html": {
@@ -2952,6 +3247,11 @@
   "ind/1956049.html": {
     "birth_date": "1937-04-21",
     "birth_year": 1937,
+    "hand": "右投右打"
+  },
+  "ind/1956051.html": {
+    "birth_date": "1936-09-18",
+    "birth_year": 1936,
     "hand": "右投右打"
   },
   "ind/1956052.html": {
@@ -3029,6 +3329,11 @@
     "birth_year": 1933,
     "hand": "右投右打"
   },
+  "ind/1956074.html": {
+    "birth_date": "1931-08-16",
+    "birth_year": 1931,
+    "hand": "右投右打"
+  },
   "ind/1956076.html": {
     "birth_date": "1932-10-02",
     "birth_year": 1932,
@@ -3038,6 +3343,11 @@
     "birth_date": "1937-12-24",
     "birth_year": 1937,
     "hand": "左投左打"
+  },
+  "ind/1956078.html": {
+    "birth_date": "1937-04-20",
+    "birth_year": 1937,
+    "hand": "右投右打"
   },
   "ind/1956084.html": {
     "birth_date": "1934-08-26",
@@ -3109,6 +3419,11 @@
     "birth_year": 1936,
     "hand": "右投右打"
   },
+  "ind/1956105.html": {
+    "birth_date": "1935-07-19",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1956107.html": {
     "birth_date": "1937-09-17",
     "birth_year": 1937,
@@ -3129,10 +3444,20 @@
     "birth_year": 1937,
     "hand": "右投右打"
   },
+  "ind/1956112.html": {
+    "birth_date": "1935-09-20",
+    "birth_year": 1935,
+    "hand": "左投左打"
+  },
   "ind/1957001.html": {
     "birth_date": "1934-07-17",
     "birth_year": 1934,
     "hand": "左投左打"
+  },
+  "ind/1957002.html": {
+    "birth_date": "1934-01-01",
+    "birth_year": 1934,
+    "hand": "右投右打"
   },
   "ind/1957004.html": {
     "birth_date": "1934-04-09",
@@ -3224,6 +3549,11 @@
     "birth_year": 1935,
     "hand": "左投左打"
   },
+  "ind/1957041.html": {
+    "birth_date": "1938-10-06",
+    "birth_year": 1938,
+    "hand": "右投右打"
+  },
   "ind/1957042.html": {
     "birth_date": "1936-04-11",
     "birth_year": 1936,
@@ -3237,6 +3567,11 @@
   "ind/1957045.html": {
     "birth_date": "1938-07-05",
     "birth_year": 1938,
+    "hand": "右投右打"
+  },
+  "ind/1957046.html": {
+    "birth_date": "1936-01-01",
+    "birth_year": 1936,
     "hand": "右投右打"
   },
   "ind/1957047.html": {
@@ -3302,6 +3637,11 @@
   "ind/1957064.html": {
     "birth_date": "1937-06-09",
     "birth_year": 1937,
+    "hand": "右投右打"
+  },
+  "ind/1957065.html": {
+    "birth_date": "1934-07-31",
+    "birth_year": 1934,
     "hand": "右投右打"
   },
   "ind/1957066.html": {
@@ -3414,6 +3754,11 @@
     "birth_year": 1935,
     "hand": "右投右打"
   },
+  "ind/1958030.html": {
+    "birth_date": "1939-11-25",
+    "birth_year": 1939,
+    "hand": "右投右打"
+  },
   "ind/1958032.html": {
     "birth_date": "1938-08-27",
     "birth_year": 1938,
@@ -3436,6 +3781,11 @@
   },
   "ind/1958039.html": {
     "birth_date": "1938-06-09",
+    "birth_year": 1938,
+    "hand": "右投右打"
+  },
+  "ind/1958042.html": {
+    "birth_date": "1938-10-10",
     "birth_year": 1938,
     "hand": "右投右打"
   },
@@ -3464,6 +3814,11 @@
     "birth_year": 1936,
     "hand": "右投右打"
   },
+  "ind/1958050.html": {
+    "birth_date": "1935-02-19",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
   "ind/1958051.html": {
     "birth_date": "1935-05-02",
     "birth_year": 1935,
@@ -3477,6 +3832,11 @@
   "ind/1958054.html": {
     "birth_date": "1931-04-20",
     "birth_year": 1931,
+    "hand": "右投右打"
+  },
+  "ind/1958056.html": {
+    "birth_date": "1936-03-25",
+    "birth_year": 1936,
     "hand": "右投右打"
   },
   "ind/1958057.html": {
@@ -3504,10 +3864,20 @@
     "birth_year": 1938,
     "hand": "左投左打"
   },
+  "ind/1958063.html": {
+    "birth_date": "1934-07-15",
+    "birth_year": 1934,
+    "hand": "右投右打"
+  },
   "ind/1958065.html": {
     "birth_date": "1936-10-18",
     "birth_year": 1936,
     "hand": "右投右打"
+  },
+  "ind/1958066.html": {
+    "birth_date": "1938-11-17",
+    "birth_year": 1938,
+    "hand": "左投左打"
   },
   "ind/1958067.html": {
     "birth_date": "1935-10-31",
@@ -3549,6 +3919,11 @@
     "birth_year": 1922,
     "hand": "右投右打"
   },
+  "ind/1959002.html": {
+    "birth_date": "1936-09-28",
+    "birth_year": 1936,
+    "hand": "左投左打"
+  },
   "ind/1959003.html": {
     "birth_date": "1937-12-17",
     "birth_year": 1937,
@@ -3561,6 +3936,11 @@
   },
   "ind/1959005.html": {
     "birth_date": "1937-04-03",
+    "birth_year": 1937,
+    "hand": "右投右打"
+  },
+  "ind/1959006.html": {
+    "birth_date": "1937-05-02",
     "birth_year": 1937,
     "hand": "右投右打"
   },
@@ -3604,6 +3984,11 @@
     "birth_year": 1936,
     "hand": "右投右打"
   },
+  "ind/1959022.html": {
+    "birth_date": "1937-07-15",
+    "birth_year": 1937,
+    "hand": "右投右打"
+  },
   "ind/1959025.html": {
     "birth_date": "1937-01-27",
     "birth_year": 1937,
@@ -3614,9 +3999,19 @@
     "birth_year": 1935,
     "hand": "右投左打"
   },
+  "ind/1959027.html": {
+    "birth_date": "1940-09-26",
+    "birth_year": 1940,
+    "hand": "右投右打"
+  },
   "ind/1959028.html": {
     "birth_date": "1940-07-15",
     "birth_year": 1940,
+    "hand": "右投右打"
+  },
+  "ind/1959029.html": {
+    "birth_date": "1936-03-21",
+    "birth_year": 1936,
     "hand": "右投右打"
   },
   "ind/1959031.html": {
@@ -3632,6 +4027,11 @@
   "ind/1959035.html": {
     "birth_date": "1940-04-25",
     "birth_year": 1940,
+    "hand": "左投左打"
+  },
+  "ind/1959038.html": {
+    "birth_date": "1937-06-21",
+    "birth_year": 1937,
     "hand": "左投左打"
   },
   "ind/1959039.html": {
@@ -3681,6 +4081,16 @@
   },
   "ind/1959054.html": {
     "birth_date": "1939-12-04",
+    "birth_year": 1939,
+    "hand": "右投右打"
+  },
+  "ind/1959055.html": {
+    "birth_date": "1935-11-12",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
+  "ind/1959057.html": {
+    "birth_date": "1939-05-02",
     "birth_year": 1939,
     "hand": "右投右打"
   },
@@ -3737,6 +4147,16 @@
   "ind/1959072.html": {
     "birth_date": "1936-08-18",
     "birth_year": 1936,
+    "hand": "右投右打"
+  },
+  "ind/1959075.html": {
+    "birth_date": "1935-02-27",
+    "birth_year": 1935,
+    "hand": "右投右打"
+  },
+  "ind/1960001.html": {
+    "birth_date": "1937-04-01",
+    "birth_year": 1937,
     "hand": "右投右打"
   },
   "ind/1960002.html": {
@@ -3869,6 +4289,11 @@
     "birth_year": 1932,
     "hand": "右投左打"
   },
+  "ind/1960057.html": {
+    "birth_date": "1941-04-06",
+    "birth_year": 1941,
+    "hand": "右投右打"
+  },
   "ind/1960060.html": {
     "birth_date": "1935-01-20",
     "birth_year": 1935,
@@ -3899,6 +4324,11 @@
     "birth_year": 1941,
     "hand": "右投右打"
   },
+  "ind/1960069.html": {
+    "birth_date": "1941-06-18",
+    "birth_year": 1941,
+    "hand": "右投右打"
+  },
   "ind/1960071.html": {
     "birth_date": "1937-04-28",
     "birth_year": 1937,
@@ -3909,10 +4339,25 @@
     "birth_year": 1942,
     "hand": "右投右打"
   },
+  "ind/1961006.html": {
+    "birth_date": "1936-03-12",
+    "birth_year": 1936,
+    "hand": "右投右打"
+  },
   "ind/1961007.html": {
     "birth_date": "1942-08-25",
     "birth_year": 1942,
     "hand": "左投左打"
+  },
+  "ind/1961012.html": {
+    "birth_date": "1942-03-24",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
+  "ind/1961013.html": {
+    "birth_date": "1941-11-28",
+    "birth_year": 1941,
+    "hand": "右投右打"
   },
   "ind/1961014.html": {
     "birth_date": "1942-04-24",
@@ -3923,6 +4368,11 @@
     "birth_date": "1940-12-23",
     "birth_year": 1940,
     "hand": "左投両打"
+  },
+  "ind/1961016.html": {
+    "birth_date": "1939-07-10",
+    "birth_year": 1939,
+    "hand": "右投右打"
   },
   "ind/1961018.html": {
     "birth_date": "1940-11-10",
@@ -3958,6 +4408,11 @@
     "birth_date": "1936-07-13",
     "birth_year": 1936,
     "hand": "右投右打"
+  },
+  "ind/1961037.html": {
+    "birth_date": "1938-05-10",
+    "birth_year": 1938,
+    "hand": "左投左打"
   },
   "ind/1961038.html": {
     "birth_date": "1942-06-17",
@@ -4039,6 +4494,11 @@
     "birth_year": 1940,
     "hand": "右投左打"
   },
+  "ind/1961070.html": {
+    "birth_date": "1942-09-13",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
   "ind/1961072.html": {
     "birth_date": "1943-01-03",
     "birth_year": 1943,
@@ -4047,6 +4507,11 @@
   "ind/1961073.html": {
     "birth_date": "1937-11-09",
     "birth_year": 1937,
+    "hand": "右投右打"
+  },
+  "ind/1961074.html": {
+    "birth_date": "1935-02-05",
+    "birth_year": 1935,
     "hand": "右投右打"
   },
   "ind/1961076.html": {
@@ -4149,9 +4614,19 @@
     "birth_year": 1940,
     "hand": "右投右打"
   },
+  "ind/1962013.html": {
+    "birth_date": "1942-09-28",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
   "ind/1962014.html": {
     "birth_date": "1941-06-04",
     "birth_year": 1941,
+    "hand": "右投右打"
+  },
+  "ind/1962015.html": {
+    "birth_date": "1940-01-01",
+    "birth_year": 1940,
     "hand": "右投右打"
   },
   "ind/1962016.html": {
@@ -4219,6 +4694,11 @@
     "birth_year": 1942,
     "hand": "右投右打"
   },
+  "ind/1962047.html": {
+    "birth_date": "1931-08-15",
+    "birth_year": 1931,
+    "hand": "右投右打"
+  },
   "ind/1962048.html": {
     "birth_date": "1940-01-05",
     "birth_year": 1940,
@@ -4249,9 +4729,19 @@
     "birth_year": 1941,
     "hand": "右投右打"
   },
+  "ind/1962054.html": {
+    "birth_date": "1943-07-12",
+    "birth_year": 1943,
+    "hand": "右投右打"
+  },
   "ind/1962056.html": {
     "birth_date": "1943-06-28",
     "birth_year": 1943,
+    "hand": "右投右打"
+  },
+  "ind/1962059.html": {
+    "birth_date": "1939-12-11",
+    "birth_year": 1939,
     "hand": "右投右打"
   },
   "ind/1962065.html": {
@@ -4343,6 +4833,11 @@
     "birth_date": "1936-07-20",
     "birth_year": 1936,
     "hand": "左投左打"
+  },
+  "ind/1962091.html": {
+    "birth_date": "1937-03-12",
+    "birth_year": 1937,
+    "hand": "右投右打"
   },
   "ind/1962092.html": {
     "birth_date": "1938-01-15",
@@ -4449,6 +4944,11 @@
     "birth_year": 1935,
     "hand": "左投右打"
   },
+  "ind/1963019.html": {
+    "birth_date": "1942-08-14",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
   "ind/1963020.html": {
     "birth_date": "1941-11-27",
     "birth_year": 1941,
@@ -4468,6 +4968,11 @@
     "birth_date": "1944-08-17",
     "birth_year": 1944,
     "hand": "右投右打"
+  },
+  "ind/1963028.html": {
+    "birth_date": "1939-08-29",
+    "birth_year": 1939,
+    "hand": "左投左打"
   },
   "ind/1963029.html": {
     "birth_date": "1940-07-07",
@@ -4493,6 +4998,11 @@
     "birth_date": "1944-04-23",
     "birth_year": 1944,
     "hand": "右投右打"
+  },
+  "ind/1963036.html": {
+    "birth_date": "1939-10-08",
+    "birth_year": 1939,
+    "hand": "左投左打"
   },
   "ind/1963037.html": {
     "birth_date": "1942-06-18",
@@ -4549,6 +5059,11 @@
     "birth_year": 1931,
     "hand": "左投左打"
   },
+  "ind/1963055.html": {
+    "birth_date": "1941-01-03",
+    "birth_year": 1941,
+    "hand": "左投左打"
+  },
   "ind/1963058.html": {
     "birth_date": "1944-05-06",
     "birth_year": 1944,
@@ -4558,6 +5073,11 @@
     "birth_date": "1940-05-17",
     "birth_year": 1940,
     "hand": "右投右打"
+  },
+  "ind/1963060.html": {
+    "birth_date": "1940-09-16",
+    "birth_year": 1940,
+    "hand": "左投左打"
   },
   "ind/1963062.html": {
     "birth_date": "1941-02-13",
@@ -4572,6 +5092,16 @@
   "ind/1963064.html": {
     "birth_date": "1944-02-09",
     "birth_year": 1944,
+    "hand": "右投右打"
+  },
+  "ind/1963065.html": {
+    "birth_date": "1944-09-06",
+    "birth_year": 1944,
+    "hand": "左投左打"
+  },
+  "ind/1963068.html": {
+    "birth_date": "1939-06-11",
+    "birth_year": 1939,
     "hand": "右投右打"
   },
   "ind/1963069.html": {
@@ -4669,6 +5199,11 @@
     "birth_year": 1942,
     "hand": "右投右打"
   },
+  "ind/1964034.html": {
+    "birth_date": "1941-09-07",
+    "birth_year": 1941,
+    "hand": "右投右打"
+  },
   "ind/1964035.html": {
     "birth_date": "1945-02-15",
     "birth_year": 1945,
@@ -4677,6 +5212,11 @@
   "ind/1964037.html": {
     "birth_date": "1942-11-26",
     "birth_year": 1942,
+    "hand": "右投右打"
+  },
+  "ind/1964039.html": {
+    "birth_date": "1940-07-04",
+    "birth_year": 1940,
     "hand": "右投右打"
   },
   "ind/1964040.html": {
@@ -4707,6 +5247,11 @@
   "ind/1964046.html": {
     "birth_date": "1945-05-16",
     "birth_year": 1945,
+    "hand": "右投右打"
+  },
+  "ind/1964047.html": {
+    "birth_date": "1942-04-08",
+    "birth_year": 1942,
     "hand": "右投右打"
   },
   "ind/1964048.html": {
@@ -4819,6 +5364,11 @@
     "birth_year": 1927,
     "hand": "右投右打"
   },
+  "ind/1964086.html": {
+    "birth_date": "1940-07-04",
+    "birth_year": 1940,
+    "hand": "左投左打"
+  },
   "ind/1964087.html": {
     "birth_date": "1941-09-16",
     "birth_year": 1941,
@@ -4828,6 +5378,11 @@
     "birth_date": "1945-07-27",
     "birth_year": 1945,
     "hand": "右投右打"
+  },
+  "ind/1965001.html": {
+    "birth_date": "1944-01-08",
+    "birth_year": 1944,
+    "hand": "右投左打"
   },
   "ind/1965003.html": {
     "birth_date": "1947-03-27",
@@ -4984,6 +5539,11 @@
     "birth_year": 1945,
     "hand": "左投左打"
   },
+  "ind/1965057.html": {
+    "birth_date": "1932-03-02",
+    "birth_year": 1932,
+    "hand": "右投右打"
+  },
   "ind/1965058.html": {
     "birth_date": "1943-04-23",
     "birth_year": 1943,
@@ -4992,6 +5552,11 @@
   "ind/1965060.html": {
     "birth_date": "1930-11-06",
     "birth_year": 1930,
+    "hand": "右投右打"
+  },
+  "ind/1965064.html": {
+    "birth_date": "1946-09-01",
+    "birth_year": 1946,
     "hand": "右投右打"
   },
   "ind/1965066.html": {
@@ -5034,9 +5599,34 @@
     "birth_year": 1942,
     "hand": "右投右打"
   },
+  "ind/1966001.html": {
+    "birth_date": "1948-02-12",
+    "birth_year": 1948,
+    "hand": "右投右打"
+  },
   "ind/1966002.html": {
     "birth_date": "1947-04-09",
     "birth_year": 1947,
+    "hand": "右投右打"
+  },
+  "ind/1966003.html": {
+    "birth_date": "1947-09-10",
+    "birth_year": 1947,
+    "hand": "右投右打"
+  },
+  "ind/1966004.html": {
+    "birth_date": "1942-04-29",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
+  "ind/1966005.html": {
+    "birth_date": "1943-09-08",
+    "birth_year": 1943,
+    "hand": "右投右打"
+  },
+  "ind/1966008.html": {
+    "birth_date": "1943-08-04",
+    "birth_year": 1943,
     "hand": "右投右打"
   },
   "ind/1966010.html": {
@@ -5179,6 +5769,11 @@
     "birth_year": 1947,
     "hand": "右投右打"
   },
+  "ind/1966061.html": {
+    "birth_date": "1945-07-20",
+    "birth_year": 1945,
+    "hand": "左投左打"
+  },
   "ind/1966064.html": {
     "birth_date": "1942-07-23",
     "birth_year": 1942,
@@ -5244,6 +5839,11 @@
     "birth_year": 1944,
     "hand": "右投右打"
   },
+  "ind/1967022.html": {
+    "birth_date": "1948-06-06",
+    "birth_year": 1948,
+    "hand": "左投左打"
+  },
   "ind/1967024.html": {
     "birth_date": "1948-01-20",
     "birth_year": 1948,
@@ -5266,6 +5866,11 @@
   },
   "ind/1967030.html": {
     "birth_date": "1943-07-13",
+    "birth_year": 1943,
+    "hand": "右投右打"
+  },
+  "ind/1967032.html": {
+    "birth_date": "1943-06-28",
     "birth_year": 1943,
     "hand": "右投右打"
   },
@@ -5303,6 +5908,16 @@
     "birth_date": "1947-04-12",
     "birth_year": 1947,
     "hand": "左投左打"
+  },
+  "ind/1967046.html": {
+    "birth_date": "1948-07-07",
+    "birth_year": 1948,
+    "hand": "右投右打"
+  },
+  "ind/1967047.html": {
+    "birth_date": "1948-04-10",
+    "birth_year": 1948,
+    "hand": "右投右打"
   },
   "ind/1967048.html": {
     "birth_date": "1948-10-11",
@@ -5374,10 +5989,20 @@
     "birth_year": 1944,
     "hand": "右投右打"
   },
+  "ind/1967068.html": {
+    "birth_date": "1943-09-12",
+    "birth_year": 1943,
+    "hand": "右投右打"
+  },
   "ind/1967069.html": {
     "birth_date": "1948-05-21",
     "birth_year": 1948,
     "hand": "左投左打"
+  },
+  "ind/1967070.html": {
+    "birth_date": "1948-07-08",
+    "birth_year": 1948,
+    "hand": "右投右打"
   },
   "ind/1967071.html": {
     "birth_date": "1944-10-20",
@@ -5398,6 +6023,11 @@
     "birth_date": "1933-03-20",
     "birth_year": 1933,
     "hand": "右投左打"
+  },
+  "ind/1968003.html": {
+    "birth_date": "1945-11-25",
+    "birth_year": 1945,
+    "hand": "右投右打"
   },
   "ind/1968004.html": {
     "birth_date": "1946-05-01",
@@ -5423,6 +6053,11 @@
     "birth_date": "1945-08-01",
     "birth_year": 1945,
     "hand": "左投左打"
+  },
+  "ind/1968014.html": {
+    "birth_date": "1949-04-08",
+    "birth_year": 1949,
+    "hand": "右投右打"
   },
   "ind/1968015.html": {
     "birth_date": "1947-06-21",
@@ -5452,6 +6087,11 @@
   "ind/1968022.html": {
     "birth_date": "1935-04-14",
     "birth_year": 1935,
+    "hand": "左投左打"
+  },
+  "ind/1968024.html": {
+    "birth_date": "1949-05-05",
+    "birth_year": 1949,
     "hand": "左投左打"
   },
   "ind/1968025.html": {
@@ -5584,6 +6224,21 @@
     "birth_year": 1945,
     "hand": "右投左打"
   },
+  "ind/1969008.html": {
+    "birth_date": "1948-09-06",
+    "birth_year": 1948,
+    "hand": "左投左打"
+  },
+  "ind/1969010.html": {
+    "birth_date": "1946-07-15",
+    "birth_year": 1946,
+    "hand": "左投左打"
+  },
+  "ind/1969011.html": {
+    "birth_date": "1948-02-17",
+    "birth_year": 1948,
+    "hand": "左投左打"
+  },
   "ind/1969012.html": {
     "birth_date": "1951-03-01",
     "birth_year": 1951,
@@ -5609,6 +6264,16 @@
     "birth_year": 1946,
     "hand": "右投右打"
   },
+  "ind/1969020.html": {
+    "birth_date": "1949-04-23",
+    "birth_year": 1949,
+    "hand": "右投右打"
+  },
+  "ind/1969021.html": {
+    "birth_date": "1944-04-21",
+    "birth_year": 1944,
+    "hand": "左投左打"
+  },
   "ind/1969022.html": {
     "birth_date": "1936-11-22",
     "birth_year": 1936,
@@ -5624,6 +6289,11 @@
     "birth_year": 1945,
     "hand": "右投右打"
   },
+  "ind/1969025.html": {
+    "birth_date": "1934-06-03",
+    "birth_year": 1934,
+    "hand": "左投左打"
+  },
   "ind/1969026.html": {
     "birth_date": "1937-02-12",
     "birth_year": 1937,
@@ -5636,6 +6306,11 @@
   },
   "ind/1969028.html": {
     "birth_date": "1945-01-23",
+    "birth_year": 1945,
+    "hand": "右投右打"
+  },
+  "ind/1969029.html": {
+    "birth_date": "1945-05-25",
     "birth_year": 1945,
     "hand": "右投右打"
   },
@@ -5764,6 +6439,21 @@
     "birth_year": 1949,
     "hand": "右投左打"
   },
+  "ind/1969066.html": {
+    "birth_date": "1934-12-02",
+    "birth_year": 1934,
+    "hand": "右投右打"
+  },
+  "ind/1969067.html": {
+    "birth_date": "1949-04-25",
+    "birth_year": 1949,
+    "hand": "右投右打"
+  },
+  "ind/1970001.html": {
+    "birth_date": "1948-01-01",
+    "birth_year": 1948,
+    "hand": "右投右打"
+  },
   "ind/1970002.html": {
     "birth_date": "1948-06-23",
     "birth_year": 1948,
@@ -5789,6 +6479,11 @@
     "birth_year": 1952,
     "hand": "右投右打"
   },
+  "ind/1970008.html": {
+    "birth_date": "1951-06-15",
+    "birth_year": 1951,
+    "hand": "右投右打"
+  },
   "ind/1970009.html": {
     "birth_date": "1947-07-06",
     "birth_year": 1947,
@@ -5802,6 +6497,11 @@
   "ind/1970012.html": {
     "birth_date": "1947-02-01",
     "birth_year": 1947,
+    "hand": "右投右打"
+  },
+  "ind/1970014.html": {
+    "birth_date": "1952-02-28",
+    "birth_year": 1952,
     "hand": "右投右打"
   },
   "ind/1970015.html": {
@@ -5847,6 +6547,11 @@
   "ind/1970032.html": {
     "birth_date": "1947-09-17",
     "birth_year": 1947,
+    "hand": "左投左打"
+  },
+  "ind/1970033.html": {
+    "birth_date": "1945-07-11",
+    "birth_year": 1945,
     "hand": "左投左打"
   },
   "ind/1970035.html": {
@@ -5969,6 +6674,11 @@
     "birth_year": 1945,
     "hand": "右投右打"
   },
+  "ind/1970074.html": {
+    "birth_date": "1945-07-11",
+    "birth_year": 1945,
+    "hand": "右投右打"
+  },
   "ind/1970078.html": {
     "birth_date": "1947-09-22",
     "birth_year": 1947,
@@ -5983,6 +6693,11 @@
     "birth_date": "1951-08-31",
     "birth_year": 1951,
     "hand": "右投右打"
+  },
+  "ind/1970085.html": {
+    "birth_date": "1941-09-04",
+    "birth_year": 1941,
+    "hand": "左投左打"
   },
   "ind/1971001.html": {
     "birth_date": "1947-06-05",
@@ -6034,8 +6749,18 @@
     "birth_year": 1947,
     "hand": "右投右打"
   },
+  "ind/1971016.html": {
+    "birth_date": "1949-03-17",
+    "birth_year": 1949,
+    "hand": "右投右打"
+  },
   "ind/1971018.html": {
     "birth_date": "1950-10-16",
+    "birth_year": 1950,
+    "hand": "右投右打"
+  },
+  "ind/1971021.html": {
+    "birth_date": "1950-06-17",
     "birth_year": 1950,
     "hand": "右投右打"
   },
@@ -6084,6 +6809,11 @@
     "birth_year": 1945,
     "hand": "右投右打"
   },
+  "ind/1971037.html": {
+    "birth_date": "1942-12-06",
+    "birth_year": 1942,
+    "hand": "右投右打"
+  },
   "ind/1971038.html": {
     "birth_date": "1950-06-02",
     "birth_year": 1950,
@@ -6119,6 +6849,11 @@
     "birth_year": 1940,
     "hand": "右投右打"
   },
+  "ind/1971053.html": {
+    "birth_date": "1940-04-03",
+    "birth_year": 1940,
+    "hand": "右投右打"
+  },
   "ind/1971054.html": {
     "birth_date": "1951-05-11",
     "birth_year": 1951,
@@ -6127,6 +6862,11 @@
   "ind/1971055.html": {
     "birth_date": "1947-05-19",
     "birth_year": 1947,
+    "hand": "右投右打"
+  },
+  "ind/1971057.html": {
+    "birth_date": "1948-05-05",
+    "birth_year": 1948,
     "hand": "右投右打"
   },
   "ind/1971058.html": {
@@ -6139,6 +6879,11 @@
     "birth_year": 1952,
     "hand": "右投右打"
   },
+  "ind/1971061.html": {
+    "birth_date": "1949-01-20",
+    "birth_year": 1949,
+    "hand": "右投右打"
+  },
   "ind/1971063.html": {
     "birth_date": "1949-11-26",
     "birth_year": 1949,
@@ -6149,6 +6894,11 @@
     "birth_year": 1947,
     "hand": "右投右打"
   },
+  "ind/1971068.html": {
+    "birth_date": "1953-03-05",
+    "birth_year": 1953,
+    "hand": "左投左打"
+  },
   "ind/1971070.html": {
     "birth_date": "1951-06-15",
     "birth_year": 1951,
@@ -6157,6 +6907,11 @@
   "ind/1971074.html": {
     "birth_date": "1946-04-20",
     "birth_year": 1946,
+    "hand": "右投右打"
+  },
+  "ind/1971077.html": {
+    "birth_date": "1948-04-27",
+    "birth_year": 1948,
     "hand": "右投右打"
   },
   "ind/1971079.html": {
@@ -6184,10 +6939,20 @@
     "birth_year": 1948,
     "hand": "右投右打"
   },
+  "ind/1972006.html": {
+    "birth_date": "1952-02-10",
+    "birth_year": 1952,
+    "hand": "右投右打"
+  },
   "ind/1972007.html": {
     "birth_date": "1948-07-10",
     "birth_year": 1948,
     "hand": "左投左打"
+  },
+  "ind/1972008.html": {
+    "birth_date": "1953-11-22",
+    "birth_year": 1953,
+    "hand": "右投右打"
   },
   "ind/1972011.html": {
     "birth_date": "1949-08-05",
@@ -6203,6 +6968,11 @@
     "birth_date": "1951-10-09",
     "birth_year": 1951,
     "hand": "右投両打"
+  },
+  "ind/1972015.html": {
+    "birth_date": "1951-04-05",
+    "birth_year": 1951,
+    "hand": "右投右打"
   },
   "ind/1972017.html": {
     "birth_date": "1952-10-16",
@@ -6262,6 +7032,11 @@
   "ind/1972036.html": {
     "birth_date": "1952-06-08",
     "birth_year": 1952,
+    "hand": "左投左打"
+  },
+  "ind/1972037.html": {
+    "birth_date": "1949-07-09",
+    "birth_year": 1949,
     "hand": "左投左打"
   },
   "ind/1972038.html": {
@@ -6344,6 +7119,11 @@
     "birth_year": 1949,
     "hand": "右投右打"
   },
+  "ind/1972058.html": {
+    "birth_date": "1939-12-18",
+    "birth_year": 1939,
+    "hand": "右投右打"
+  },
   "ind/1972059.html": {
     "birth_date": "1937-02-09",
     "birth_year": 1937,
@@ -6352,6 +7132,11 @@
   "ind/1972061.html": {
     "birth_date": "1944-04-26",
     "birth_year": 1944,
+    "hand": "右投右打"
+  },
+  "ind/1972063.html": {
+    "birth_date": "1951-07-24",
+    "birth_year": 1951,
     "hand": "右投右打"
   },
   "ind/1972065.html": {
@@ -6599,6 +7384,16 @@
     "birth_year": 1947,
     "hand": "左投左打"
   },
+  "ind/1974013.html": {
+    "birth_date": "1946-10-27",
+    "birth_year": 1946,
+    "hand": "左投右打"
+  },
+  "ind/1974017.html": {
+    "birth_date": "1951-11-04",
+    "birth_year": 1951,
+    "hand": "左投左打"
+  },
   "ind/1974018.html": {
     "birth_date": "1951-08-18",
     "birth_year": 1951,
@@ -6658,6 +7453,11 @@
     "birth_date": "1951-07-25",
     "birth_year": 1951,
     "hand": "左投左打"
+  },
+  "ind/1974040.html": {
+    "birth_date": "1950-08-17",
+    "birth_year": 1950,
+    "hand": "右投右打"
   },
   "ind/1974041.html": {
     "birth_date": "1953-07-25",
@@ -6794,6 +7594,11 @@
     "birth_year": 1954,
     "hand": "右投右打"
   },
+  "ind/1975022.html": {
+    "birth_date": "1947-10-20",
+    "birth_year": 1947,
+    "hand": "左投左打"
+  },
   "ind/1975023.html": {
     "birth_date": "1950-09-08",
     "birth_year": 1950,
@@ -6819,6 +7624,11 @@
     "birth_year": 1951,
     "hand": "右投右打"
   },
+  "ind/1975028.html": {
+    "birth_date": "1956-07-27",
+    "birth_year": 1956,
+    "hand": "右投右打"
+  },
   "ind/1975029.html": {
     "birth_date": "1952-05-28",
     "birth_year": 1952,
@@ -6842,6 +7652,11 @@
   "ind/1975034.html": {
     "birth_date": "1952-04-11",
     "birth_year": 1952,
+    "hand": "右投右打"
+  },
+  "ind/1975035.html": {
+    "birth_date": "1950-05-03",
+    "birth_year": 1950,
     "hand": "右投右打"
   },
   "ind/1975036.html": {
@@ -6878,6 +7693,11 @@
     "birth_date": "1943-12-19",
     "birth_year": 1943,
     "hand": "右投右打"
+  },
+  "ind/1976008.html": {
+    "birth_date": "1950-07-02",
+    "birth_year": 1950,
+    "hand": "右投左打"
   },
   "ind/1976011.html": {
     "birth_date": "1953-11-17",
@@ -6934,6 +7754,11 @@
     "birth_year": 1954,
     "hand": "左投左打"
   },
+  "ind/1976024.html": {
+    "birth_date": "1952-06-15",
+    "birth_year": 1952,
+    "hand": "左投左打"
+  },
   "ind/1976026.html": {
     "birth_date": "1957-03-13",
     "birth_year": 1957,
@@ -6967,6 +7792,11 @@
   "ind/1976034.html": {
     "birth_date": "1956-06-27",
     "birth_year": 1956,
+    "hand": "右投右打"
+  },
+  "ind/1976035.html": {
+    "birth_date": "1949-04-03",
+    "birth_year": 1949,
     "hand": "右投右打"
   },
   "ind/1976037.html": {
@@ -7044,6 +7874,11 @@
     "birth_year": 1949,
     "hand": "右投左打"
   },
+  "ind/1976055.html": {
+    "birth_date": "1946-01-15",
+    "birth_year": 1946,
+    "hand": "右投右打"
+  },
   "ind/1977001.html": {
     "birth_date": "1958-05-30",
     "birth_year": 1958,
@@ -7078,6 +7913,11 @@
     "birth_date": "1943-01-03",
     "birth_year": 1943,
     "hand": "右投左打"
+  },
+  "ind/1977011.html": {
+    "birth_date": "1954-04-30",
+    "birth_year": 1954,
+    "hand": "右投右打"
   },
   "ind/1977012.html": {
     "birth_date": "1958-07-18",
@@ -7124,6 +7964,11 @@
     "birth_year": 1954,
     "hand": "左投左打"
   },
+  "ind/1977022.html": {
+    "birth_date": "1953-03-11",
+    "birth_year": 1953,
+    "hand": "右投右打"
+  },
   "ind/1977023.html": {
     "birth_date": "1957-07-31",
     "birth_year": 1957,
@@ -7164,9 +8009,19 @@
     "birth_year": 1955,
     "hand": "右投右打"
   },
+  "ind/1977044.html": {
+    "birth_date": "1954-03-07",
+    "birth_year": 1954,
+    "hand": "右投右打"
+  },
   "ind/1977045.html": {
     "birth_date": "1956-04-05",
     "birth_year": 1956,
+    "hand": "右投右打"
+  },
+  "ind/1977046.html": {
+    "birth_date": "1953-07-02",
+    "birth_year": 1953,
     "hand": "右投右打"
   },
   "ind/1977047.html": {
@@ -7192,6 +8047,11 @@
   "ind/1977052.html": {
     "birth_date": "1955-08-02",
     "birth_year": 1955,
+    "hand": "右投右打"
+  },
+  "ind/1977054.html": {
+    "birth_date": "1954-07-23",
+    "birth_year": 1954,
     "hand": "右投右打"
   },
   "ind/1977055.html": {
@@ -7283,6 +8143,11 @@
     "birth_date": "1955-10-08",
     "birth_year": 1955,
     "hand": "左投左打"
+  },
+  "ind/1978019.html": {
+    "birth_date": "1956-02-28",
+    "birth_year": 1956,
+    "hand": "右投右打"
   },
   "ind/1978020.html": {
     "birth_date": "1952-10-28",
@@ -7469,6 +8334,11 @@
     "birth_year": 1954,
     "hand": "右投右打"
   },
+  "ind/1979013.html": {
+    "birth_date": "1952-04-02",
+    "birth_year": 1952,
+    "hand": "左投左打"
+  },
   "ind/1979014.html": {
     "birth_date": "1957-03-10",
     "birth_year": 1957,
@@ -7483,6 +8353,11 @@
     "birth_date": "1947-12-03",
     "birth_year": 1947,
     "hand": "右投左打"
+  },
+  "ind/1979017.html": {
+    "birth_date": "1948-11-03",
+    "birth_year": 1948,
+    "hand": "左投右打"
   },
   "ind/1979018.html": {
     "birth_date": "1960-09-30",
@@ -7619,6 +8494,11 @@
     "birth_year": 1954,
     "hand": "右投右打"
   },
+  "ind/1980007.html": {
+    "birth_date": "1959-02-04",
+    "birth_year": 1959,
+    "hand": "右投右打"
+  },
   "ind/1980009.html": {
     "birth_date": "1953-04-21",
     "birth_year": 1953,
@@ -7672,6 +8552,16 @@
   "ind/1980024.html": {
     "birth_date": "1951-02-15",
     "birth_year": 1951,
+    "hand": "左投左打"
+  },
+  "ind/1980026.html": {
+    "birth_date": "1961-01-18",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
+  "ind/1980027.html": {
+    "birth_date": "1955-10-20",
+    "birth_year": 1955,
     "hand": "左投左打"
   },
   "ind/1980031.html": {
@@ -7924,6 +8814,11 @@
     "birth_year": 1954,
     "hand": "右投右打"
   },
+  "ind/1981031.html": {
+    "birth_date": "1959-08-30",
+    "birth_year": 1959,
+    "hand": "左投左打"
+  },
   "ind/1981034.html": {
     "birth_date": "1959-05-03",
     "birth_year": 1959,
@@ -7944,6 +8839,11 @@
     "birth_year": 1958,
     "hand": "右投左打"
   },
+  "ind/1981038.html": {
+    "birth_date": "1956-08-01",
+    "birth_year": 1956,
+    "hand": "右投右打"
+  },
   "ind/1981039.html": {
     "birth_date": "1955-10-05",
     "birth_year": 1955,
@@ -7963,6 +8863,11 @@
     "birth_date": "1953-01-12",
     "birth_year": 1953,
     "hand": "右投左打"
+  },
+  "ind/1981043.html": {
+    "birth_date": "1951-12-07",
+    "birth_year": 1951,
+    "hand": "右投右打"
   },
   "ind/1981044.html": {
     "birth_date": "1951-07-29",
@@ -8119,6 +9024,11 @@
     "birth_year": 1957,
     "hand": "右投右打"
   },
+  "ind/1982012.html": {
+    "birth_date": "1959-04-22",
+    "birth_year": 1959,
+    "hand": "右投右打"
+  },
   "ind/1982013.html": {
     "birth_date": "1963-01-10",
     "birth_year": 1963,
@@ -8164,6 +9074,11 @@
     "birth_year": 1960,
     "hand": "右投右打"
   },
+  "ind/1982024.html": {
+    "birth_date": "1960-05-10",
+    "birth_year": 1960,
+    "hand": "右投右打"
+  },
   "ind/1982025.html": {
     "birth_date": "1955-05-12",
     "birth_year": 1955,
@@ -8199,6 +9114,11 @@
     "birth_year": 1955,
     "hand": "右投右打"
   },
+  "ind/1982035.html": {
+    "birth_date": "1954-09-28",
+    "birth_year": 1954,
+    "hand": "右投右打"
+  },
   "ind/1982036.html": {
     "birth_date": "1959-02-27",
     "birth_year": 1959,
@@ -8218,6 +9138,11 @@
     "birth_date": "1960-01-09",
     "birth_year": 1960,
     "hand": "右投両打"
+  },
+  "ind/1982042.html": {
+    "birth_date": "1951-11-13",
+    "birth_year": 1951,
+    "hand": "左投左打"
   },
   "ind/1982043.html": {
     "birth_date": "1959-07-31",
@@ -8279,9 +9204,19 @@
     "birth_year": 1959,
     "hand": "右投右打"
   },
+  "ind/1982058.html": {
+    "birth_date": "1961-12-11",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
   "ind/1982059.html": {
     "birth_date": "1959-07-26",
     "birth_year": 1959,
+    "hand": "右投右打"
+  },
+  "ind/1982060.html": {
+    "birth_date": "1958-10-17",
+    "birth_year": 1958,
     "hand": "右投右打"
   },
   "ind/1982061.html": {
@@ -8339,6 +9274,16 @@
     "birth_year": 1964,
     "hand": "右投右打"
   },
+  "ind/1983014.html": {
+    "birth_date": "1961-12-22",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
+  "ind/1983016.html": {
+    "birth_date": "1960-03-22",
+    "birth_year": 1960,
+    "hand": "右投左打"
+  },
   "ind/1983018.html": {
     "birth_date": "1964-04-12",
     "birth_year": 1964,
@@ -8352,6 +9297,11 @@
   "ind/1983022.html": {
     "birth_date": "1961-02-01",
     "birth_year": 1961,
+    "hand": "右投右打"
+  },
+  "ind/1983023.html": {
+    "birth_date": "1953-04-02",
+    "birth_year": 1953,
     "hand": "右投右打"
   },
   "ind/1983024.html": {
@@ -8479,6 +9429,11 @@
     "birth_year": 1960,
     "hand": "左投左打"
   },
+  "ind/1983055.html": {
+    "birth_date": "1958-05-20",
+    "birth_year": 1958,
+    "hand": "右投右打"
+  },
   "ind/1983057.html": {
     "birth_date": "1954-03-13",
     "birth_year": 1954,
@@ -8524,6 +9479,11 @@
     "birth_year": 1959,
     "hand": "右投右打"
   },
+  "ind/1983069.html": {
+    "birth_date": "1955-06-26",
+    "birth_year": 1955,
+    "hand": "右投右打"
+  },
   "ind/1983070.html": {
     "birth_date": "1952-08-27",
     "birth_year": 1952,
@@ -8537,6 +9497,26 @@
   "ind/1983073.html": {
     "birth_date": "1964-06-29",
     "birth_year": 1964,
+    "hand": "右投右打"
+  },
+  "ind/1983074.html": {
+    "birth_date": "1962-06-16",
+    "birth_year": 1962,
+    "hand": "左投左打"
+  },
+  "ind/1983075.html": {
+    "birth_date": "1960-07-17",
+    "birth_year": 1960,
+    "hand": "右投両打"
+  },
+  "ind/1983076.html": {
+    "birth_date": "1964-05-10",
+    "birth_year": 1964,
+    "hand": "右投右打"
+  },
+  "ind/1983078.html": {
+    "birth_date": "1962-10-13",
+    "birth_year": 1962,
     "hand": "右投右打"
   },
   "ind/1983079.html": {
@@ -8554,6 +9534,11 @@
     "birth_year": 1962,
     "hand": "左投左打"
   },
+  "ind/1984006.html": {
+    "birth_date": "1962-09-01",
+    "birth_year": 1962,
+    "hand": "右投右打"
+  },
   "ind/1984007.html": {
     "birth_date": "1959-05-17",
     "birth_year": 1959,
@@ -8562,6 +9547,16 @@
   "ind/1984008.html": {
     "birth_date": "1965-12-17",
     "birth_year": 1965,
+    "hand": "右投右打"
+  },
+  "ind/1984009.html": {
+    "birth_date": "1959-05-14",
+    "birth_year": 1959,
+    "hand": "右投右打"
+  },
+  "ind/1984010.html": {
+    "birth_date": "1962-08-08",
+    "birth_year": 1962,
     "hand": "右投右打"
   },
   "ind/1984011.html": {
@@ -8629,6 +9624,11 @@
     "birth_year": 1961,
     "hand": "右投右打"
   },
+  "ind/1984027.html": {
+    "birth_date": "1963-08-05",
+    "birth_year": 1963,
+    "hand": "左投左打"
+  },
   "ind/1984028.html": {
     "birth_date": "1965-02-18",
     "birth_year": 1965,
@@ -8646,6 +9646,16 @@
   },
   "ind/1984033.html": {
     "birth_date": "1961-05-20",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
+  "ind/1984034.html": {
+    "birth_date": "1960-05-31",
+    "birth_year": 1960,
+    "hand": "右投左打"
+  },
+  "ind/1984036.html": {
+    "birth_date": "1961-08-22",
     "birth_year": 1961,
     "hand": "右投右打"
   },
@@ -8679,6 +9689,11 @@
     "birth_year": 1956,
     "hand": "右投左打"
   },
+  "ind/1984046.html": {
+    "birth_date": "1962-08-23",
+    "birth_year": 1962,
+    "hand": "右投右打"
+  },
   "ind/1984047.html": {
     "birth_date": "1955-06-06",
     "birth_year": 1955,
@@ -8687,6 +9702,21 @@
   "ind/1984048.html": {
     "birth_date": "1962-04-26",
     "birth_year": 1962,
+    "hand": "右投右打"
+  },
+  "ind/1984051.html": {
+    "birth_date": "1958-12-12",
+    "birth_year": 1958,
+    "hand": "右投右打"
+  },
+  "ind/1984052.html": {
+    "birth_date": "1961-07-16",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
+  "ind/1984054.html": {
+    "birth_date": "1959-05-09",
+    "birth_year": 1959,
     "hand": "右投右打"
   },
   "ind/1984055.html": {
@@ -8719,6 +9749,11 @@
     "birth_year": 1952,
     "hand": "右投両打"
   },
+  "ind/1984064.html": {
+    "birth_date": "1947-06-07",
+    "birth_year": 1947,
+    "hand": "右投右打"
+  },
   "ind/1984065.html": {
     "birth_date": "1964-10-27",
     "birth_year": 1964,
@@ -8744,6 +9779,11 @@
     "birth_year": 1963,
     "hand": "右投右打"
   },
+  "ind/1984071.html": {
+    "birth_date": "1951-09-28",
+    "birth_year": 1951,
+    "hand": "左投左打"
+  },
   "ind/1984072.html": {
     "birth_date": "1965-08-02",
     "birth_year": 1965,
@@ -8764,9 +9804,19 @@
     "birth_year": 1966,
     "hand": "右投右打"
   },
+  "ind/1985008.html": {
+    "birth_date": "1962-08-03",
+    "birth_year": 1962,
+    "hand": "右投右打"
+  },
   "ind/1985009.html": {
     "birth_date": "1967-02-01",
     "birth_year": 1967,
+    "hand": "右投右打"
+  },
+  "ind/1985010.html": {
+    "birth_date": "1961-03-12",
+    "birth_year": 1961,
     "hand": "右投右打"
   },
   "ind/1985011.html": {
@@ -8824,6 +9874,11 @@
     "birth_year": 1962,
     "hand": "左投左打"
   },
+  "ind/1985027.html": {
+    "birth_date": "1961-06-23",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
   "ind/1985029.html": {
     "birth_date": "1962-10-09",
     "birth_year": 1962,
@@ -8853,6 +9908,11 @@
     "birth_date": "1962-01-02",
     "birth_year": 1962,
     "hand": "右投両打"
+  },
+  "ind/1985035.html": {
+    "birth_date": "1962-05-27",
+    "birth_year": 1962,
+    "hand": "右投左打"
   },
   "ind/1985037.html": {
     "birth_date": "1959-02-01",
@@ -8917,6 +9977,11 @@
   "ind/1985058.html": {
     "birth_date": "1957-07-15",
     "birth_year": 1957,
+    "hand": "右投右打"
+  },
+  "ind/1985059.html": {
+    "birth_date": "1953-10-13",
+    "birth_year": 1953,
     "hand": "右投右打"
   },
   "ind/1985060.html": {
@@ -9029,6 +10094,11 @@
     "birth_year": 1964,
     "hand": "左投左打"
   },
+  "ind/1986004.html": {
+    "birth_date": "1963-10-17",
+    "birth_year": 1963,
+    "hand": "右投右打"
+  },
   "ind/1986005.html": {
     "birth_date": "1963-04-02",
     "birth_year": 1963,
@@ -9038,6 +10108,11 @@
     "birth_date": "1963-07-15",
     "birth_year": 1963,
     "hand": "左投左打"
+  },
+  "ind/1986008.html": {
+    "birth_date": "1964-07-27",
+    "birth_year": 1964,
+    "hand": "右投右打"
   },
   "ind/1986009.html": {
     "birth_date": "1961-05-27",
@@ -9108,6 +10183,11 @@
     "birth_date": "1963-05-01",
     "birth_year": 1963,
     "hand": "左投左打"
+  },
+  "ind/1986034.html": {
+    "birth_date": "1961-07-16",
+    "birth_year": 1961,
+    "hand": "右投右打"
   },
   "ind/1986035.html": {
     "birth_date": "1961-06-12",
@@ -9284,6 +10364,11 @@
     "birth_year": 1949,
     "hand": "左投左打"
   },
+  "ind/1987010.html": {
+    "birth_date": "1961-02-02",
+    "birth_year": 1961,
+    "hand": "右投右打"
+  },
   "ind/1987015.html": {
     "birth_date": "1955-07-03",
     "birth_year": 1955,
@@ -9294,10 +10379,20 @@
     "birth_year": 1965,
     "hand": "右投右打"
   },
+  "ind/1987017.html": {
+    "birth_date": "1966-10-07",
+    "birth_year": 1966,
+    "hand": "右投右打"
+  },
   "ind/1987018.html": {
     "birth_date": "1968-09-08",
     "birth_year": 1968,
     "hand": "左投左打"
+  },
+  "ind/1987021.html": {
+    "birth_date": "1962-08-13",
+    "birth_year": 1962,
+    "hand": "右投右打"
   },
   "ind/1987022.html": {
     "birth_date": "1968-04-16",
@@ -9349,6 +10444,11 @@
     "birth_year": 1969,
     "hand": "右投右打"
   },
+  "ind/1987037.html": {
+    "birth_date": "1965-09-01",
+    "birth_year": 1965,
+    "hand": "右投左打"
+  },
   "ind/1987039.html": {
     "birth_date": "1967-03-17",
     "birth_year": 1967,
@@ -9373,6 +10473,11 @@
     "birth_date": "1957-05-09",
     "birth_year": 1957,
     "hand": "右投左打"
+  },
+  "ind/1987045.html": {
+    "birth_date": "1964-05-01",
+    "birth_year": 1964,
+    "hand": "右投両打"
   },
   "ind/1987046.html": {
     "birth_date": "1964-02-26",
@@ -9533,6 +10638,11 @@
     "birth_date": "1967-04-16",
     "birth_year": 1967,
     "hand": "右投左打"
+  },
+  "ind/1988024.html": {
+    "birth_date": "1967-09-09",
+    "birth_year": 1967,
+    "hand": "右投両打"
   },
   "ind/1988027.html": {
     "birth_date": "1955-03-12",
@@ -9739,6 +10849,11 @@
     "birth_year": 1964,
     "hand": "右投右打"
   },
+  "ind/1989010.html": {
+    "birth_date": "1966-08-22",
+    "birth_year": 1966,
+    "hand": "右投右打"
+  },
   "ind/1989012.html": {
     "birth_date": "1963-10-21",
     "birth_year": 1963,
@@ -9864,6 +10979,16 @@
     "birth_year": 1963,
     "hand": "左投左打"
   },
+  "ind/1989044.html": {
+    "birth_date": "1969-10-02",
+    "birth_year": 1969,
+    "hand": "右投左打"
+  },
+  "ind/1989045.html": {
+    "birth_date": "1970-04-18",
+    "birth_year": 1970,
+    "hand": "右投右打"
+  },
   "ind/1989047.html": {
     "birth_date": "1965-03-08",
     "birth_year": 1965,
@@ -9974,6 +11099,16 @@
     "birth_year": 1966,
     "hand": "右投右打"
   },
+  "ind/1989077.html": {
+    "birth_date": "1966-10-18",
+    "birth_year": 1966,
+    "hand": "右投右打"
+  },
+  "ind/1989078.html": {
+    "birth_date": "1967-06-19",
+    "birth_year": 1967,
+    "hand": "右投右打"
+  },
   "ind/1989079.html": {
     "birth_date": "1965-03-07",
     "birth_year": 1965,
@@ -9988,6 +11123,11 @@
     "birth_date": "1963-05-29",
     "birth_year": 1963,
     "hand": "左投左打"
+  },
+  "ind/1989083.html": {
+    "birth_date": "1967-05-26",
+    "birth_year": 1967,
+    "hand": "右投右打"
   },
   "ind/1989085.html": {
     "birth_date": "1970-04-29",
@@ -10104,6 +11244,11 @@
     "birth_year": 1970,
     "hand": "右投右打"
   },
+  "ind/1990019.html": {
+    "birth_date": "1967-08-26",
+    "birth_year": 1967,
+    "hand": "右投左打"
+  },
   "ind/1990024.html": {
     "birth_date": "1965-08-30",
     "birth_year": 1965,
@@ -10114,9 +11259,24 @@
     "birth_year": 1967,
     "hand": "右投右打"
   },
+  "ind/1990027.html": {
+    "birth_date": "1967-12-22",
+    "birth_year": 1967,
+    "hand": "右投左打"
+  },
+  "ind/1990028.html": {
+    "birth_date": "1970-04-10",
+    "birth_year": 1970,
+    "hand": "右投右打"
+  },
   "ind/1990029.html": {
     "birth_date": "1951-07-05",
     "birth_year": 1951,
+    "hand": "右投右打"
+  },
+  "ind/1990031.html": {
+    "birth_date": "1967-08-05",
+    "birth_year": 1967,
     "hand": "右投右打"
   },
   "ind/1990032.html": {
@@ -10189,6 +11349,11 @@
     "birth_year": 1970,
     "hand": "右投右打"
   },
+  "ind/1990052.html": {
+    "birth_date": "1965-01-17",
+    "birth_year": 1965,
+    "hand": "右投右打"
+  },
   "ind/1990053.html": {
     "birth_date": "1968-07-18",
     "birth_year": 1968,
@@ -10214,9 +11379,24 @@
     "birth_year": 1956,
     "hand": "右投右打"
   },
+  "ind/1990058.html": {
+    "birth_date": "1964-12-03",
+    "birth_year": 1964,
+    "hand": "右投左打"
+  },
   "ind/1990059.html": {
     "birth_date": "1964-09-18",
     "birth_year": 1964,
+    "hand": "左投左打"
+  },
+  "ind/1990062.html": {
+    "birth_date": "1966-12-09",
+    "birth_year": 1966,
+    "hand": "左投左打"
+  },
+  "ind/1990063.html": {
+    "birth_date": "1971-06-15",
+    "birth_year": 1971,
     "hand": "左投左打"
   },
   "ind/1990065.html": {
@@ -10234,10 +11414,20 @@
     "birth_year": 1959,
     "hand": "右投右打"
   },
+  "ind/1990069.html": {
+    "birth_date": "1971-06-22",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/1990070.html": {
     "birth_date": "1965-08-06",
     "birth_year": 1965,
     "hand": "右投右打"
+  },
+  "ind/1990072.html": {
+    "birth_date": "1955-03-18",
+    "birth_year": 1955,
+    "hand": "右投左打"
   },
   "ind/1990073.html": {
     "birth_date": "1962-05-10",
@@ -10299,6 +11489,11 @@
     "birth_year": 1965,
     "hand": "右投右打"
   },
+  "ind/1990092.html": {
+    "birth_date": "1963-03-14",
+    "birth_year": 1963,
+    "hand": "左投左打"
+  },
   "ind/1991001.html": {
     "birth_date": "1962-08-01",
     "birth_year": 1962,
@@ -10324,6 +11519,11 @@
     "birth_year": 1971,
     "hand": "左投左打"
   },
+  "ind/1991006.html": {
+    "birth_date": "1968-04-04",
+    "birth_year": 1968,
+    "hand": "右投右打"
+  },
   "ind/1991007.html": {
     "birth_date": "1971-05-11",
     "birth_year": 1971,
@@ -10338,6 +11538,11 @@
     "birth_date": "1959-12-17",
     "birth_year": 1959,
     "hand": "左投左打"
+  },
+  "ind/1991011.html": {
+    "birth_date": "1972-04-30",
+    "birth_year": 1972,
+    "hand": "右投右打"
   },
   "ind/1991013.html": {
     "birth_date": "1972-05-22",
@@ -10459,6 +11664,11 @@
     "birth_year": 1971,
     "hand": "右投右打"
   },
+  "ind/1991051.html": {
+    "birth_date": "1971-07-08",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/1991052.html": {
     "birth_date": "1960-09-05",
     "birth_year": 1960,
@@ -10472,6 +11682,11 @@
   "ind/1991055.html": {
     "birth_date": "1959-03-11",
     "birth_year": 1959,
+    "hand": "右投右打"
+  },
+  "ind/1991057.html": {
+    "birth_date": "1971-04-09",
+    "birth_year": 1971,
     "hand": "右投右打"
   },
   "ind/1991058.html": {
@@ -10584,6 +11799,11 @@
     "birth_year": 1968,
     "hand": "右投左打"
   },
+  "ind/1992015.html": {
+    "birth_date": "1966-12-07",
+    "birth_year": 1966,
+    "hand": "右投右打"
+  },
   "ind/1992016.html": {
     "birth_date": "1968-03-12",
     "birth_year": 1968,
@@ -10608,6 +11828,11 @@
     "birth_date": "1960-03-03",
     "birth_year": 1960,
     "hand": "左投左打"
+  },
+  "ind/1992023.html": {
+    "birth_date": "1969-08-09",
+    "birth_year": 1969,
+    "hand": "右投右打"
   },
   "ind/1992024.html": {
     "birth_date": "1970-02-14",
@@ -10648,6 +11873,11 @@
     "birth_date": "1969-07-12",
     "birth_year": 1969,
     "hand": "左投左打"
+  },
+  "ind/1992035.html": {
+    "birth_date": "1960-09-09",
+    "birth_year": 1960,
+    "hand": "右投左打"
   },
   "ind/1992036.html": {
     "birth_date": "1960-01-10",
@@ -10699,6 +11929,11 @@
     "birth_year": 1963,
     "hand": "右投右打"
   },
+  "ind/1992050.html": {
+    "birth_date": "1969-10-03",
+    "birth_year": 1969,
+    "hand": "右投右打"
+  },
   "ind/1992052.html": {
     "birth_date": "1960-01-12",
     "birth_year": 1960,
@@ -10744,6 +11979,11 @@
     "birth_year": 1959,
     "hand": "右投左打"
   },
+  "ind/1992062.html": {
+    "birth_date": "1960-01-21",
+    "birth_year": 1960,
+    "hand": "右投右打"
+  },
   "ind/1992063.html": {
     "birth_date": "1971-12-30",
     "birth_year": 1971,
@@ -10768,6 +12008,11 @@
     "birth_date": "1971-12-14",
     "birth_year": 1971,
     "hand": "左投左打"
+  },
+  "ind/1993002.html": {
+    "birth_date": "1969-04-11",
+    "birth_year": 1969,
+    "hand": "右投左打"
   },
   "ind/1993003.html": {
     "birth_date": "1969-08-23",
@@ -10879,6 +12124,16 @@
     "birth_year": 1962,
     "hand": "右投右打"
   },
+  "ind/1993030.html": {
+    "birth_date": "1970-04-14",
+    "birth_year": 1970,
+    "hand": "右投右打"
+  },
+  "ind/1993031.html": {
+    "birth_date": "1968-02-27",
+    "birth_year": 1968,
+    "hand": "右投左打"
+  },
   "ind/1993033.html": {
     "birth_date": "1968-12-12",
     "birth_year": 1968,
@@ -10939,6 +12194,11 @@
     "birth_year": 1959,
     "hand": "右投右打"
   },
+  "ind/1993049.html": {
+    "birth_date": "1967-09-09",
+    "birth_year": 1967,
+    "hand": "右投左打"
+  },
   "ind/1993050.html": {
     "birth_date": "1962-10-17",
     "birth_year": 1962,
@@ -10959,9 +12219,19 @@
     "birth_year": 1972,
     "hand": "右投左打"
   },
+  "ind/1993056.html": {
+    "birth_date": "1971-06-23",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/1993057.html": {
     "birth_date": "1974-07-17",
     "birth_year": 1974,
+    "hand": "右投右打"
+  },
+  "ind/1993058.html": {
+    "birth_date": "1973-04-06",
+    "birth_year": 1973,
     "hand": "右投右打"
   },
   "ind/1993059.html": {
@@ -11044,6 +12314,11 @@
     "birth_year": 1971,
     "hand": "右投右打"
   },
+  "ind/1994007.html": {
+    "birth_date": "1972-08-16",
+    "birth_year": 1972,
+    "hand": "左投左打"
+  },
   "ind/1994009.html": {
     "birth_date": "1972-04-24",
     "birth_year": 1972,
@@ -11058,6 +12333,11 @@
     "birth_date": "1976-03-18",
     "birth_year": 1976,
     "hand": "右投両打"
+  },
+  "ind/1994013.html": {
+    "birth_date": "1971-05-20",
+    "birth_year": 1971,
+    "hand": "右投右打"
   },
   "ind/1994014.html": {
     "birth_date": "1976-02-13",
@@ -11114,6 +12394,11 @@
     "birth_year": 1971,
     "hand": "右投右打"
   },
+  "ind/1994029.html": {
+    "birth_date": "1963-07-17",
+    "birth_year": 1963,
+    "hand": "右投右打"
+  },
   "ind/1994030.html": {
     "birth_date": "1962-11-09",
     "birth_year": 1962,
@@ -11164,6 +12449,11 @@
     "birth_year": 1971,
     "hand": "右投右打"
   },
+  "ind/1994041.html": {
+    "birth_date": "1969-09-03",
+    "birth_year": 1969,
+    "hand": "右投右打"
+  },
   "ind/1994042.html": {
     "birth_date": "1967-02-26",
     "birth_year": 1967,
@@ -11188,6 +12478,11 @@
     "birth_date": "1960-03-15",
     "birth_year": 1960,
     "hand": "右投左打"
+  },
+  "ind/1994048.html": {
+    "birth_date": "1970-10-03",
+    "birth_year": 1970,
+    "hand": "左投左打"
   },
   "ind/1994049.html": {
     "birth_date": "1970-05-25",
@@ -11217,6 +12512,11 @@
   "ind/1994056.html": {
     "birth_date": "1970-10-01",
     "birth_year": 1970,
+    "hand": "右投右打"
+  },
+  "ind/1994057.html": {
+    "birth_date": "1972-07-07",
+    "birth_year": 1972,
     "hand": "右投右打"
   },
   "ind/1994058.html": {
@@ -11249,6 +12549,11 @@
     "birth_year": 1971,
     "hand": "左投左打"
   },
+  "ind/1994066.html": {
+    "birth_date": "1972-04-03",
+    "birth_year": 1972,
+    "hand": "右投右打"
+  },
   "ind/1994067.html": {
     "birth_date": "1964-06-28",
     "birth_year": 1964,
@@ -11258,6 +12563,11 @@
     "birth_date": "1971-07-13",
     "birth_year": 1971,
     "hand": "右投右打"
+  },
+  "ind/1995001.html": {
+    "birth_date": "1972-08-11",
+    "birth_year": 1972,
+    "hand": "左投左打"
   },
   "ind/1995002.html": {
     "birth_date": "1964-04-02",
@@ -11299,6 +12609,11 @@
     "birth_year": 1975,
     "hand": "左投左打"
   },
+  "ind/1995012.html": {
+    "birth_date": "1972-08-08",
+    "birth_year": 1972,
+    "hand": "右投右打"
+  },
   "ind/1995013.html": {
     "birth_date": "1975-11-08",
     "birth_year": 1975,
@@ -11318,6 +12633,11 @@
     "birth_date": "1973-01-22",
     "birth_year": 1973,
     "hand": "右投右打"
+  },
+  "ind/1995017.html": {
+    "birth_date": "1970-01-30",
+    "birth_year": 1970,
+    "hand": "左投左打"
   },
   "ind/1995018.html": {
     "birth_date": "1973-04-18",
@@ -11342,6 +12662,21 @@
   "ind/1995022.html": {
     "birth_date": "1973-12-13",
     "birth_year": 1973,
+    "hand": "右投右打"
+  },
+  "ind/1995023.html": {
+    "birth_date": "1975-01-11",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
+  "ind/1995024.html": {
+    "birth_date": "1971-02-10",
+    "birth_year": 1971,
+    "hand": "右投左打"
+  },
+  "ind/1995025.html": {
+    "birth_date": "1972-12-08",
+    "birth_year": 1972,
     "hand": "右投右打"
   },
   "ind/1995026.html": {
@@ -11393,6 +12728,11 @@
     "birth_date": "1972-10-14",
     "birth_year": 1972,
     "hand": "右投左打"
+  },
+  "ind/1995040.html": {
+    "birth_date": "1975-11-03",
+    "birth_year": 1975,
+    "hand": "右投右打"
   },
   "ind/1995041.html": {
     "birth_date": "1969-04-16",
@@ -11539,6 +12879,11 @@
     "birth_year": 1972,
     "hand": "右投右打"
   },
+  "ind/1995077.html": {
+    "birth_date": "1962-01-13",
+    "birth_year": 1962,
+    "hand": "右投右打"
+  },
   "ind/1995078.html": {
     "birth_date": "1970-11-05",
     "birth_year": 1970,
@@ -11554,6 +12899,11 @@
     "birth_year": 1963,
     "hand": "右投右打"
   },
+  "ind/1995081.html": {
+    "birth_date": "1971-08-02",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/1995082.html": {
     "birth_date": "1973-03-16",
     "birth_year": 1973,
@@ -11564,6 +12914,11 @@
     "birth_year": 1975,
     "hand": "右投右打"
   },
+  "ind/1995085.html": {
+    "birth_date": "1971-11-05",
+    "birth_year": 1971,
+    "hand": "左投左打"
+  },
   "ind/1995086.html": {
     "birth_date": "1972-06-11",
     "birth_year": 1972,
@@ -11573,6 +12928,11 @@
     "birth_date": "1974-02-26",
     "birth_year": 1974,
     "hand": "右投左打"
+  },
+  "ind/1995088.html": {
+    "birth_date": "1966-04-22",
+    "birth_year": 1966,
+    "hand": "右投右打"
   },
   "ind/1996001.html": {
     "birth_date": "1965-05-19",
@@ -11669,6 +13029,11 @@
     "birth_year": 1973,
     "hand": "右投左打"
   },
+  "ind/1996027.html": {
+    "birth_date": "1960-01-08",
+    "birth_year": 1960,
+    "hand": "右投右打"
+  },
   "ind/1996028.html": {
     "birth_date": "1973-08-15",
     "birth_year": 1973,
@@ -11713,6 +13078,16 @@
     "birth_date": "1966-04-13",
     "birth_year": 1966,
     "hand": "右投右打"
+  },
+  "ind/1996039.html": {
+    "birth_date": "1972-05-02",
+    "birth_year": 1972,
+    "hand": "右投右打"
+  },
+  "ind/1996040.html": {
+    "birth_date": "1973-06-07",
+    "birth_year": 1973,
+    "hand": "右投左打"
   },
   "ind/1996041.html": {
     "birth_date": "1966-04-21",
@@ -11769,6 +13144,11 @@
     "birth_year": 1973,
     "hand": "右投右打"
   },
+  "ind/1996055.html": {
+    "birth_date": "1973-07-24",
+    "birth_year": 1973,
+    "hand": "右投両打"
+  },
   "ind/1996056.html": {
     "birth_date": "1977-04-08",
     "birth_year": 1977,
@@ -11809,10 +13189,20 @@
     "birth_year": 1973,
     "hand": "右投左打"
   },
+  "ind/1996065.html": {
+    "birth_date": "1970-05-27",
+    "birth_year": 1970,
+    "hand": "右投右打"
+  },
   "ind/1996066.html": {
     "birth_date": "1970-09-11",
     "birth_year": 1970,
     "hand": "右投左打"
+  },
+  "ind/1996067.html": {
+    "birth_date": "1973-04-11",
+    "birth_year": 1973,
+    "hand": "右投右打"
   },
   "ind/1996068.html": {
     "birth_date": "1973-06-06",
@@ -11939,10 +13329,30 @@
     "birth_year": 1976,
     "hand": "左投右打"
   },
+  "ind/1997021.html": {
+    "birth_date": "1970-03-11",
+    "birth_year": 1970,
+    "hand": "右投右打"
+  },
+  "ind/1997022.html": {
+    "birth_date": "1973-07-23",
+    "birth_year": 1973,
+    "hand": "右投右打"
+  },
+  "ind/1997023.html": {
+    "birth_date": "1972-08-12",
+    "birth_year": 1972,
+    "hand": "右投右打"
+  },
   "ind/1997024.html": {
     "birth_date": "1972-04-30",
     "birth_year": 1972,
     "hand": "右投右打"
+  },
+  "ind/1997025.html": {
+    "birth_date": "1978-04-30",
+    "birth_year": 1978,
+    "hand": "右投両打"
   },
   "ind/1997026.html": {
     "birth_date": "1963-07-19",
@@ -12003,6 +13413,11 @@
     "birth_date": "1975-06-12",
     "birth_year": 1975,
     "hand": "右投右打"
+  },
+  "ind/1997040.html": {
+    "birth_date": "1972-05-24",
+    "birth_year": 1972,
+    "hand": "左投左打"
   },
   "ind/1997041.html": {
     "birth_date": "1974-09-21",
@@ -12074,6 +13489,11 @@
     "birth_year": 1973,
     "hand": "右投右打"
   },
+  "ind/1997058.html": {
+    "birth_date": "1974-11-01",
+    "birth_year": 1974,
+    "hand": "右投右打"
+  },
   "ind/1997059.html": {
     "birth_date": "1967-10-09",
     "birth_year": 1967,
@@ -12129,6 +13549,11 @@
     "birth_year": 1975,
     "hand": "右投右打"
   },
+  "ind/1997077.html": {
+    "birth_date": "1975-05-21",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/1997079.html": {
     "birth_date": "1967-03-11",
     "birth_year": 1967,
@@ -12154,6 +13579,16 @@
     "birth_year": 1973,
     "hand": "左投左打"
   },
+  "ind/1997089.html": {
+    "birth_date": "1964-07-28",
+    "birth_year": 1964,
+    "hand": "右投右打"
+  },
+  "ind/1997090.html": {
+    "birth_date": "1977-04-25",
+    "birth_year": 1977,
+    "hand": "右投両打"
+  },
   "ind/1997091.html": {
     "birth_date": "1974-06-08",
     "birth_year": 1974,
@@ -12174,6 +13609,11 @@
     "birth_year": 1978,
     "hand": "右投左打"
   },
+  "ind/1997097.html": {
+    "birth_date": "1978-04-25",
+    "birth_year": 1978,
+    "hand": "右投右打"
+  },
   "ind/1997101.html": {
     "birth_date": "1973-06-17",
     "birth_year": 1973,
@@ -12192,6 +13632,11 @@
   "ind/1997104.html": {
     "birth_date": "1976-06-11",
     "birth_year": 1976,
+    "hand": "右投右打"
+  },
+  "ind/1997106.html": {
+    "birth_date": "1966-12-29",
+    "birth_year": 1966,
     "hand": "右投右打"
   },
   "ind/1997107.html": {
@@ -12269,6 +13714,11 @@
     "birth_year": 1975,
     "hand": "右投右打"
   },
+  "ind/1998018.html": {
+    "birth_date": "1973-12-19",
+    "birth_year": 1973,
+    "hand": "右投両打"
+  },
   "ind/1998019.html": {
     "birth_date": "1978-05-07",
     "birth_year": 1978,
@@ -12278,6 +13728,11 @@
     "birth_date": "1975-07-27",
     "birth_year": 1975,
     "hand": "右投右打"
+  },
+  "ind/1998023.html": {
+    "birth_date": "1969-03-01",
+    "birth_year": 1969,
+    "hand": "左投左打"
   },
   "ind/1998024.html": {
     "birth_date": "1974-06-15",
@@ -12309,9 +13764,19 @@
     "birth_year": 1976,
     "hand": "左投左打"
   },
+  "ind/1998033.html": {
+    "birth_date": "1971-04-04",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/1998034.html": {
     "birth_date": "1975-09-09",
     "birth_year": 1975,
+    "hand": "左投左打"
+  },
+  "ind/1998036.html": {
+    "birth_date": "1968-09-26",
+    "birth_year": 1968,
     "hand": "左投左打"
   },
   "ind/1998037.html": {
@@ -12321,6 +13786,11 @@
   },
   "ind/1998038.html": {
     "birth_date": "1972-11-13",
+    "birth_year": 1972,
+    "hand": "右投右打"
+  },
+  "ind/1998039.html": {
+    "birth_date": "1972-08-06",
     "birth_year": 1972,
     "hand": "右投右打"
   },
@@ -12353,6 +13823,11 @@
     "birth_date": "1976-09-01",
     "birth_year": 1976,
     "hand": "左投左打"
+  },
+  "ind/1998054.html": {
+    "birth_date": "1967-11-04",
+    "birth_year": 1967,
+    "hand": "右投右打"
   },
   "ind/1998055.html": {
     "birth_date": "1975-08-11",
@@ -12429,6 +13904,11 @@
     "birth_year": 1972,
     "hand": "左投左打"
   },
+  "ind/1998074.html": {
+    "birth_date": "1975-04-23",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/1998077.html": {
     "birth_date": "1970-08-15",
     "birth_year": 1970,
@@ -12469,6 +13949,11 @@
     "birth_year": 1974,
     "hand": "右投左打"
   },
+  "ind/1999005.html": {
+    "birth_date": "1976-07-29",
+    "birth_year": 1976,
+    "hand": "右投右打"
+  },
   "ind/1999008.html": {
     "birth_date": "1977-01-30",
     "birth_year": 1977,
@@ -12489,6 +13974,11 @@
     "birth_year": 1976,
     "hand": "右投右打"
   },
+  "ind/1999013.html": {
+    "birth_date": "1977-07-13",
+    "birth_year": 1977,
+    "hand": "右投右打"
+  },
   "ind/1999014.html": {
     "birth_date": "1974-11-10",
     "birth_year": 1974,
@@ -12497,6 +13987,11 @@
   "ind/1999015.html": {
     "birth_date": "1972-09-21",
     "birth_year": 1972,
+    "hand": "右投右打"
+  },
+  "ind/1999016.html": {
+    "birth_date": "1969-02-27",
+    "birth_year": 1969,
     "hand": "右投右打"
   },
   "ind/1999017.html": {
@@ -12578,6 +14073,11 @@
     "birth_date": "1970-05-07",
     "birth_year": 1970,
     "hand": "右投右打"
+  },
+  "ind/1999043.html": {
+    "birth_date": "1980-05-23",
+    "birth_year": 1980,
+    "hand": "右投左打"
   },
   "ind/1999044.html": {
     "birth_date": "1970-05-14",
@@ -12689,9 +14189,24 @@
     "birth_year": 1976,
     "hand": "右投左打"
   },
+  "ind/1999076.html": {
+    "birth_date": "1971-09-13",
+    "birth_year": 1971,
+    "hand": "左投左打"
+  },
+  "ind/1999077.html": {
+    "birth_date": "1971-06-26",
+    "birth_year": 1971,
+    "hand": "左投左打"
+  },
   "ind/1999078.html": {
     "birth_date": "1965-04-24",
     "birth_year": 1965,
+    "hand": "右投右打"
+  },
+  "ind/1999079.html": {
+    "birth_date": "1974-07-15",
+    "birth_year": 1974,
     "hand": "右投右打"
   },
   "ind/1999080.html": {
@@ -12749,6 +14264,11 @@
     "birth_year": 1972,
     "hand": "右投右打"
   },
+  "ind/1999093.html": {
+    "birth_date": "1975-06-13",
+    "birth_year": 1975,
+    "hand": "左投左打"
+  },
   "ind/1999094.html": {
     "birth_date": "1976-10-04",
     "birth_year": 1976,
@@ -12783,6 +14303,16 @@
     "birth_date": "1973-09-08",
     "birth_year": 1973,
     "hand": "右投右打"
+  },
+  "ind/2000007.html": {
+    "birth_date": "1974-05-14",
+    "birth_year": 1974,
+    "hand": "右投右打"
+  },
+  "ind/2000009.html": {
+    "birth_date": "1972-08-25",
+    "birth_year": 1972,
+    "hand": "左投左打"
   },
   "ind/2000010.html": {
     "birth_date": "1967-10-29",
@@ -12909,6 +14439,11 @@
     "birth_year": 1975,
     "hand": "左投左打"
   },
+  "ind/2000041.html": {
+    "birth_date": "1975-07-07",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/2000042.html": {
     "birth_date": "1981-11-16",
     "birth_year": 1981,
@@ -12954,6 +14489,11 @@
     "birth_year": 1976,
     "hand": "右投右打"
   },
+  "ind/2000056.html": {
+    "birth_date": "1971-11-09",
+    "birth_year": 1971,
+    "hand": "右投左打"
+  },
   "ind/2000057.html": {
     "birth_date": "1977-05-17",
     "birth_year": 1977,
@@ -12968,6 +14508,11 @@
     "birth_date": "1977-10-25",
     "birth_year": 1977,
     "hand": "右投右打"
+  },
+  "ind/2000062.html": {
+    "birth_date": "1968-09-22",
+    "birth_year": 1968,
+    "hand": "右投両打"
   },
   "ind/2000064.html": {
     "birth_date": "1971-03-12",
@@ -13004,6 +14549,11 @@
     "birth_year": 1968,
     "hand": "左投左打"
   },
+  "ind/2000073.html": {
+    "birth_date": "1975-04-29",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/2000075.html": {
     "birth_date": "1977-08-05",
     "birth_year": 1977,
@@ -13013,6 +14563,11 @@
     "birth_date": "1977-10-04",
     "birth_year": 1977,
     "hand": "右投右打"
+  },
+  "ind/2000077.html": {
+    "birth_date": "1976-07-23",
+    "birth_year": 1976,
+    "hand": "左投左打"
   },
   "ind/2000079.html": {
     "birth_date": "1977-08-30",
@@ -13034,6 +14589,11 @@
     "birth_year": 1973,
     "hand": "右投両打"
   },
+  "ind/2000090.html": {
+    "birth_date": "1971-04-06",
+    "birth_year": 1971,
+    "hand": "右投右打"
+  },
   "ind/2000092.html": {
     "birth_date": "1981-01-31",
     "birth_year": 1981,
@@ -13047,6 +14607,11 @@
   "ind/2000095.html": {
     "birth_date": "1974-05-11",
     "birth_year": 1974,
+    "hand": "右投右打"
+  },
+  "ind/2000096.html": {
+    "birth_date": "1977-05-19",
+    "birth_year": 1977,
     "hand": "右投右打"
   },
   "ind/2000097.html": {
@@ -13104,6 +14669,11 @@
     "birth_year": 1976,
     "hand": "右投左打"
   },
+  "ind/2001003.html": {
+    "birth_date": "1982-06-01",
+    "birth_year": 1982,
+    "hand": "右投右打"
+  },
   "ind/2001004.html": {
     "birth_date": "1979-03-20",
     "birth_year": 1979,
@@ -13119,10 +14689,20 @@
     "birth_year": 1978,
     "hand": "右投右打"
   },
+  "ind/2001007.html": {
+    "birth_date": "1975-10-17",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/2001009.html": {
     "birth_date": "1979-07-13",
     "birth_year": 1979,
     "hand": "右投右打"
+  },
+  "ind/2001010.html": {
+    "birth_date": "1978-08-13",
+    "birth_year": 1978,
+    "hand": "左投左打"
   },
   "ind/2001011.html": {
     "birth_date": "1976-08-27",
@@ -13209,6 +14789,11 @@
     "birth_year": 1981,
     "hand": "右投左打"
   },
+  "ind/2001034.html": {
+    "birth_date": "1978-01-09",
+    "birth_year": 1978,
+    "hand": "右投右打"
+  },
   "ind/2001035.html": {
     "birth_date": "1965-03-12",
     "birth_year": 1965,
@@ -13232,6 +14817,16 @@
   "ind/2001040.html": {
     "birth_date": "1980-05-15",
     "birth_year": 1980,
+    "hand": "右投右打"
+  },
+  "ind/2001041.html": {
+    "birth_date": "1982-09-06",
+    "birth_year": 1982,
+    "hand": "右投右打"
+  },
+  "ind/2001042.html": {
+    "birth_date": "1981-03-04",
+    "birth_year": 1981,
     "hand": "右投右打"
   },
   "ind/2001043.html": {
@@ -13414,6 +15009,11 @@
     "birth_year": 1978,
     "hand": "左投左打"
   },
+  "ind/2001099.html": {
+    "birth_date": "1980-05-08",
+    "birth_year": 1980,
+    "hand": "右投右打"
+  },
   "ind/2001100.html": {
     "birth_date": "1982-01-21",
     "birth_year": 1982,
@@ -13489,6 +15089,11 @@
     "birth_year": 1981,
     "hand": "左投左打"
   },
+  "ind/2002019.html": {
+    "birth_date": "1983-12-29",
+    "birth_year": 1983,
+    "hand": "右投右打"
+  },
   "ind/2002021.html": {
     "birth_date": "1978-10-07",
     "birth_year": 1978,
@@ -13544,6 +15149,11 @@
     "birth_year": 1979,
     "hand": "右投右打"
   },
+  "ind/2002034.html": {
+    "birth_date": "1975-10-03",
+    "birth_year": 1975,
+    "hand": "右投左打"
+  },
   "ind/2002035.html": {
     "birth_date": "1981-06-08",
     "birth_year": 1981,
@@ -13564,10 +15174,20 @@
     "birth_year": 1975,
     "hand": "右投両打"
   },
+  "ind/2002043.html": {
+    "birth_date": "1977-04-27",
+    "birth_year": 1977,
+    "hand": "左投左打"
+  },
   "ind/2002044.html": {
     "birth_date": "1974-09-30",
     "birth_year": 1974,
     "hand": "右投右打"
+  },
+  "ind/2002045.html": {
+    "birth_date": "1975-06-03",
+    "birth_year": 1975,
+    "hand": "左投左打"
   },
   "ind/2002048.html": {
     "birth_date": "1980-03-20",
@@ -13578,6 +15198,11 @@
     "birth_date": "1980-05-06",
     "birth_year": 1980,
     "hand": "右投両打"
+  },
+  "ind/2002051.html": {
+    "birth_date": "1979-06-12",
+    "birth_year": 1979,
+    "hand": "右投右打"
   },
   "ind/2002053.html": {
     "birth_date": "1976-06-08",
@@ -13594,10 +15219,35 @@
     "birth_year": 1975,
     "hand": "右投右打"
   },
+  "ind/2002056.html": {
+    "birth_date": "1979-11-04",
+    "birth_year": 1979,
+    "hand": "右投左打"
+  },
   "ind/2002058.html": {
     "birth_date": "1982-07-31",
     "birth_year": 1982,
     "hand": "右投右打"
+  },
+  "ind/2002059.html": {
+    "birth_date": "1979-05-05",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
+  "ind/2002062.html": {
+    "birth_date": "1977-12-04",
+    "birth_year": 1977,
+    "hand": "右投右打"
+  },
+  "ind/2002063.html": {
+    "birth_date": "1983-09-24",
+    "birth_year": 1983,
+    "hand": "右投両打"
+  },
+  "ind/2002064.html": {
+    "birth_date": "1972-01-29",
+    "birth_year": 1972,
+    "hand": "左投両打"
   },
   "ind/2002066.html": {
     "birth_date": "1983-06-03",
@@ -13634,6 +15284,11 @@
     "birth_year": 1968,
     "hand": "左投左打"
   },
+  "ind/2002077.html": {
+    "birth_date": "1981-07-07",
+    "birth_year": 1981,
+    "hand": "右投左打"
+  },
   "ind/2002079.html": {
     "birth_date": "1980-01-04",
     "birth_year": 1980,
@@ -13659,6 +15314,11 @@
     "birth_year": 1972,
     "hand": "左投左打"
   },
+  "ind/2002087.html": {
+    "birth_date": "1981-12-22",
+    "birth_year": 1981,
+    "hand": "右投右打"
+  },
   "ind/2002088.html": {
     "birth_date": "1976-11-05",
     "birth_year": 1976,
@@ -13667,6 +15327,11 @@
   "ind/2002089.html": {
     "birth_date": "1978-05-10",
     "birth_year": 1978,
+    "hand": "右投右打"
+  },
+  "ind/2002093.html": {
+    "birth_date": "1969-07-08",
+    "birth_year": 1969,
     "hand": "右投右打"
   },
   "ind/2002097.html": {
@@ -13774,6 +15439,11 @@
     "birth_year": 1984,
     "hand": "右投右打"
   },
+  "ind/2003022.html": {
+    "birth_date": "1979-02-27",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
   "ind/2003023.html": {
     "birth_date": "1980-05-17",
     "birth_year": 1980,
@@ -13823,6 +15493,11 @@
     "birth_date": "1984-07-07",
     "birth_year": 1984,
     "hand": "右投左打"
+  },
+  "ind/2003038.html": {
+    "birth_date": "1974-01-20",
+    "birth_year": 1974,
+    "hand": "右投右打"
   },
   "ind/2003039.html": {
     "birth_date": "1978-10-07",
@@ -13894,6 +15569,11 @@
     "birth_year": 1983,
     "hand": "右投右打"
   },
+  "ind/2003061.html": {
+    "birth_date": "1978-09-19",
+    "birth_year": 1978,
+    "hand": "左投左打"
+  },
   "ind/2003063.html": {
     "birth_date": "1984-07-27",
     "birth_year": 1984,
@@ -13903,6 +15583,11 @@
     "birth_date": "1974-01-27",
     "birth_year": 1974,
     "hand": "右投両打"
+  },
+  "ind/2003065.html": {
+    "birth_date": "1972-03-01",
+    "birth_year": 1972,
+    "hand": "右投右打"
   },
   "ind/2003066.html": {
     "birth_date": "1974-01-01",
@@ -13959,6 +15644,11 @@
     "birth_year": 1973,
     "hand": "右投左打"
   },
+  "ind/2003081.html": {
+    "birth_date": "1979-09-14",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
   "ind/2003082.html": {
     "birth_date": "1975-05-31",
     "birth_year": 1975,
@@ -14009,6 +15699,11 @@
     "birth_year": 1972,
     "hand": "右投右打"
   },
+  "ind/2003095.html": {
+    "birth_date": "1973-05-26",
+    "birth_year": 1973,
+    "hand": "右投両打"
+  },
   "ind/2003096.html": {
     "birth_date": "1971-03-04",
     "birth_year": 1971,
@@ -14038,6 +15733,11 @@
     "birth_date": "1976-08-18",
     "birth_year": 1976,
     "hand": "左投左打"
+  },
+  "ind/2004006.html": {
+    "birth_date": "1983-10-10",
+    "birth_year": 1983,
+    "hand": "右投右打"
   },
   "ind/2004008.html": {
     "birth_date": "1969-04-08",
@@ -14074,6 +15774,11 @@
     "birth_year": 1982,
     "hand": "右投右打"
   },
+  "ind/2004019.html": {
+    "birth_date": "1983-12-18",
+    "birth_year": 1983,
+    "hand": "右投両打"
+  },
   "ind/2004020.html": {
     "birth_date": "1982-07-27",
     "birth_year": 1982,
@@ -14109,6 +15814,11 @@
     "birth_year": 1981,
     "hand": "右投左打"
   },
+  "ind/2004028.html": {
+    "birth_date": "1973-05-06",
+    "birth_year": 1973,
+    "hand": "右投右打"
+  },
   "ind/2004029.html": {
     "birth_date": "1976-11-22",
     "birth_year": 1976,
@@ -14139,6 +15849,11 @@
     "birth_year": 1978,
     "hand": "右投右打"
   },
+  "ind/2004038.html": {
+    "birth_date": "1981-12-06",
+    "birth_year": 1981,
+    "hand": "左投左打"
+  },
   "ind/2004039.html": {
     "birth_date": "1978-04-29",
     "birth_year": 1978,
@@ -14158,6 +15873,11 @@
     "birth_date": "1983-05-29",
     "birth_year": 1983,
     "hand": "左投左打"
+  },
+  "ind/2004045.html": {
+    "birth_date": "1975-01-25",
+    "birth_year": 1975,
+    "hand": "右投右打"
   },
   "ind/2004048.html": {
     "birth_date": "1981-10-05",
@@ -14188,6 +15908,11 @@
     "birth_date": "1985-05-10",
     "birth_year": 1985,
     "hand": "右投右打"
+  },
+  "ind/2004057.html": {
+    "birth_date": "1974-07-23",
+    "birth_year": 1974,
+    "hand": "左投左打"
   },
   "ind/2004058.html": {
     "birth_date": "1982-09-13",
@@ -14229,6 +15954,11 @@
     "birth_year": 1976,
     "hand": "右投右打"
   },
+  "ind/2004069.html": {
+    "birth_date": "1969-06-26",
+    "birth_year": 1969,
+    "hand": "右投右打"
+  },
   "ind/2004070.html": {
     "birth_date": "1975-02-08",
     "birth_year": 1975,
@@ -14239,6 +15969,11 @@
     "birth_year": 1981,
     "hand": "右投右打"
   },
+  "ind/2004073.html": {
+    "birth_date": "1974-11-19",
+    "birth_year": 1974,
+    "hand": "右投左打"
+  },
   "ind/2004074.html": {
     "birth_date": "1975-01-17",
     "birth_year": 1975,
@@ -14248,6 +15983,11 @@
     "birth_date": "1976-03-11",
     "birth_year": 1976,
     "hand": "左投左打"
+  },
+  "ind/2004080.html": {
+    "birth_date": "1974-08-15",
+    "birth_year": 1974,
+    "hand": "右投右打"
   },
   "ind/2004081.html": {
     "birth_date": "1981-04-08",
@@ -14269,9 +16009,24 @@
     "birth_year": 1979,
     "hand": "左投左打"
   },
+  "ind/2004085.html": {
+    "birth_date": "1975-03-31",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
+  "ind/2004086.html": {
+    "birth_date": "1974-01-23",
+    "birth_year": 1974,
+    "hand": "左投右打"
+  },
   "ind/2005001.html": {
     "birth_date": "1982-09-06",
     "birth_year": 1982,
+    "hand": "右投右打"
+  },
+  "ind/2005002.html": {
+    "birth_date": "1978-02-01",
+    "birth_year": 1978,
     "hand": "右投右打"
   },
   "ind/2005004.html": {
@@ -14288,6 +16043,11 @@
     "birth_date": "1982-07-05",
     "birth_year": 1982,
     "hand": "右投右打"
+  },
+  "ind/2005007.html": {
+    "birth_date": "1976-01-05",
+    "birth_year": 1976,
+    "hand": "右投左打"
   },
   "ind/2005009.html": {
     "birth_date": "1980-11-08",
@@ -14354,6 +16114,11 @@
     "birth_year": 1985,
     "hand": "右投左打"
   },
+  "ind/2005026.html": {
+    "birth_date": "1975-07-31",
+    "birth_year": 1975,
+    "hand": "右投右打"
+  },
   "ind/2005027.html": {
     "birth_date": "1981-03-30",
     "birth_year": 1981,
@@ -14368,6 +16133,11 @@
     "birth_date": "1973-04-02",
     "birth_year": 1973,
     "hand": "右投右打"
+  },
+  "ind/2005030.html": {
+    "birth_date": "1982-06-11",
+    "birth_year": 1982,
+    "hand": "左投左打"
   },
   "ind/2005031.html": {
     "birth_date": "1980-08-21",
@@ -14499,6 +16269,11 @@
     "birth_year": 1974,
     "hand": "右投右打"
   },
+  "ind/2005070.html": {
+    "birth_date": "1972-10-10",
+    "birth_year": 1972,
+    "hand": "左投左打"
+  },
   "ind/2005072.html": {
     "birth_date": "1976-09-06",
     "birth_year": 1976,
@@ -14524,9 +16299,24 @@
     "birth_year": 1980,
     "hand": "左投左打"
   },
+  "ind/2005077.html": {
+    "birth_date": "1986-06-28",
+    "birth_year": 1986,
+    "hand": "左投左打"
+  },
+  "ind/2005078.html": {
+    "birth_date": "1976-02-03",
+    "birth_year": 1976,
+    "hand": "右投右打"
+  },
   "ind/2005081.html": {
     "birth_date": "1980-10-11",
     "birth_year": 1980,
+    "hand": "右投右打"
+  },
+  "ind/2005082.html": {
+    "birth_date": "1982-04-15",
+    "birth_year": 1982,
     "hand": "右投右打"
   },
   "ind/2005083.html": {
@@ -14542,6 +16332,11 @@
   "ind/2005085.html": {
     "birth_date": "1982-08-16",
     "birth_year": 1982,
+    "hand": "右投右打"
+  },
+  "ind/2005086.html": {
+    "birth_date": "1978-12-05",
+    "birth_year": 1978,
     "hand": "右投右打"
   },
   "ind/2005088.html": {
@@ -14609,6 +16404,16 @@
     "birth_year": 1983,
     "hand": "左投左打"
   },
+  "ind/2006009.html": {
+    "birth_date": "1981-05-01",
+    "birth_year": 1981,
+    "hand": "左投左打"
+  },
+  "ind/2006010.html": {
+    "birth_date": "1987-02-01",
+    "birth_year": 1987,
+    "hand": "右投右打"
+  },
   "ind/2006012.html": {
     "birth_date": "1986-10-31",
     "birth_year": 1986,
@@ -14674,6 +16479,11 @@
     "birth_year": 1976,
     "hand": "右投左打"
   },
+  "ind/2006029.html": {
+    "birth_date": "1976-05-24",
+    "birth_year": 1976,
+    "hand": "右投左打"
+  },
   "ind/2006030.html": {
     "birth_date": "1977-11-17",
     "birth_year": 1977,
@@ -14688,6 +16498,11 @@
     "birth_date": "1976-12-03",
     "birth_year": 1976,
     "hand": "右投右打"
+  },
+  "ind/2006034.html": {
+    "birth_date": "1983-04-30",
+    "birth_year": 1983,
+    "hand": "右投左打"
   },
   "ind/2006036.html": {
     "birth_date": "1987-06-20",
@@ -14747,6 +16562,11 @@
   "ind/2006051.html": {
     "birth_date": "1980-07-27",
     "birth_year": 1980,
+    "hand": "右投右打"
+  },
+  "ind/2006054.html": {
+    "birth_date": "1984-10-19",
+    "birth_year": 1984,
     "hand": "右投右打"
   },
   "ind/2006055.html": {
@@ -14839,6 +16659,11 @@
     "birth_year": 1987,
     "hand": "左投左打"
   },
+  "ind/2006082.html": {
+    "birth_date": "1981-08-11",
+    "birth_year": 1981,
+    "hand": "右投左打"
+  },
   "ind/2006083.html": {
     "birth_date": "1983-11-07",
     "birth_year": 1983,
@@ -14892,6 +16717,11 @@
   "ind/2007003.html": {
     "birth_date": "1984-10-22",
     "birth_year": 1984,
+    "hand": "右投右打"
+  },
+  "ind/2007004.html": {
+    "birth_date": "1971-12-06",
+    "birth_year": 1971,
     "hand": "右投右打"
   },
   "ind/2007005.html": {
@@ -15004,6 +16834,16 @@
     "birth_year": 1975,
     "hand": "右投右打"
   },
+  "ind/2007033.html": {
+    "birth_date": "1979-08-20",
+    "birth_year": 1979,
+    "hand": "左投両打"
+  },
+  "ind/2007035.html": {
+    "birth_date": "1977-05-19",
+    "birth_year": 1977,
+    "hand": "右投右打"
+  },
   "ind/2007038.html": {
     "birth_date": "1985-10-07",
     "birth_year": 1985,
@@ -15017,6 +16857,11 @@
   "ind/2007040.html": {
     "birth_date": "1985-11-26",
     "birth_year": 1985,
+    "hand": "右投右打"
+  },
+  "ind/2007041.html": {
+    "birth_date": "1979-06-26",
+    "birth_year": 1979,
     "hand": "右投右打"
   },
   "ind/2007042.html": {
@@ -15034,6 +16879,11 @@
     "birth_year": 1984,
     "hand": "右投右打"
   },
+  "ind/2007046.html": {
+    "birth_date": "1979-01-21",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
   "ind/2007047.html": {
     "birth_date": "1984-11-22",
     "birth_year": 1984,
@@ -15042,6 +16892,11 @@
   "ind/2007048.html": {
     "birth_date": "1975-06-22",
     "birth_year": 1975,
+    "hand": "右投右打"
+  },
+  "ind/2007050.html": {
+    "birth_date": "1977-10-15",
+    "birth_year": 1977,
     "hand": "右投右打"
   },
   "ind/2007051.html": {
@@ -15139,6 +16994,11 @@
     "birth_year": 1988,
     "hand": "右投右打"
   },
+  "ind/2007080.html": {
+    "birth_date": "1985-08-16",
+    "birth_year": 1985,
+    "hand": "右投右打"
+  },
   "ind/2007081.html": {
     "birth_date": "1977-08-19",
     "birth_year": 1977,
@@ -15154,8 +17014,18 @@
     "birth_year": 1986,
     "hand": "左投左打"
   },
+  "ind/2007084.html": {
+    "birth_date": "1982-03-31",
+    "birth_year": 1982,
+    "hand": "右投右打"
+  },
   "ind/2007085.html": {
     "birth_date": "1983-11-11",
+    "birth_year": 1983,
+    "hand": "左投左打"
+  },
+  "ind/2007087.html": {
+    "birth_date": "1983-06-13",
     "birth_year": 1983,
     "hand": "左投左打"
   },
@@ -15168,6 +17038,16 @@
     "birth_date": "1988-04-06",
     "birth_year": 1988,
     "hand": "左投左打"
+  },
+  "ind/2007090.html": {
+    "birth_date": "1981-10-29",
+    "birth_year": 1981,
+    "hand": "右投右打"
+  },
+  "ind/2007091.html": {
+    "birth_date": "1978-08-15",
+    "birth_year": 1978,
+    "hand": "右投右打"
   },
   "ind/2007092.html": {
     "birth_date": "1981-03-25",
@@ -15193,6 +17073,21 @@
     "birth_date": "1989-08-12",
     "birth_year": 1989,
     "hand": "右投右打"
+  },
+  "ind/2008004.html": {
+    "birth_date": "1977-04-05",
+    "birth_year": 1977,
+    "hand": "右投右打"
+  },
+  "ind/2008005.html": {
+    "birth_date": "1985-08-12",
+    "birth_year": 1985,
+    "hand": "右投右打"
+  },
+  "ind/2008006.html": {
+    "birth_date": "1985-06-22",
+    "birth_year": 1985,
+    "hand": "右投左打"
   },
   "ind/2008008.html": {
     "birth_date": "1989-04-23",
@@ -15224,6 +17119,16 @@
     "birth_year": 1989,
     "hand": "右投右打"
   },
+  "ind/2008014.html": {
+    "birth_date": "1984-12-28",
+    "birth_year": 1984,
+    "hand": "右投右打"
+  },
+  "ind/2008016.html": {
+    "birth_date": "1979-03-12",
+    "birth_year": 1979,
+    "hand": "左投左打"
+  },
   "ind/2008020.html": {
     "birth_date": "1986-03-17",
     "birth_year": 1986,
@@ -15254,6 +17159,11 @@
     "birth_year": 1983,
     "hand": "右投左打"
   },
+  "ind/2008028.html": {
+    "birth_date": "1980-11-19",
+    "birth_year": 1980,
+    "hand": "右投右打"
+  },
   "ind/2008029.html": {
     "birth_date": "1973-05-23",
     "birth_year": 1973,
@@ -15263,6 +17173,16 @@
     "birth_date": "1987-04-19",
     "birth_year": 1987,
     "hand": "左投左打"
+  },
+  "ind/2008032.html": {
+    "birth_date": "1985-06-04",
+    "birth_year": 1985,
+    "hand": "左投左打"
+  },
+  "ind/2008033.html": {
+    "birth_date": "1984-05-05",
+    "birth_year": 1984,
+    "hand": "右投左打"
   },
   "ind/2008034.html": {
     "birth_date": "1989-07-05",
@@ -15313,6 +17233,16 @@
     "birth_date": "1983-05-11",
     "birth_year": 1983,
     "hand": "右投右打"
+  },
+  "ind/2008047.html": {
+    "birth_date": "1983-12-23",
+    "birth_year": 1983,
+    "hand": "右投右打"
+  },
+  "ind/2008048.html": {
+    "birth_date": "1989-08-18",
+    "birth_year": 1989,
+    "hand": "左投左打"
   },
   "ind/2008049.html": {
     "birth_date": "1989-12-05",
@@ -15419,9 +17349,24 @@
     "birth_year": 1985,
     "hand": "右投左打"
   },
+  "ind/2008079.html": {
+    "birth_date": "1978-05-25",
+    "birth_year": 1978,
+    "hand": "右投右打"
+  },
   "ind/2008080.html": {
     "birth_date": "1983-06-28",
     "birth_year": 1983,
+    "hand": "右投右打"
+  },
+  "ind/2008081.html": {
+    "birth_date": "1976-08-12",
+    "birth_year": 1976,
+    "hand": "右投右打"
+  },
+  "ind/2008082.html": {
+    "birth_date": "1972-12-29",
+    "birth_year": 1972,
     "hand": "右投右打"
   },
   "ind/2008083.html": {
@@ -15437,6 +17382,16 @@
   "ind/2008085.html": {
     "birth_date": "1976-03-04",
     "birth_year": 1976,
+    "hand": "右投右打"
+  },
+  "ind/2008086.html": {
+    "birth_date": "1986-11-10",
+    "birth_year": 1986,
+    "hand": "右投左打"
+  },
+  "ind/2008087.html": {
+    "birth_date": "1980-05-08",
+    "birth_year": 1980,
     "hand": "右投右打"
   },
   "ind/2008088.html": {
@@ -15479,6 +17434,11 @@
     "birth_year": 1984,
     "hand": "右投左打"
   },
+  "ind/2008102.html": {
+    "birth_date": "1982-11-04",
+    "birth_year": 1982,
+    "hand": "右投右打"
+  },
   "ind/2008103.html": {
     "birth_date": "1972-11-11",
     "birth_year": 1972,
@@ -15486,6 +17446,11 @@
   },
   "ind/2008104.html": {
     "birth_date": "1979-08-02",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
+  "ind/2008105.html": {
+    "birth_date": "1979-01-03",
     "birth_year": 1979,
     "hand": "右投右打"
   },
@@ -15519,10 +17484,20 @@
     "birth_year": 1984,
     "hand": "右投右打"
   },
+  "ind/2009009.html": {
+    "birth_date": "1986-11-04",
+    "birth_year": 1986,
+    "hand": "左投左打"
+  },
   "ind/2009010.html": {
     "birth_date": "1987-05-24",
     "birth_year": 1987,
     "hand": "右投右打"
+  },
+  "ind/2009011.html": {
+    "birth_date": "1986-04-04",
+    "birth_year": 1986,
+    "hand": "右投左打"
   },
   "ind/2009012.html": {
     "birth_date": "1986-04-18",
@@ -15567,6 +17542,11 @@
   "ind/2009022.html": {
     "birth_date": "1985-11-22",
     "birth_year": 1985,
+    "hand": "右投右打"
+  },
+  "ind/2009023.html": {
+    "birth_date": "1986-05-24",
+    "birth_year": 1986,
     "hand": "右投右打"
   },
   "ind/2009024.html": {
@@ -15618,6 +17598,11 @@
     "birth_date": "1989-11-24",
     "birth_year": 1989,
     "hand": "左投左打"
+  },
+  "ind/2009039.html": {
+    "birth_date": "1985-07-09",
+    "birth_year": 1985,
+    "hand": "右投右打"
   },
   "ind/2009040.html": {
     "birth_date": "1985-01-28",
@@ -15674,6 +17659,11 @@
     "birth_year": 1982,
     "hand": "左投左打"
   },
+  "ind/2009058.html": {
+    "birth_date": "1982-05-07",
+    "birth_year": 1982,
+    "hand": "左投左打"
+  },
   "ind/2009059.html": {
     "birth_date": "1978-01-18",
     "birth_year": 1978,
@@ -15719,6 +17709,11 @@
     "birth_year": 1986,
     "hand": "左投左打"
   },
+  "ind/2009072.html": {
+    "birth_date": "1984-01-23",
+    "birth_year": 1984,
+    "hand": "右投左打"
+  },
   "ind/2009075.html": {
     "birth_date": "1986-12-13",
     "birth_year": 1986,
@@ -15744,6 +17739,11 @@
     "birth_year": 1974,
     "hand": "左投左打"
   },
+  "ind/2009081.html": {
+    "birth_date": "1979-06-07",
+    "birth_year": 1979,
+    "hand": "右投両打"
+  },
   "ind/2009082.html": {
     "birth_date": "1980-06-30",
     "birth_year": 1980,
@@ -15752,6 +17752,11 @@
   "ind/2009083.html": {
     "birth_date": "1979-02-07",
     "birth_year": 1979,
+    "hand": "右投右打"
+  },
+  "ind/2009084.html": {
+    "birth_date": "1981-09-10",
+    "birth_year": 1981,
     "hand": "右投右打"
   },
   "ind/2010002.html": {
@@ -15769,6 +17774,11 @@
     "birth_year": 1987,
     "hand": "右投右打"
   },
+  "ind/2010006.html": {
+    "birth_date": "1981-11-25",
+    "birth_year": 1981,
+    "hand": "右投右打"
+  },
   "ind/2010007.html": {
     "birth_date": "1985-05-09",
     "birth_year": 1985,
@@ -15778,6 +17788,11 @@
     "birth_date": "1991-04-17",
     "birth_year": 1991,
     "hand": "右投右打"
+  },
+  "ind/2010011.html": {
+    "birth_date": "1987-07-20",
+    "birth_year": 1987,
+    "hand": "右投左打"
   },
   "ind/2010012.html": {
     "birth_date": "1987-01-27",
@@ -15869,6 +17884,16 @@
     "birth_year": 1982,
     "hand": "右投右打"
   },
+  "ind/2010034.html": {
+    "birth_date": "1989-05-14",
+    "birth_year": 1989,
+    "hand": "左投左打"
+  },
+  "ind/2010035.html": {
+    "birth_date": "1988-08-26",
+    "birth_year": 1988,
+    "hand": "右投左打"
+  },
   "ind/2010036.html": {
     "birth_date": "1978-01-24",
     "birth_year": 1978,
@@ -15883,6 +17908,11 @@
     "birth_date": "1976-09-27",
     "birth_year": 1976,
     "hand": "右投両打"
+  },
+  "ind/2010040.html": {
+    "birth_date": "1982-12-30",
+    "birth_year": 1982,
+    "hand": "左投右打"
   },
   "ind/2010047.html": {
     "birth_date": "1990-05-18",
@@ -15974,6 +18004,11 @@
     "birth_year": 1983,
     "hand": "右投左打"
   },
+  "ind/2010075.html": {
+    "birth_date": "1978-10-24",
+    "birth_year": 1978,
+    "hand": "右投右打"
+  },
   "ind/2010076.html": {
     "birth_date": "1978-01-06",
     "birth_year": 1978,
@@ -15984,15 +18019,30 @@
     "birth_year": 1989,
     "hand": "右投左打"
   },
+  "ind/2010078.html": {
+    "birth_date": "1983-04-09",
+    "birth_year": 1983,
+    "hand": "右投右打"
+  },
   "ind/2010079.html": {
     "birth_date": "1987-08-17",
     "birth_year": 1987,
     "hand": "右投右打"
   },
+  "ind/2010080.html": {
+    "birth_date": "1988-01-14",
+    "birth_year": 1988,
+    "hand": "左投左打"
+  },
   "ind/2010081.html": {
     "birth_date": "1978-03-27",
     "birth_year": 1978,
     "hand": "右投左打"
+  },
+  "ind/2010082.html": {
+    "birth_date": "1987-07-15",
+    "birth_year": 1987,
+    "hand": "左投左打"
   },
   "ind/2010083.html": {
     "birth_date": "1984-10-13",
@@ -16034,6 +18084,11 @@
     "birth_year": 1987,
     "hand": "右投左打"
   },
+  "ind/2010091.html": {
+    "birth_date": "1987-07-10",
+    "birth_year": 1987,
+    "hand": "右投右打"
+  },
   "ind/2010094.html": {
     "birth_date": "1989-04-11",
     "birth_year": 1989,
@@ -16074,6 +18129,11 @@
     "birth_year": 1987,
     "hand": "右投左打"
   },
+  "ind/2011002.html": {
+    "birth_date": "1989-05-19",
+    "birth_year": 1989,
+    "hand": "右投右打"
+  },
   "ind/2011003.html": {
     "birth_date": "1982-10-30",
     "birth_year": 1982,
@@ -16083,6 +18143,11 @@
     "birth_date": "1989-06-24",
     "birth_year": 1989,
     "hand": "右投左打"
+  },
+  "ind/2011005.html": {
+    "birth_date": "1978-03-05",
+    "birth_year": 1978,
+    "hand": "右投右打"
   },
   "ind/2011006.html": {
     "birth_date": "1993-03-05",
@@ -16102,6 +18167,11 @@
   "ind/2011010.html": {
     "birth_date": "1973-06-30",
     "birth_year": 1973,
+    "hand": "右投右打"
+  },
+  "ind/2011011.html": {
+    "birth_date": "1988-07-21",
+    "birth_year": 1988,
     "hand": "右投右打"
   },
   "ind/2011013.html": {
@@ -16224,6 +18294,11 @@
     "birth_year": 1978,
     "hand": "右投右打"
   },
+  "ind/2011042.html": {
+    "birth_date": "1979-07-24",
+    "birth_year": 1979,
+    "hand": "右投右打"
+  },
   "ind/2011043.html": {
     "birth_date": "1988-09-06",
     "birth_year": 1988,
@@ -16249,6 +18324,16 @@
     "birth_year": 1989,
     "hand": "右投左打"
   },
+  "ind/2011049.html": {
+    "birth_date": "1982-12-14",
+    "birth_year": 1982,
+    "hand": "右投右打"
+  },
+  "ind/2011050.html": {
+    "birth_date": "1983-03-16",
+    "birth_year": 1983,
+    "hand": "右投右打"
+  },
   "ind/2011051.html": {
     "birth_date": "1988-04-03",
     "birth_year": 1988,
@@ -16257,6 +18342,11 @@
   "ind/2011052.html": {
     "birth_date": "1987-04-05",
     "birth_year": 1987,
+    "hand": "右投右打"
+  },
+  "ind/2011053.html": {
+    "birth_date": "1982-10-22",
+    "birth_year": 1982,
     "hand": "右投右打"
   },
   "ind/2011054.html": {
@@ -16309,10 +18399,20 @@
     "birth_year": 1988,
     "hand": "右投左打"
   },
+  "ind/2011072.html": {
+    "birth_date": "1989-04-18",
+    "birth_year": 1989,
+    "hand": "右投右打"
+  },
   "ind/2011073.html": {
     "birth_date": "1984-11-10",
     "birth_year": 1984,
     "hand": "右投右打"
+  },
+  "ind/2011075.html": {
+    "birth_date": "1988-12-23",
+    "birth_year": 1988,
+    "hand": "右投左打"
   },
   "ind/2011076.html": {
     "birth_date": "1991-06-17",
@@ -16384,6 +18484,11 @@
     "birth_year": 1988,
     "hand": "左投左打"
   },
+  "ind/2011092.html": {
+    "birth_date": "1987-12-20",
+    "birth_year": 1987,
+    "hand": "右投右打"
+  },
   "ind/2012002.html": {
     "birth_date": "1985-06-01",
     "birth_year": 1985,
@@ -16397,6 +18502,26 @@
   "ind/2012006.html": {
     "birth_date": "1976-01-23",
     "birth_year": 1976,
+    "hand": "右投右打"
+  },
+  "ind/2012008.html": {
+    "birth_date": "1982-09-16",
+    "birth_year": 1982,
+    "hand": "左投左打"
+  },
+  "ind/2012009.html": {
+    "birth_date": "1983-06-07",
+    "birth_year": 1983,
+    "hand": "右投右打"
+  },
+  "ind/2012010.html": {
+    "birth_date": "1984-08-21",
+    "birth_year": 1984,
+    "hand": "右投左打"
+  },
+  "ind/2012011.html": {
+    "birth_date": "1982-07-14",
+    "birth_year": 1982,
     "hand": "右投右打"
   },
   "ind/2012012.html": {
@@ -16422,6 +18547,11 @@
   "ind/2012016.html": {
     "birth_date": "1984-05-10",
     "birth_year": 1984,
+    "hand": "右投右打"
+  },
+  "ind/2012017.html": {
+    "birth_date": "1980-05-18",
+    "birth_year": 1980,
     "hand": "右投右打"
   },
   "ind/2012018.html": {
@@ -16469,15 +18599,35 @@
     "birth_year": 1989,
     "hand": "右投左打"
   },
+  "ind/2012034.html": {
+    "birth_date": "1989-12-13",
+    "birth_year": 1989,
+    "hand": "右投右打"
+  },
+  "ind/2012035.html": {
+    "birth_date": "1992-11-01",
+    "birth_year": 1992,
+    "hand": "右投右打"
+  },
   "ind/2012036.html": {
     "birth_date": "1991-01-11",
     "birth_year": 1991,
     "hand": "右投右打"
   },
+  "ind/2012037.html": {
+    "birth_date": "1993-05-07",
+    "birth_year": 1993,
+    "hand": "右投左打"
+  },
   "ind/2012038.html": {
     "birth_date": "1989-10-25",
     "birth_year": 1989,
     "hand": "右投右打"
+  },
+  "ind/2012040.html": {
+    "birth_date": "1985-10-09",
+    "birth_year": 1985,
+    "hand": "左投左打"
   },
   "ind/2012041.html": {
     "birth_date": "1989-09-07",
@@ -16514,6 +18664,11 @@
     "birth_year": 1990,
     "hand": "右投右打"
   },
+  "ind/2012049.html": {
+    "birth_date": "1986-11-29",
+    "birth_year": 1986,
+    "hand": "右投右打"
+  },
   "ind/2012050.html": {
     "birth_date": "1992-04-17",
     "birth_year": 1992,
@@ -16534,10 +18689,20 @@
     "birth_year": 1993,
     "hand": "左投左打"
   },
+  "ind/2012054.html": {
+    "birth_date": "1986-11-14",
+    "birth_year": 1986,
+    "hand": "右投右打"
+  },
   "ind/2012055.html": {
     "birth_date": "1994-01-18",
     "birth_year": 1994,
     "hand": "右投左打"
+  },
+  "ind/2012056.html": {
+    "birth_date": "1993-05-03",
+    "birth_year": 1993,
+    "hand": "右投右打"
   },
   "ind/2012058.html": {
     "birth_date": "1989-09-05",
@@ -16604,6 +18769,11 @@
     "birth_year": 1993,
     "hand": "右投左打"
   },
+  "ind/2012073.html": {
+    "birth_date": "1991-08-23",
+    "birth_year": 1991,
+    "hand": "左投左打"
+  },
   "ind/2012074.html": {
     "birth_date": "1985-02-04",
     "birth_year": 1985,
@@ -16618,6 +18788,11 @@
     "birth_date": "1992-06-01",
     "birth_year": 1992,
     "hand": "右投左打"
+  },
+  "ind/2012078.html": {
+    "birth_date": "1989-09-17",
+    "birth_year": 1989,
+    "hand": "左投左打"
   },
   "ind/2012079.html": {
     "birth_date": "1992-08-10",
@@ -16687,6 +18862,11 @@
   "ind/2012096.html": {
     "birth_date": "1987-07-22",
     "birth_year": 1987,
+    "hand": "右投右打"
+  },
+  "ind/2012098.html": {
+    "birth_date": "1991-04-23",
+    "birth_year": 1991,
     "hand": "右投右打"
   },
   "ind/2012099.html": {
@@ -16794,10 +18974,20 @@
     "birth_year": 1989,
     "hand": "右投両打"
   },
+  "ind/2013030.html": {
+    "birth_date": "1984-04-14",
+    "birth_year": 1984,
+    "hand": "右投左打"
+  },
   "ind/2013031.html": {
     "birth_date": "1988-09-01",
     "birth_year": 1988,
     "hand": "右投右打"
+  },
+  "ind/2013033.html": {
+    "birth_date": "1987-07-05",
+    "birth_year": 1987,
+    "hand": "左投左打"
   },
   "ind/2013034.html": {
     "birth_date": "1980-12-09",
@@ -16819,9 +19009,19 @@
     "birth_year": 1994,
     "hand": "右投右打"
   },
+  "ind/2013038.html": {
+    "birth_date": "1988-04-23",
+    "birth_year": 1988,
+    "hand": "右投右打"
+  },
   "ind/2013041.html": {
     "birth_date": "1994-04-12",
     "birth_year": 1994,
+    "hand": "右投右打"
+  },
+  "ind/2013044.html": {
+    "birth_date": "1981-07-11",
+    "birth_year": 1981,
     "hand": "右投右打"
   },
   "ind/2013045.html": {
@@ -16884,6 +19084,11 @@
     "birth_year": 1990,
     "hand": "右投右打"
   },
+  "ind/2013063.html": {
+    "birth_date": "1989-03-29",
+    "birth_year": 1989,
+    "hand": "右投左打"
+  },
   "ind/2013065.html": {
     "birth_date": "1987-12-14",
     "birth_year": 1987,
@@ -16917,6 +19122,11 @@
   "ind/2013075.html": {
     "birth_date": "1990-05-06",
     "birth_year": 1990,
+    "hand": "右投左打"
+  },
+  "ind/2013076.html": {
+    "birth_date": "1992-11-16",
+    "birth_year": 1992,
     "hand": "右投左打"
   },
   "ind/2013077.html": {
@@ -16959,6 +19169,11 @@
     "birth_year": 1990,
     "hand": "右投左打"
   },
+  "ind/2013088.html": {
+    "birth_date": "1993-06-07",
+    "birth_year": 1993,
+    "hand": "右投右打"
+  },
   "ind/2013089.html": {
     "birth_date": "1990-10-19",
     "birth_year": 1990,
@@ -16967,6 +19182,11 @@
   "ind/2013090.html": {
     "birth_date": "1974-11-27",
     "birth_year": 1974,
+    "hand": "右投右打"
+  },
+  "ind/2013091.html": {
+    "birth_date": "1992-05-06",
+    "birth_year": 1992,
     "hand": "右投右打"
   },
   "ind/2013092.html": {
@@ -16994,6 +19214,11 @@
     "birth_year": 1986,
     "hand": "右投右打"
   },
+  "ind/2013098.html": {
+    "birth_date": "1980-04-07",
+    "birth_year": 1980,
+    "hand": "右投右打"
+  },
   "ind/2013099.html": {
     "birth_date": "1990-05-12",
     "birth_year": 1990,
@@ -17014,6 +19239,11 @@
     "birth_year": 1990,
     "hand": "左投左打"
   },
+  "ind/2013107.html": {
+    "birth_date": "1992-05-25",
+    "birth_year": 1992,
+    "hand": "右投右打"
+  },
   "ind/2014001.html": {
     "birth_date": "1982-03-30",
     "birth_year": 1982,
@@ -17023,6 +19253,11 @@
     "birth_date": "1989-06-07",
     "birth_year": 1989,
     "hand": "右投右打"
+  },
+  "ind/2014003.html": {
+    "birth_date": "1980-04-08",
+    "birth_year": 1980,
+    "hand": "右投両打"
   },
   "ind/2014004.html": {
     "birth_date": "1983-10-13",
@@ -17139,6 +19374,11 @@
     "birth_year": 1991,
     "hand": "右投右打"
   },
+  "ind/2014038.html": {
+    "birth_date": "1991-03-17",
+    "birth_year": 1991,
+    "hand": "右投右打"
+  },
   "ind/2014039.html": {
     "birth_date": "1994-01-06",
     "birth_year": 1994,
@@ -17158,6 +19398,11 @@
     "birth_date": "1990-10-29",
     "birth_year": 1990,
     "hand": "左投左打"
+  },
+  "ind/2014043.html": {
+    "birth_date": "1987-08-28",
+    "birth_year": 1987,
+    "hand": "右投左打"
   },
   "ind/2014044.html": {
     "birth_date": "1981-12-20",
@@ -17189,6 +19434,11 @@
     "birth_year": 1985,
     "hand": "右投右打"
   },
+  "ind/2014051.html": {
+    "birth_date": "1991-09-06",
+    "birth_year": 1991,
+    "hand": "右投右打"
+  },
   "ind/2014055.html": {
     "birth_date": "1995-05-30",
     "birth_year": 1995,
@@ -17209,6 +19459,11 @@
     "birth_year": 1995,
     "hand": "左投左打"
   },
+  "ind/2014063.html": {
+    "birth_date": "1994-08-19",
+    "birth_year": 1994,
+    "hand": "左投左打"
+  },
   "ind/2014066.html": {
     "birth_date": "1995-09-08",
     "birth_year": 1995,
@@ -17222,6 +19477,11 @@
   "ind/2014068.html": {
     "birth_date": "1985-12-02",
     "birth_year": 1985,
+    "hand": "右投右打"
+  },
+  "ind/2014069.html": {
+    "birth_date": "1976-02-17",
+    "birth_year": 1976,
     "hand": "右投右打"
   },
   "ind/2014070.html": {
@@ -17269,6 +19529,11 @@
     "birth_year": 1986,
     "hand": "右投右打"
   },
+  "ind/2014081.html": {
+    "birth_date": "1991-07-21",
+    "birth_year": 1991,
+    "hand": "右投右打"
+  },
   "ind/2014082.html": {
     "birth_date": "1989-07-03",
     "birth_year": 1989,
@@ -17314,6 +19579,11 @@
     "birth_year": 1989,
     "hand": "右投左打"
   },
+  "ind/2014098.html": {
+    "birth_date": "1988-10-06",
+    "birth_year": 1988,
+    "hand": "左投左打"
+  },
   "ind/2014099.html": {
     "birth_date": "1983-04-25",
     "birth_year": 1983,
@@ -17326,6 +19596,11 @@
   },
   "ind/2014101.html": {
     "birth_date": "1995-04-30",
+    "birth_year": 1995,
+    "hand": "右投右打"
+  },
+  "ind/2014102.html": {
+    "birth_date": "1995-07-20",
     "birth_year": 1995,
     "hand": "右投右打"
   },
@@ -17524,6 +19799,11 @@
     "birth_year": 1995,
     "hand": "左投左打"
   },
+  "ind/2015050.html": {
+    "birth_date": "1984-09-25",
+    "birth_year": 1984,
+    "hand": "左投左打"
+  },
   "ind/2015051.html": {
     "birth_date": "1984-01-30",
     "birth_year": 1984,
@@ -17543,6 +19823,11 @@
     "birth_date": "1992-08-11",
     "birth_year": 1992,
     "hand": "右投右打"
+  },
+  "ind/2015057.html": {
+    "birth_date": "1988-11-26",
+    "birth_year": 1988,
+    "hand": "右投左打"
   },
   "ind/2015058.html": {
     "birth_date": "1992-05-28",
@@ -17619,9 +19904,19 @@
     "birth_year": 1990,
     "hand": "右投右打"
   },
+  "ind/2015082.html": {
+    "birth_date": "1993-01-31",
+    "birth_year": 1993,
+    "hand": "右投左打"
+  },
   "ind/2015083.html": {
     "birth_date": "1997-02-05",
     "birth_year": 1997,
+    "hand": "右投右打"
+  },
+  "ind/2015085.html": {
+    "birth_date": "1984-06-14",
+    "birth_year": 1984,
     "hand": "右投右打"
   },
   "ind/2015086.html": {
@@ -17789,6 +20084,16 @@
     "birth_year": 1993,
     "hand": "右投左打"
   },
+  "ind/2016035.html": {
+    "birth_date": "1987-01-27",
+    "birth_year": 1987,
+    "hand": "右投右打"
+  },
+  "ind/2016036.html": {
+    "birth_date": "1992-03-12",
+    "birth_year": 1992,
+    "hand": "右投左打"
+  },
   "ind/2016037.html": {
     "birth_date": "1987-01-19",
     "birth_year": 1987,
@@ -17798,6 +20103,11 @@
     "birth_date": "1987-10-31",
     "birth_year": 1987,
     "hand": "右投右打"
+  },
+  "ind/2016039.html": {
+    "birth_date": "1985-01-20",
+    "birth_year": 1985,
+    "hand": "左投左打"
   },
   "ind/2016041.html": {
     "birth_date": "1994-01-07",
@@ -17809,10 +20119,20 @@
     "birth_year": 1993,
     "hand": "右投右打"
   },
+  "ind/2016043.html": {
+    "birth_date": "1995-06-09",
+    "birth_year": 1995,
+    "hand": "左投左打"
+  },
   "ind/2016044.html": {
     "birth_date": "1991-12-18",
     "birth_year": 1991,
     "hand": "右投右打"
+  },
+  "ind/2016045.html": {
+    "birth_date": "1994-09-18",
+    "birth_year": 1994,
+    "hand": "左投左打"
   },
   "ind/2016046.html": {
     "birth_date": "1993-04-24",
@@ -17899,6 +20219,11 @@
     "birth_year": 1992,
     "hand": "右投右打"
   },
+  "ind/2016070.html": {
+    "birth_date": "1993-10-19",
+    "birth_year": 1993,
+    "hand": "右投左打"
+  },
   "ind/2016072.html": {
     "birth_date": "1993-11-25",
     "birth_year": 1993,
@@ -17933,6 +20258,11 @@
     "birth_date": "1989-12-03",
     "birth_year": 1989,
     "hand": "右投右打"
+  },
+  "ind/2016081.html": {
+    "birth_date": "1991-03-28",
+    "birth_year": 1991,
+    "hand": "左投左打"
   },
   "ind/2016084.html": {
     "birth_date": "1996-04-14",
@@ -17989,6 +20319,11 @@
     "birth_year": 1983,
     "hand": "右投右打"
   },
+  "ind/2016099.html": {
+    "birth_date": "1985-08-20",
+    "birth_year": 1985,
+    "hand": "右投右打"
+  },
   "ind/2016101.html": {
     "birth_date": "1993-12-01",
     "birth_year": 1993,
@@ -18043,6 +20378,11 @@
     "birth_date": "1997-12-24",
     "birth_year": 1997,
     "hand": "右投左打"
+  },
+  "ind/2016120.html": {
+    "birth_date": "1990-11-14",
+    "birth_year": 1990,
+    "hand": "右投右打"
   },
   "ind/2016122.html": {
     "birth_date": "1993-10-10",
@@ -18114,6 +20454,11 @@
     "birth_year": 1995,
     "hand": "右投左打"
   },
+  "ind/2017017.html": {
+    "birth_date": "1982-07-19",
+    "birth_year": 1982,
+    "hand": "左投左打"
+  },
   "ind/2017019.html": {
     "birth_date": "1992-11-02",
     "birth_year": 1992,
@@ -18138,6 +20483,11 @@
     "birth_date": "1994-08-16",
     "birth_year": 1994,
     "hand": "右投左打"
+  },
+  "ind/2017027.html": {
+    "birth_date": "1997-06-20",
+    "birth_year": 1997,
+    "hand": "右投右打"
   },
   "ind/2017029.html": {
     "birth_date": "1991-12-27",
@@ -18167,6 +20517,11 @@
   "ind/2017034.html": {
     "birth_date": "1998-01-16",
     "birth_year": 1998,
+    "hand": "右投右打"
+  },
+  "ind/2017036.html": {
+    "birth_date": "1994-05-04",
+    "birth_year": 1994,
     "hand": "右投右打"
   },
   "ind/2017037.html": {
@@ -18244,6 +20599,11 @@
     "birth_year": 1988,
     "hand": "右投両打"
   },
+  "ind/2017061.html": {
+    "birth_date": "1993-05-12",
+    "birth_year": 1993,
+    "hand": "右投右打"
+  },
   "ind/2017062.html": {
     "birth_date": "1998-09-21",
     "birth_year": 1998,
@@ -18294,6 +20654,11 @@
     "birth_year": 1994,
     "hand": "右投左打"
   },
+  "ind/2017073.html": {
+    "birth_date": "1996-03-21",
+    "birth_year": 1996,
+    "hand": "右投右打"
+  },
   "ind/2017074.html": {
     "birth_date": "1987-06-16",
     "birth_year": 1987,
@@ -18307,6 +20672,11 @@
   "ind/2017076.html": {
     "birth_date": "1993-06-04",
     "birth_year": 1993,
+    "hand": "右投左打"
+  },
+  "ind/2017077.html": {
+    "birth_date": "1990-06-13",
+    "birth_year": 1990,
     "hand": "右投左打"
   },
   "ind/2017079.html": {
@@ -18323,6 +20693,11 @@
     "birth_date": "1996-07-29",
     "birth_year": 1996,
     "hand": "右投左打"
+  },
+  "ind/2017082.html": {
+    "birth_date": "1997-06-21",
+    "birth_year": 1997,
+    "hand": "左投左打"
   },
   "ind/2017083.html": {
     "birth_date": "1998-05-29",
@@ -18374,6 +20749,11 @@
     "birth_year": 1994,
     "hand": "右投右打"
   },
+  "ind/2017097.html": {
+    "birth_date": "1988-03-13",
+    "birth_year": 1988,
+    "hand": "右投右打"
+  },
   "ind/2017098.html": {
     "birth_date": "1993-02-16",
     "birth_year": 1993,
@@ -18403,6 +20783,11 @@
     "birth_date": "1990-01-17",
     "birth_year": 1990,
     "hand": "左投左打"
+  },
+  "ind/2017106.html": {
+    "birth_date": "1986-10-04",
+    "birth_year": 1986,
+    "hand": "右投右打"
   },
   "ind/2017107.html": {
     "birth_date": "1994-04-22",
@@ -18454,6 +20839,11 @@
     "birth_year": 1992,
     "hand": "右投右打"
   },
+  "ind/2017125.html": {
+    "birth_date": "1994-02-16",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2017127.html": {
     "birth_date": "1997-01-19",
     "birth_year": 1997,
@@ -18488,6 +20878,11 @@
     "birth_date": "1992-08-08",
     "birth_year": 1992,
     "hand": "右投左打"
+  },
+  "ind/2018008.html": {
+    "birth_date": "1993-10-26",
+    "birth_year": 1993,
+    "hand": "右投右打"
   },
   "ind/2018009.html": {
     "birth_date": "1999-05-21",
@@ -18539,6 +20934,11 @@
     "birth_year": 2000,
     "hand": "右投右打"
   },
+  "ind/2018023.html": {
+    "birth_date": "1986-04-28",
+    "birth_year": 1986,
+    "hand": "右投右打"
+  },
   "ind/2018024.html": {
     "birth_date": "1989-08-02",
     "birth_year": 1989,
@@ -18569,6 +20969,11 @@
     "birth_year": 1998,
     "hand": "右投右打"
   },
+  "ind/2018032.html": {
+    "birth_date": "1994-08-07",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2018033.html": {
     "birth_date": "1998-09-11",
     "birth_year": 1998,
@@ -18588,6 +20993,11 @@
     "birth_date": "1995-07-07",
     "birth_year": 1995,
     "hand": "右投左打"
+  },
+  "ind/2018038.html": {
+    "birth_date": "1995-06-27",
+    "birth_year": 1995,
+    "hand": "右投右打"
   },
   "ind/2018039.html": {
     "birth_date": "1994-10-01",
@@ -18654,6 +21064,11 @@
     "birth_year": 1989,
     "hand": "右投右打"
   },
+  "ind/2018062.html": {
+    "birth_date": "1994-09-27",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2018063.html": {
     "birth_date": "1994-03-08",
     "birth_year": 1994,
@@ -18664,6 +21079,11 @@
     "birth_year": 1993,
     "hand": "右投左打"
   },
+  "ind/2018066.html": {
+    "birth_date": "1995-08-29",
+    "birth_year": 1995,
+    "hand": "右投右打"
+  },
   "ind/2018067.html": {
     "birth_date": "1993-08-26",
     "birth_year": 1993,
@@ -18673,6 +21093,11 @@
     "birth_date": "1993-08-18",
     "birth_year": 1993,
     "hand": "右投左打"
+  },
+  "ind/2018070.html": {
+    "birth_date": "1995-09-26",
+    "birth_year": 1995,
+    "hand": "右投右打"
   },
   "ind/2018071.html": {
     "birth_date": "1995-06-29",
@@ -18719,6 +21144,11 @@
     "birth_year": 1984,
     "hand": "右投右打"
   },
+  "ind/2018081.html": {
+    "birth_date": "1999-02-10",
+    "birth_year": 1999,
+    "hand": "右投右打"
+  },
   "ind/2018082.html": {
     "birth_date": "1991-01-18",
     "birth_year": 1991,
@@ -18738,6 +21168,11 @@
     "birth_date": "1995-11-10",
     "birth_year": 1995,
     "hand": "左投左打"
+  },
+  "ind/2018087.html": {
+    "birth_date": "1993-09-13",
+    "birth_year": 1993,
+    "hand": "右投右打"
   },
   "ind/2018088.html": {
     "birth_date": "1996-10-02",
@@ -18793,6 +21228,11 @@
     "birth_date": "1997-05-14",
     "birth_year": 1997,
     "hand": "左投左打"
+  },
+  "ind/2018106.html": {
+    "birth_date": "1993-10-17",
+    "birth_year": 1993,
+    "hand": "右投右打"
   },
   "ind/2018107.html": {
     "birth_date": "1998-08-07",
@@ -18859,6 +21299,11 @@
     "birth_year": 1993,
     "hand": "右投右打"
   },
+  "ind/2019005.html": {
+    "birth_date": "1994-05-09",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2019006.html": {
     "birth_date": "1994-02-26",
     "birth_year": 1994,
@@ -18867,6 +21312,11 @@
   "ind/2019007.html": {
     "birth_date": "2001-02-14",
     "birth_year": 2001,
+    "hand": "右投右打"
+  },
+  "ind/2019008.html": {
+    "birth_date": "1992-05-06",
+    "birth_year": 1992,
     "hand": "右投右打"
   },
   "ind/2019009.html": {
@@ -18892,6 +21342,11 @@
   "ind/2019013.html": {
     "birth_date": "1996-10-14",
     "birth_year": 1996,
+    "hand": "右投右打"
+  },
+  "ind/2019014.html": {
+    "birth_date": "1999-04-28",
+    "birth_year": 1999,
     "hand": "右投右打"
   },
   "ind/2019015.html": {
@@ -18924,9 +21379,19 @@
     "birth_year": 1991,
     "hand": "左投右打"
   },
+  "ind/2019025.html": {
+    "birth_date": "1999-07-02",
+    "birth_year": 1999,
+    "hand": "右投左打"
+  },
   "ind/2019026.html": {
     "birth_date": "2000-04-19",
     "birth_year": 2000,
+    "hand": "右投左打"
+  },
+  "ind/2019027.html": {
+    "birth_date": "1993-10-14",
+    "birth_year": 1993,
     "hand": "右投左打"
   },
   "ind/2019029.html": {
@@ -18936,6 +21401,11 @@
   },
   "ind/2019030.html": {
     "birth_date": "1994-02-03",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
+  "ind/2019031.html": {
+    "birth_date": "1994-01-07",
     "birth_year": 1994,
     "hand": "右投右打"
   },
@@ -18967,6 +21437,11 @@
   "ind/2019039.html": {
     "birth_date": "1990-08-22",
     "birth_year": 1990,
+    "hand": "右投右打"
+  },
+  "ind/2019041.html": {
+    "birth_date": "1992-12-03",
+    "birth_year": 1992,
     "hand": "右投右打"
   },
   "ind/2019042.html": {
@@ -19139,6 +21614,11 @@
     "birth_year": 1996,
     "hand": "左投左打"
   },
+  "ind/2019094.html": {
+    "birth_date": "1990-08-01",
+    "birth_year": 1990,
+    "hand": "右投両打"
+  },
   "ind/2019096.html": {
     "birth_date": "2000-05-06",
     "birth_year": 2000,
@@ -19164,9 +21644,19 @@
     "birth_year": 1989,
     "hand": "右投右打"
   },
+  "ind/2019102.html": {
+    "birth_date": "1996-07-27",
+    "birth_year": 1996,
+    "hand": "左投左打"
+  },
   "ind/2019103.html": {
     "birth_date": "1989-10-08",
     "birth_year": 1989,
+    "hand": "右投右打"
+  },
+  "ind/2019105.html": {
+    "birth_date": "1996-09-22",
+    "birth_year": 1996,
     "hand": "右投右打"
   },
   "ind/2019106.html": {
@@ -19219,6 +21709,11 @@
     "birth_year": 1991,
     "hand": "右投右打"
   },
+  "ind/2020004.html": {
+    "birth_date": "1997-11-03",
+    "birth_year": 1997,
+    "hand": "右投右打"
+  },
   "ind/2020006.html": {
     "birth_date": "1996-09-10",
     "birth_year": 1996,
@@ -19228,6 +21723,11 @@
     "birth_date": "2002-02-07",
     "birth_year": 2002,
     "hand": "右投右打"
+  },
+  "ind/2020009.html": {
+    "birth_date": "1997-06-06",
+    "birth_year": 1997,
+    "hand": "右投左打"
   },
   "ind/2020010.html": {
     "birth_date": "2001-08-25",
@@ -19339,6 +21839,11 @@
     "birth_year": 1997,
     "hand": "右投右打"
   },
+  "ind/2020040.html": {
+    "birth_date": "1993-05-26",
+    "birth_year": 1993,
+    "hand": "右投右打"
+  },
   "ind/2020043.html": {
     "birth_date": "2001-09-26",
     "birth_year": 2001,
@@ -19364,10 +21869,20 @@
     "birth_year": 2001,
     "hand": "右投右打"
   },
+  "ind/2020048.html": {
+    "birth_date": "1999-01-14",
+    "birth_year": 1999,
+    "hand": "左投左打"
+  },
   "ind/2020049.html": {
     "birth_date": "1998-01-27",
     "birth_year": 1998,
     "hand": "右投左打"
+  },
+  "ind/2020051.html": {
+    "birth_date": "1989-06-04",
+    "birth_year": 1989,
+    "hand": "右投右打"
   },
   "ind/2020052.html": {
     "birth_date": "1997-12-11",
@@ -19378,6 +21893,11 @@
     "birth_date": "1995-09-28",
     "birth_year": 1995,
     "hand": "右投左打"
+  },
+  "ind/2020055.html": {
+    "birth_date": "1990-12-03",
+    "birth_year": 1990,
+    "hand": "右投右打"
   },
   "ind/2020056.html": {
     "birth_date": "1997-10-10",
@@ -19414,6 +21934,11 @@
     "birth_year": 1997,
     "hand": "右投右打"
   },
+  "ind/2020064.html": {
+    "birth_date": "2000-04-19",
+    "birth_year": 2000,
+    "hand": "右投左打"
+  },
   "ind/2020065.html": {
     "birth_date": "1997-04-17",
     "birth_year": 1997,
@@ -19449,6 +21974,21 @@
     "birth_year": 1991,
     "hand": "右投右打"
   },
+  "ind/2020077.html": {
+    "birth_date": "1988-01-08",
+    "birth_year": 1988,
+    "hand": "右投右打"
+  },
+  "ind/2020078.html": {
+    "birth_date": "1997-06-03",
+    "birth_year": 1997,
+    "hand": "右投右打"
+  },
+  "ind/2020079.html": {
+    "birth_date": "2001-08-12",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
   "ind/2020081.html": {
     "birth_date": "1991-03-16",
     "birth_year": 1991,
@@ -19469,6 +22009,11 @@
     "birth_year": 1993,
     "hand": "左投左打"
   },
+  "ind/2020085.html": {
+    "birth_date": "1997-06-03",
+    "birth_year": 1997,
+    "hand": "右投右打"
+  },
   "ind/2020086.html": {
     "birth_date": "1999-01-26",
     "birth_year": 1999,
@@ -19484,6 +22029,11 @@
     "birth_year": 1996,
     "hand": "右投右打"
   },
+  "ind/2020089.html": {
+    "birth_date": "1989-12-26",
+    "birth_year": 1989,
+    "hand": "左投左打"
+  },
   "ind/2020090.html": {
     "birth_date": "1999-06-10",
     "birth_year": 1999,
@@ -19498,6 +22048,11 @@
     "birth_date": "1997-12-27",
     "birth_year": 1997,
     "hand": "右投右打"
+  },
+  "ind/2020094.html": {
+    "birth_date": "1992-01-17",
+    "birth_year": 1992,
+    "hand": "左投右打"
   },
   "ind/2020096.html": {
     "birth_date": "2001-06-22",
@@ -19569,6 +22124,11 @@
     "birth_year": 1998,
     "hand": "右投右打"
   },
+  "ind/2021006.html": {
+    "birth_date": "1989-04-07",
+    "birth_year": 1989,
+    "hand": "右投右打"
+  },
   "ind/2021008.html": {
     "birth_date": "2002-10-16",
     "birth_year": 2002,
@@ -19589,6 +22149,11 @@
     "birth_year": 1998,
     "hand": "右投左打"
   },
+  "ind/2021016.html": {
+    "birth_date": "1986-12-05",
+    "birth_year": 1986,
+    "hand": "左投両打"
+  },
   "ind/2021019.html": {
     "birth_date": "1998-08-01",
     "birth_year": 1998,
@@ -19598,6 +22163,11 @@
     "birth_date": "2002-09-17",
     "birth_year": 2002,
     "hand": "右投左打"
+  },
+  "ind/2021021.html": {
+    "birth_date": "2000-07-22",
+    "birth_year": 2000,
+    "hand": "右投右打"
   },
   "ind/2021023.html": {
     "birth_date": "1999-06-18",
@@ -19699,10 +22269,25 @@
     "birth_year": 2001,
     "hand": "右投右打"
   },
+  "ind/2021047.html": {
+    "birth_date": "1992-01-29",
+    "birth_year": 1992,
+    "hand": "右投右打"
+  },
+  "ind/2021049.html": {
+    "birth_date": "2001-06-15",
+    "birth_year": 2001,
+    "hand": "左投左打"
+  },
   "ind/2021050.html": {
     "birth_date": "1998-07-06",
     "birth_year": 1998,
     "hand": "左投左打"
+  },
+  "ind/2021053.html": {
+    "birth_date": "1993-02-17",
+    "birth_year": 1993,
+    "hand": "右投右打"
   },
   "ind/2021054.html": {
     "birth_date": "1998-02-03",
@@ -19738,6 +22323,11 @@
     "birth_date": "1996-07-09",
     "birth_year": 1996,
     "hand": "右投右打"
+  },
+  "ind/2021062.html": {
+    "birth_date": "1993-04-12",
+    "birth_year": 1993,
+    "hand": "左投左打"
   },
   "ind/2021064.html": {
     "birth_date": "1996-06-28",
@@ -19804,6 +22394,16 @@
     "birth_year": 1990,
     "hand": "左投右打"
   },
+  "ind/2021080.html": {
+    "birth_date": "2001-01-31",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
+  "ind/2021081.html": {
+    "birth_date": "1996-05-13",
+    "birth_year": 1996,
+    "hand": "左投左打"
+  },
   "ind/2021082.html": {
     "birth_date": "1998-07-13",
     "birth_year": 1998,
@@ -19824,6 +22424,11 @@
     "birth_year": 1998,
     "hand": "右投右打"
   },
+  "ind/2021092.html": {
+    "birth_date": "1992-04-17",
+    "birth_year": 1992,
+    "hand": "右投右打"
+  },
   "ind/2021093.html": {
     "birth_date": "1998-11-27",
     "birth_year": 1998,
@@ -19833,6 +22438,11 @@
     "birth_date": "1997-01-25",
     "birth_year": 1997,
     "hand": "右投右打"
+  },
+  "ind/2021095.html": {
+    "birth_date": "2002-04-25",
+    "birth_year": 2002,
+    "hand": "右投左打"
   },
   "ind/2021096.html": {
     "birth_date": "1997-08-31",
@@ -19884,6 +22494,11 @@
     "birth_year": 1998,
     "hand": "左投右打"
   },
+  "ind/2022014.html": {
+    "birth_date": "1994-02-03",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2022015.html": {
     "birth_date": "1994-02-23",
     "birth_year": 1994,
@@ -19893,6 +22508,11 @@
     "birth_date": "1999-09-20",
     "birth_year": 1999,
     "hand": "右投右打"
+  },
+  "ind/2022017.html": {
+    "birth_date": "1992-01-08",
+    "birth_year": 1992,
+    "hand": "右投両打"
   },
   "ind/2022019.html": {
     "birth_date": "1999-09-02",
@@ -19979,6 +22599,11 @@
     "birth_year": 1999,
     "hand": "右投右打"
   },
+  "ind/2022042.html": {
+    "birth_date": "1991-05-09",
+    "birth_year": 1991,
+    "hand": "左投左打"
+  },
   "ind/2022043.html": {
     "birth_date": "1999-06-02",
     "birth_year": 1999,
@@ -19988,6 +22613,11 @@
     "birth_date": "1996-12-01",
     "birth_year": 1996,
     "hand": "右投右打"
+  },
+  "ind/2022046.html": {
+    "birth_date": "1989-11-14",
+    "birth_year": 1989,
+    "hand": "右投両打"
   },
   "ind/2022047.html": {
     "birth_date": "1999-11-05",
@@ -20012,6 +22642,11 @@
   "ind/2022059.html": {
     "birth_date": "1992-01-05",
     "birth_year": 1992,
+    "hand": "右投右打"
+  },
+  "ind/2022060.html": {
+    "birth_date": "1997-11-07",
+    "birth_year": 1997,
     "hand": "右投右打"
   },
   "ind/2022062.html": {
@@ -20054,6 +22689,11 @@
     "birth_year": 1997,
     "hand": "右投右打"
   },
+  "ind/2022070.html": {
+    "birth_date": "1998-06-11",
+    "birth_year": 1998,
+    "hand": "右投右打"
+  },
   "ind/2022071.html": {
     "birth_date": "1999-04-22",
     "birth_year": 1999,
@@ -20069,6 +22709,11 @@
     "birth_year": 2000,
     "hand": "右投右打"
   },
+  "ind/2022075.html": {
+    "birth_date": "1998-05-28",
+    "birth_year": 1998,
+    "hand": "右投右打"
+  },
   "ind/2022076.html": {
     "birth_date": "1999-06-21",
     "birth_year": 1999,
@@ -20079,10 +22724,25 @@
     "birth_year": 1996,
     "hand": "左投左打"
   },
+  "ind/2022079.html": {
+    "birth_date": "1996-12-12",
+    "birth_year": 1996,
+    "hand": "右投右打"
+  },
+  "ind/2022080.html": {
+    "birth_date": "1999-10-11",
+    "birth_year": 1999,
+    "hand": "右投右打"
+  },
   "ind/2022081.html": {
     "birth_date": "1992-04-09",
     "birth_year": 1992,
     "hand": "左投左打"
+  },
+  "ind/2022082.html": {
+    "birth_date": "1997-05-21",
+    "birth_year": 1997,
+    "hand": "右投右打"
   },
   "ind/2022083.html": {
     "birth_date": "1996-05-27",
@@ -20122,6 +22782,11 @@
   "ind/2022091.html": {
     "birth_date": "1992-05-17",
     "birth_year": 1992,
+    "hand": "右投右打"
+  },
+  "ind/2022092.html": {
+    "birth_date": "1990-01-04",
+    "birth_year": 1990,
     "hand": "右投右打"
   },
   "ind/2022093.html": {
@@ -20174,6 +22839,11 @@
     "birth_year": 2002,
     "hand": "右投右打"
   },
+  "ind/2022109.html": {
+    "birth_date": "2002-09-06",
+    "birth_year": 2002,
+    "hand": "左投左打"
+  },
   "ind/2022114.html": {
     "birth_date": "1997-01-12",
     "birth_year": 1997,
@@ -20189,15 +22859,30 @@
     "birth_year": 1994,
     "hand": "右投右打"
   },
+  "ind/2022117.html": {
+    "birth_date": "1998-06-19",
+    "birth_year": 1998,
+    "hand": "右投左打"
+  },
   "ind/2022119.html": {
     "birth_date": "2000-07-30",
     "birth_year": 2000,
+    "hand": "右投右打"
+  },
+  "ind/2022121.html": {
+    "birth_date": "2003-05-21",
+    "birth_year": 2003,
     "hand": "右投右打"
   },
   "ind/2022123.html": {
     "birth_date": "1999-04-10",
     "birth_year": 1999,
     "hand": "右投右打"
+  },
+  "ind/2022124.html": {
+    "birth_date": "1995-05-29",
+    "birth_year": 1995,
+    "hand": "左投左打"
   },
   "ind/2022125.html": {
     "birth_date": "1994-04-25",
@@ -20209,10 +22894,20 @@
     "birth_year": 2003,
     "hand": "左投左打"
   },
+  "ind/2022128.html": {
+    "birth_date": "1999-08-09",
+    "birth_year": 1999,
+    "hand": "左投左打"
+  },
   "ind/2022130.html": {
     "birth_date": "2004-03-27",
     "birth_year": 2004,
     "hand": "右投右打"
+  },
+  "ind/2022132.html": {
+    "birth_date": "1992-09-11",
+    "birth_year": 1992,
+    "hand": "左投左打"
   },
   "ind/2023001.html": {
     "birth_date": "2002-07-16",
@@ -20253,6 +22948,11 @@
     "birth_date": "1991-03-26",
     "birth_year": 1991,
     "hand": "右投右打"
+  },
+  "ind/2023018.html": {
+    "birth_date": "2003-08-25",
+    "birth_year": 2003,
+    "hand": "左投左打"
   },
   "ind/2023020.html": {
     "birth_date": "2001-02-15",
@@ -20319,6 +23019,11 @@
     "birth_year": 2000,
     "hand": "右投右打"
   },
+  "ind/2023042.html": {
+    "birth_date": "2000-11-19",
+    "birth_year": 2000,
+    "hand": "右投左打"
+  },
   "ind/2023043.html": {
     "birth_date": "2002-04-24",
     "birth_year": 2002,
@@ -20337,6 +23042,11 @@
   "ind/2023046.html": {
     "birth_date": "2000-08-29",
     "birth_year": 2000,
+    "hand": "右投右打"
+  },
+  "ind/2023047.html": {
+    "birth_date": "1993-09-17",
+    "birth_year": 1993,
     "hand": "右投右打"
   },
   "ind/2023049.html": {
@@ -20379,6 +23089,11 @@
     "birth_year": 1995,
     "hand": "左投左打"
   },
+  "ind/2023058.html": {
+    "birth_date": "2003-09-08",
+    "birth_year": 2003,
+    "hand": "左投左打"
+  },
   "ind/2023061.html": {
     "birth_date": "2001-01-24",
     "birth_year": 2001,
@@ -20414,6 +23129,11 @@
     "birth_year": 1996,
     "hand": "左投左打"
   },
+  "ind/2023069.html": {
+    "birth_date": "2001-01-18",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
   "ind/2023074.html": {
     "birth_date": "2000-07-19",
     "birth_year": 2000,
@@ -20427,6 +23147,11 @@
   "ind/2023076.html": {
     "birth_date": "2003-01-15",
     "birth_year": 2003,
+    "hand": "右投右打"
+  },
+  "ind/2023078.html": {
+    "birth_date": "1998-07-10",
+    "birth_year": 1998,
     "hand": "右投右打"
   },
   "ind/2023079.html": {
@@ -20448,6 +23173,11 @@
     "birth_date": "1991-12-07",
     "birth_year": 1991,
     "hand": "左投左打"
+  },
+  "ind/2023083.html": {
+    "birth_date": "2000-06-13",
+    "birth_year": 2000,
+    "hand": "右投左打"
   },
   "ind/2023084.html": {
     "birth_date": "1998-08-13",
@@ -20474,6 +23204,11 @@
     "birth_year": 2000,
     "hand": "右投右打"
   },
+  "ind/2023090.html": {
+    "birth_date": "1994-03-15",
+    "birth_year": 1994,
+    "hand": "右投右打"
+  },
   "ind/2023091.html": {
     "birth_date": "1998-01-19",
     "birth_year": 1998,
@@ -20493,6 +23228,16 @@
     "birth_date": "1998-08-22",
     "birth_year": 1998,
     "hand": "右投左打"
+  },
+  "ind/2023096.html": {
+    "birth_date": "2004-07-01",
+    "birth_year": 2004,
+    "hand": "右投左打"
+  },
+  "ind/2023097.html": {
+    "birth_date": "2000-12-18",
+    "birth_year": 2000,
+    "hand": "右投右打"
   },
   "ind/2023099.html": {
     "birth_date": "2004-07-10",
@@ -20522,6 +23267,11 @@
   "ind/2023105.html": {
     "birth_date": "1994-12-10",
     "birth_year": 1994,
+    "hand": "右投右打"
+  },
+  "ind/2023106.html": {
+    "birth_date": "1995-07-13",
+    "birth_year": 1995,
     "hand": "右投右打"
   },
   "ind/2023107.html": {
@@ -20559,10 +23309,20 @@
     "birth_year": 1999,
     "hand": "右投右打"
   },
+  "ind/2024012.html": {
+    "birth_date": "2001-09-18",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
   "ind/2024013.html": {
     "birth_date": "2001-07-26",
     "birth_year": 2001,
     "hand": "左投左打"
+  },
+  "ind/2024016.html": {
+    "birth_date": "1994-09-29",
+    "birth_year": 1994,
+    "hand": "右投右打"
   },
   "ind/2024017.html": {
     "birth_date": "1994-08-30",
@@ -20574,9 +23334,29 @@
     "birth_year": 2001,
     "hand": "右投左打"
   },
+  "ind/2024023.html": {
+    "birth_date": "2002-10-21",
+    "birth_year": 2002,
+    "hand": "右投右打"
+  },
+  "ind/2024026.html": {
+    "birth_date": "2003-02-24",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
   "ind/2024027.html": {
     "birth_date": "2000-11-28",
     "birth_year": 2000,
+    "hand": "右投右打"
+  },
+  "ind/2024031.html": {
+    "birth_date": "1990-05-26",
+    "birth_year": 1990,
+    "hand": "左投左打"
+  },
+  "ind/2024032.html": {
+    "birth_date": "1999-06-06",
+    "birth_year": 1999,
     "hand": "右投右打"
   },
   "ind/2024034.html": {
@@ -20704,6 +23484,11 @@
     "birth_year": 2005,
     "hand": "左投左打"
   },
+  "ind/2024079.html": {
+    "birth_date": "1999-09-02",
+    "birth_year": 1999,
+    "hand": "左投右打"
+  },
   "ind/2024080.html": {
     "birth_date": "2000-06-04",
     "birth_year": 2000,
@@ -20724,14 +23509,34 @@
     "birth_year": 1998,
     "hand": "右投右打"
   },
+  "ind/2024085.html": {
+    "birth_date": "2001-04-07",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
+  "ind/2024089.html": {
+    "birth_date": "1999-08-13",
+    "birth_year": 1999,
+    "hand": "右投左打"
+  },
   "ind/2024090.html": {
     "birth_date": "1996-08-17",
     "birth_year": 1996,
     "hand": "左投左打"
   },
+  "ind/2024091.html": {
+    "birth_date": "2001-11-15",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
   "ind/2024092.html": {
     "birth_date": "2001-07-21",
     "birth_year": 2001,
+    "hand": "左投左打"
+  },
+  "ind/2024094.html": {
+    "birth_date": "2003-12-25",
+    "birth_year": 2003,
     "hand": "左投左打"
   },
   "ind/2024096.html": {
@@ -20743,6 +23548,11 @@
     "birth_date": "2003-06-28",
     "birth_year": 2003,
     "hand": "左投左打"
+  },
+  "ind/2024098.html": {
+    "birth_date": "1990-06-30",
+    "birth_year": 1990,
+    "hand": "右投右打"
   },
   "ind/2024104.html": {
     "birth_date": "2004-06-06",
@@ -20767,6 +23577,11 @@
   "ind/2024110.html": {
     "birth_date": "1999-04-14",
     "birth_year": 1999,
+    "hand": "右投右打"
+  },
+  "ind/2024112.html": {
+    "birth_date": "1997-02-22",
+    "birth_year": 1997,
     "hand": "右投右打"
   },
   "ind/2024113.html": {
@@ -20809,6 +23624,11 @@
     "birth_year": 2000,
     "hand": "右投右打"
   },
+  "ind/2025005.html": {
+    "birth_date": "2000-08-13",
+    "birth_year": 2000,
+    "hand": "右投右打"
+  },
   "ind/2025006.html": {
     "birth_date": "2002-10-18",
     "birth_year": 2002,
@@ -20839,10 +23659,20 @@
     "birth_year": 2002,
     "hand": "右投右打"
   },
+  "ind/2025016.html": {
+    "birth_date": "2002-11-01",
+    "birth_year": 2002,
+    "hand": "左投左打"
+  },
   "ind/2025018.html": {
     "birth_date": "2004-08-29",
     "birth_year": 2004,
     "hand": "左投左打"
+  },
+  "ind/2025019.html": {
+    "birth_date": "1996-01-18",
+    "birth_year": 1996,
+    "hand": "右投右打"
   },
   "ind/2025020.html": {
     "birth_date": "1998-03-06",
@@ -20869,6 +23699,16 @@
     "birth_year": 2003,
     "hand": "左投左打"
   },
+  "ind/2025027.html": {
+    "birth_date": "2001-11-21",
+    "birth_year": 2001,
+    "hand": "右投右打"
+  },
+  "ind/2025028.html": {
+    "birth_date": "1995-08-11",
+    "birth_year": 1995,
+    "hand": "右投右打"
+  },
   "ind/2025032.html": {
     "birth_date": "1993-09-06",
     "birth_year": 1993,
@@ -20889,6 +23729,11 @@
     "birth_year": 2002,
     "hand": "左投左打"
   },
+  "ind/2025037.html": {
+    "birth_date": "1998-06-16",
+    "birth_year": 1998,
+    "hand": "左投左打"
+  },
   "ind/2025038.html": {
     "birth_date": "2000-05-22",
     "birth_year": 2000,
@@ -20902,6 +23747,11 @@
   "ind/2025041.html": {
     "birth_date": "1999-07-05",
     "birth_year": 1999,
+    "hand": "右投右打"
+  },
+  "ind/2025045.html": {
+    "birth_date": "2002-06-16",
+    "birth_year": 2002,
     "hand": "右投右打"
   },
   "ind/2025046.html": {
@@ -20918,6 +23768,11 @@
     "birth_date": "1998-01-10",
     "birth_year": 1998,
     "hand": "右投右打"
+  },
+  "ind/2025050.html": {
+    "birth_date": "2003-11-11",
+    "birth_year": 2003,
+    "hand": "左投右打"
   },
   "ind/2025052.html": {
     "birth_date": "1996-07-28",
@@ -20949,6 +23804,11 @@
     "birth_year": 2002,
     "hand": "右投右打"
   },
+  "ind/2025064.html": {
+    "birth_date": "2006-04-06",
+    "birth_year": 2006,
+    "hand": "右投右打"
+  },
   "ind/2025065.html": {
     "birth_date": "2002-08-30",
     "birth_year": 2002,
@@ -20958,6 +23818,11 @@
     "birth_date": "1997-05-03",
     "birth_year": 1997,
     "hand": "右投左打"
+  },
+  "ind/2025067.html": {
+    "birth_date": "2004-02-09",
+    "birth_year": 2004,
+    "hand": "右投右打"
   },
   "ind/2025072.html": {
     "birth_date": "1997-02-11",
@@ -20974,9 +23839,19 @@
     "birth_year": 1994,
     "hand": "右投右打"
   },
+  "ind/2025083.html": {
+    "birth_date": "2004-01-24",
+    "birth_year": 2004,
+    "hand": "右投右打"
+  },
   "ind/2025086.html": {
     "birth_date": "2006-09-20",
     "birth_year": 2006,
+    "hand": "右投右打"
+  },
+  "ind/2025087.html": {
+    "birth_date": "1993-04-27",
+    "birth_year": 1993,
     "hand": "右投右打"
   },
   "ind/2025089.html": {
@@ -20984,9 +23859,19 @@
     "birth_year": 1997,
     "hand": "右投右打"
   },
+  "ind/2025091.html": {
+    "birth_date": "2000-03-18",
+    "birth_year": 2000,
+    "hand": "右投右打"
+  },
   "ind/2025092.html": {
     "birth_date": "2004-05-09",
     "birth_year": 2004,
+    "hand": "右投右打"
+  },
+  "ind/2025093.html": {
+    "birth_date": "1994-07-15",
+    "birth_year": 1994,
     "hand": "右投右打"
   },
   "ind/2025094.html": {
@@ -21019,15 +23904,30 @@
     "birth_year": 1992,
     "hand": "右投右打"
   },
+  "ind/2025105.html": {
+    "birth_date": "2000-12-09",
+    "birth_year": 2000,
+    "hand": "右投左打"
+  },
   "ind/2025107.html": {
     "birth_date": "1997-01-14",
     "birth_year": 1997,
+    "hand": "右投右打"
+  },
+  "ind/2025109.html": {
+    "birth_date": "2000-03-22",
+    "birth_year": 2000,
     "hand": "右投右打"
   },
   "ind/2025110.html": {
     "birth_date": "2000-05-22",
     "birth_year": 2000,
     "hand": "左投左打"
+  },
+  "ind/2025111.html": {
+    "birth_date": "2006-06-25",
+    "birth_year": 2006,
+    "hand": "右投左打"
   },
   "ind/2025114.html": {
     "birth_date": "1997-04-18",
@@ -21059,6 +23959,16 @@
     "birth_year": 1995,
     "hand": "右投右打"
   },
+  "ind/2025126.html": {
+    "birth_date": "1996-03-02",
+    "birth_year": 1996,
+    "hand": "右投右打"
+  },
+  "ind/2026002.html": {
+    "birth_date": "1998-10-07",
+    "birth_year": 1998,
+    "hand": "右投左打"
+  },
   "ind/2026003.html": {
     "birth_date": "1997-05-07",
     "birth_year": 1997,
@@ -21073,6 +23983,16 @@
     "birth_date": "1998-11-24",
     "birth_year": 1998,
     "hand": "右投右打"
+  },
+  "ind/2026014.html": {
+    "birth_date": "2000-06-24",
+    "birth_year": 2000,
+    "hand": "右投右打"
+  },
+  "ind/2026016.html": {
+    "birth_date": "2004-03-31",
+    "birth_year": 2004,
+    "hand": "右投両打"
   },
   "ind/2026017.html": {
     "birth_date": "1993-05-11",
@@ -21103,6 +24023,16 @@
     "birth_date": "1998-10-31",
     "birth_year": 1998,
     "hand": "左投左打"
+  },
+  "ind/2026027.html": {
+    "birth_date": "2003-04-30",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
+  "ind/2026031.html": {
+    "birth_date": "1994-11-28",
+    "birth_year": 1994,
+    "hand": "右投両打"
   },
   "ind/2026033.html": {
     "birth_date": "2003-11-05",
@@ -21139,6 +24069,11 @@
     "birth_year": 1999,
     "hand": "右投左打"
   },
+  "ind/2026045.html": {
+    "birth_date": "2003-11-20",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
   "ind/2026046.html": {
     "birth_date": "1998-05-22",
     "birth_year": 1998,
@@ -21169,6 +24104,16 @@
     "birth_year": 2002,
     "hand": "左投左打"
   },
+  "ind/2026060.html": {
+    "birth_date": "2003-05-02",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
+  "ind/2026063.html": {
+    "birth_date": "2004-03-16",
+    "birth_year": 2004,
+    "hand": "右投右打"
+  },
   "ind/2026064.html": {
     "birth_date": "1999-05-03",
     "birth_year": 1999,
@@ -21198,6 +24143,11 @@
     "birth_date": "2003-10-27",
     "birth_year": 2003,
     "hand": "右投左打"
+  },
+  "ind/2026083.html": {
+    "birth_date": "2003-02-09",
+    "birth_year": 2003,
+    "hand": "左投左打"
   },
   "ind/2026087.html": {
     "birth_date": "1997-05-19",
@@ -21239,6 +24189,11 @@
     "birth_year": 2000,
     "hand": "左投左打"
   },
+  "ind/2026105.html": {
+    "birth_date": "2003-04-14",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
   "ind/2026108.html": {
     "birth_date": "1995-03-07",
     "birth_year": 1995,
@@ -21248,6 +24203,26 @@
     "birth_date": "2002-03-27",
     "birth_year": 2002,
     "hand": "右投右打"
+  },
+  "ind/2026114.html": {
+    "birth_date": "2003-05-27",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
+  "ind/2026115.html": {
+    "birth_date": "1994-09-17",
+    "birth_year": 1994,
+    "hand": "左投左打"
+  },
+  "ind/2026116.html": {
+    "birth_date": "2003-11-01",
+    "birth_year": 2003,
+    "hand": "右投右打"
+  },
+  "ind/2026120.html": {
+    "birth_date": "2001-10-06",
+    "birth_year": 2001,
+    "hand": "右投左打"
   },
   "ind/2026123.html": {
     "birth_date": "1996-09-23",

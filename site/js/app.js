@@ -59,9 +59,14 @@ const FRANCHISE_GROUPS = [
 
 // モーダル管理変数
 let modalTrendChart = null;
+let subBattersByUrl = {};
+let subPitchersByUrl = {};
+let currentModalMainRecords = [];
+let currentModalSubRecords = [];
+let currentModalAllRecords = [];
 let currentModalPlayerRecords = [];
 let currentModalIsBatter = true;
-let currentModalChartType = "pawa"; // "pawa" or "saber"
+let currentModalChartType = "pawa"; // "pawa", "saber", or "cum"
 
 // デバウンス関数
 function debounce(fn, delay = 150) {
@@ -74,6 +79,7 @@ function debounce(fn, delay = 150) {
 
 // パワプロランクバッジ生成
 function getRankBadge(rank, score) {
+  if (score == null || !rank) return `<span style="color:#64748b;">-</span>`;
   const r = rank.toLowerCase();
   return `<span class="pawa-cell"><span class="badge badge-${r}">${rank}</span><span>${score}</span></span>`;
 }
@@ -119,16 +125,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 // データ取得とインデックス構築
 async function loadData() {
   try {
-    const [bRes, pRes, cbRes, cpRes] = await Promise.all([
-      fetch("data/batters.json?v=20270101_1"),
-      fetch("data/pitchers.json?v=20270101_1"),
-      fetch("data/career_batters.json?v=20270101_1"),
-      fetch("data/career_pitchers.json?v=20270101_1")
+    const [bRes, pRes, cbRes, cpRes, subRes] = await Promise.all([
+      fetch("data/batters.json?v=20270101_2"),
+      fetch("data/pitchers.json?v=20270101_2"),
+      fetch("data/career_batters.json?v=20270101_2"),
+      fetch("data/career_pitchers.json?v=20270101_2"),
+      fetch("data/sub_seasons.json?v=20270101_2")
     ]);
     allBatters = await bRes.json();
     allPitchers = await pRes.json();
     allCareerBatters = cbRes.ok ? await cbRes.json() : [];
     allCareerPitchers = cpRes.ok ? await cpRes.json() : [];
+    const subJson = subRes.ok ? await subRes.json() : { bat: {}, pit: {} };
+    subBattersByUrl = subJson.bat || {};
+    subPitchersByUrl = subJson.pit || {};
 
     // 事前インデックス化（検索・モーダル起動をO(1)化）
     allBatters.forEach((b, i) => {
@@ -505,7 +515,11 @@ function getFilteredData(dataList, isBatter = true) {
     if (league !== "all" && item.league !== league) return false;
     if (team !== "all" && item.team !== team) return false;
     if (isBatter && pos !== "all" && item.primary_pos !== pos) return false;
-    if (qual === "qual" && !item.is_qual) return false;
+    if (qual === "mid") {
+      if (isBatter ? ((item.pa || 0) < 150) : ((item.ip || 0) < 30.0)) return false;
+    } else if (qual === "qual" && !item.is_qual) {
+      return false;
+    }
     if (hand !== "all") {
       const h = item.hand || "";
       if (hand === "throw_R") { if (!h.startsWith("右投")) return false; }
@@ -726,7 +740,7 @@ function renderTeamRoster() {
       let html = `<tr class="roster-divider-row"><td colspan="19">▼ 主力スタメン（守備位置順：捕・一・二・三・遊・外・指）</td></tr>`;
       html += starters.map(renderBatterRosterRow).join("");
       if (bench.length > 0) {
-        html += `<tr class="roster-divider-row"><td colspan="19">▼ 準主力・控え野手（打席数順 / 150打席以上）</td></tr>`;
+        html += `<tr class="roster-divider-row"><td colspan="19">▼ 準主力・控え野手（打席数順 / 100打席以上）</td></tr>`;
         html += bench.map(renderBatterRosterRow).join("");
       }
       rbBody.innerHTML = html;
@@ -830,7 +844,7 @@ function renderTeamRoster() {
         html += startersP.map(renderPitcherRosterRow).join("");
       }
       if (relieversP.length > 0) {
-        html += `<tr class="roster-divider-row"><td colspan="23">▼ リリーフ・抑え陣（セーブ・ホールド・登板数順 / 30投球回以上）</td></tr>`;
+        html += `<tr class="roster-divider-row"><td colspan="23">▼ リリーフ・抑え陣（セーブ・ホールド・登板数順 / 20投球回以上）</td></tr>`;
         html += relieversP.map(renderPitcherRosterRow).join("");
       }
       rpBody.innerHTML = html;
@@ -1597,6 +1611,15 @@ function setupPlayerModal() {
   if (tabPawa) tabPawa.addEventListener("click", () => setActiveChartTab("pawa"));
   if (tabSaber) tabSaber.addEventListener("click", () => setActiveChartTab("saber"));
   if (tabCum) tabCum.addEventListener("click", () => setActiveChartTab("cum"));
+
+  const subToggle = document.getElementById("modalShowSubToggle");
+  if (subToggle) {
+    subToggle.addEventListener("change", () => {
+      currentModalPlayerRecords = subToggle.checked ? currentModalAllRecords : currentModalMainRecords;
+      renderModalTrendChart();
+      renderModalCareerTable();
+    });
+  }
 }
 
 function closePlayerModal() {
@@ -1607,22 +1630,51 @@ function closePlayerModal() {
 function openPlayerModal(playerUrl, playerName, isBatter) {
   const urlMap = isBatter ? batterByUrlMap : pitcherByUrlMap;
   const nameMap = isBatter ? batterByNameMap : pitcherByNameMap;
+  const cleanUrl = (playerUrl || "").trim().replace(/^\/+/, "");
 
-  // O(1) インデックスから全年度の記録を抽出
-  let records = [];
-  if (playerUrl && playerUrl !== "null" && playerUrl !== "undefined" && playerUrl !== "") {
-    records = (urlMap.get(playerUrl) || []).slice();
+  // O(1) インデックスから基準到達年度の記録を抽出
+  let mainRecords = [];
+  if (cleanUrl && cleanUrl !== "null" && cleanUrl !== "undefined") {
+    mainRecords = (urlMap.get(cleanUrl) || []).slice();
   }
-  if (records.length === 0) {
-    records = (nameMap.get(playerName) || []).slice();
+  if (mainRecords.length === 0) {
+    mainRecords = (nameMap.get(playerName) || []).slice();
+  }
+  const sortKeyRec = isBatter ? "pa" : "ip";
+  mainRecords.sort((a, b) => (a.year - b.year) || ((b[sortKeyRec] || 0) - (a[sortKeyRec] || 0)));
+
+  // 基準未満年度（100打席/20回未満、および1949年以前）の記録を取得
+  const subSource = isBatter ? subBattersByUrl : subPitchersByUrl;
+  let subRecords = (cleanUrl && subSource[cleanUrl]) ? subSource[cleanUrl].slice() : [];
+  if (subRecords.length === 0 && mainRecords.length > 0 && mainRecords[0].player_url) {
+    const fallbackUrl = mainRecords[0].player_url.trim().replace(/^\/+/, "");
+    subRecords = (subSource[fallbackUrl] || []).slice();
   }
 
-  // 年度順にソート (古い年度 -> 新しい年度)
-  records.sort((a, b) => a.year - b.year);
+  const allRecords = mainRecords.concat(subRecords);
+  allRecords.sort((a, b) => (a.year - b.year) || ((b[sortKeyRec] || 0) - (a[sortKeyRec] || 0)));
 
-  currentModalPlayerRecords = records;
+  currentModalMainRecords = mainRecords;
+  currentModalSubRecords = subRecords;
+  currentModalAllRecords = allRecords;
   currentModalIsBatter = isBatter;
   currentModalChartType = "pawa";
+
+  // 基準未満年度トグル設定（デフォルトON）
+  const subWrap = document.getElementById("modalSubToggleWrap");
+  const subToggle = document.getElementById("modalShowSubToggle");
+  const subLabel = document.getElementById("modalSubToggleLabel");
+  if (subToggle) subToggle.checked = true;
+  if (subWrap && subLabel) {
+    if (subRecords.length > 0) {
+      subWrap.style.display = "inline-flex";
+      const thrLabel = isBatter ? "100打席未満" : "20回未満";
+      subLabel.textContent = `基準未満の年度も表示 (+${subRecords.length}件 / ${thrLabel}・1L含む)`;
+    } else {
+      subWrap.style.display = "none";
+    }
+  }
+  currentModalPlayerRecords = (subToggle && !subToggle.checked) ? mainRecords : allRecords;
 
   // タブボタン状態のリセット
   const tabPawa = document.getElementById("modalChartTabPawa");
@@ -1635,7 +1687,7 @@ function openPlayerModal(playerUrl, playerName, isBatter) {
   // 公式通算レコード取得
   const careerMapUrl = isBatter ? careerBatterByUrlMap : careerPitcherByUrlMap;
   const careerMapName = isBatter ? careerBatterByNameMap : careerPitcherByNameMap;
-  const careerRec = (playerUrl && careerMapUrl.get(playerUrl)) || careerMapName.get(playerName) || null;
+  const careerRec = (cleanUrl && careerMapUrl.get(cleanUrl)) || careerMapName.get(playerName) || null;
 
   // ヘッダー情報の設定
   const nameEl = document.getElementById("modalPlayerName");
@@ -1643,30 +1695,32 @@ function openPlayerModal(playerUrl, playerName, isBatter) {
 
   if (nameEl) nameEl.textContent = playerName;
 
-  if (metaEl && records.length > 0) {
-    const years = records.map(r => r.year);
-    const minYear = Math.min(...years);
-    const maxYear = Math.max(...years);
+  if (metaEl && allRecords.length > 0) {
+    const allYears = [...new Set(allRecords.map(r => r.year))].sort((a, b) => a - b);
+    const mainYearsCount = new Set(mainRecords.map(r => r.year)).size;
+    const minYear = allYears[0];
+    const maxYear = allYears[allYears.length - 1];
 
     const teamList = [];
-    records.forEach(r => {
-      if (!teamList.includes(r.team)) teamList.push(r.team);
+    allRecords.forEach(r => {
+      if (r.team && r.team !== "不明" && !teamList.includes(r.team)) teamList.push(r.team);
     });
     const teamsStr = teamList.join(" → ");
-    const handStr = (careerRec && careerRec.hand) || (records.find(r => r.hand) || {}).hand || "";
-    const bdStr = (careerRec && careerRec.birth_date) || (records.find(r => r.birth_date) || {}).birth_date || "";
+    const handStr = (careerRec && careerRec.hand) || (mainRecords.find(r => r.hand) || {}).hand || "";
+    const bdStr = (careerRec && careerRec.birth_date) || (mainRecords.find(r => r.birth_date) || {}).birth_date || "";
     const bdPart = bdStr ? `🎂 ${formatBirthDateJa(bdStr)} | ` : "";
     const handPart = handStr ? `投打: ${handStr} | ` : "";
+    const thrText = isBatter ? "100打席以上" : "20回以上";
 
     if (isBatter) {
-      const posList = [...new Set(records.map(r => r.primary_pos))].join("/");
-      metaEl.textContent = `${bdPart}${handPart}在籍球団: ${teamsStr} | 主な守備: ${posList} | 集計期間: ${minYear}〜${maxYear}年 (${records.length}シーズン)`;
+      const posList = [...new Set(mainRecords.map(r => r.primary_pos))].join("/");
+      metaEl.textContent = `${bdPart}${handPart}在籍球団: ${teamsStr} | 主な守備: ${posList} | 出場期間: ${minYear}〜${maxYear}年 (実働${allYears.length}年 / ${thrText}${mainYearsCount}回)`;
     } else {
-      metaEl.textContent = `${bdPart}${handPart}在籍球団: ${teamsStr} | 集計期間: ${minYear}〜${maxYear}年 (${records.length}シーズン)`;
+      metaEl.textContent = `${bdPart}${handPart}在籍球団: ${teamsStr} | 出場期間: ${minYear}〜${maxYear}年 (実働${allYears.length}年 / ${thrText}${mainYearsCount}回)`;
     }
   }
 
-  renderModalCareerSummary(careerRec, records, isBatter);
+  renderModalCareerSummary(careerRec, mainRecords, isBatter);
   renderModalTrendChart();
   renderModalCareerTable();
 
@@ -1684,8 +1738,8 @@ function renderModalCareerSummary(careerRec, records, isBatter) {
   }
   el.style.display = "block";
   const noteText = careerRec.is_official_total
-    ? "公式国内通算（150打席/30回未満の年度含む）・加重指標は集計対象年度ベース"
-    : "集計対象年度（150打席/30回以上）の合算値";
+    ? "公式国内通算（100打席/20回未満の年度含む）・加重指標は100打席/20回以上の年度ベース"
+    : "集計対象年度（100打席/20回以上）の合算値";
 
   if (isBatter) {
     const tbBb = careerRec.tb_bb != null ? careerRec.tb_bb : ((careerRec.tb || 0) + (careerRec.bb || 0));
@@ -1722,13 +1776,36 @@ function renderModalCareerSummary(careerRec, records, isBatter) {
   }
 }
 
+function clampChartVal(val, minV, maxV, isSub) {
+  if (val == null) return null;
+  if (!isSub) return val;
+  return Math.max(minV, Math.min(maxV, val));
+}
+
 function renderModalTrendChart() {
   const ctx = document.getElementById("playerTrendCanvas").getContext("2d");
   if (modalTrendChart) {
     modalTrendChart.destroy();
+    modalTrendChart = null;
   }
 
-  const labels = currentModalPlayerRecords.map(r => `${r.year} (${r.team})`);
+  const isCum = currentModalChartType === "cum";
+  let chartRecords = currentModalPlayerRecords.slice();
+  if (!isCum) {
+    chartRecords = chartRecords.filter(r => {
+      if (currentModalIsBatter) {
+        return currentModalChartType === "pawa" ? (r.meet != null) : (r.ops_plus != null);
+      } else {
+        return currentModalChartType === "pawa" ? (r.control != null) : (r.fip_minus != null);
+      }
+    });
+  }
+  if (chartRecords.length === 0) return;
+
+  const labels = chartRecords.map(r => `${r.year}${r.is_sub ? '*' : ''} (${r.team})`);
+  const mkPtBg = (color) => chartRecords.map(r => r.is_sub ? "#0f172a" : color);
+  const mkPtBorder = (color) => chartRecords.map(() => color);
+  const mkPtRadius = (base) => chartRecords.map(r => r.is_sub ? Math.max(3, base - 1) : base);
   let datasets = [];
   let scalesConfig = {};
 
@@ -1737,55 +1814,70 @@ function renderModalTrendChart() {
       datasets = [
         {
           label: "ミート",
-          data: currentModalPlayerRecords.map(r => r.meet),
+          data: chartRecords.map(r => r.meet),
           borderColor: "#38bdf8",
           backgroundColor: "#38bdf8",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "パワー",
-          data: currentModalPlayerRecords.map(r => r.power),
+          data: chartRecords.map(r => r.power),
           borderColor: "#f43f5e",
           backgroundColor: "#f43f5e",
+          pointBackgroundColor: mkPtBg("#f43f5e"),
+          pointBorderColor: mkPtBorder("#f43f5e"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "走力",
-          data: currentModalPlayerRecords.map(r => r.speed),
+          data: chartRecords.map(r => r.speed),
           borderColor: "#22c55e",
           backgroundColor: "#22c55e",
+          pointBackgroundColor: mkPtBg("#22c55e"),
+          pointBorderColor: mkPtBorder("#22c55e"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "守備力 (範囲)",
-          data: currentModalPlayerRecords.map(r => r.defense),
+          data: chartRecords.map(r => r.defense),
           borderColor: "#eab308",
           backgroundColor: "#eab308",
+          pointBackgroundColor: mkPtBg("#eab308"),
+          pointBorderColor: mkPtBorder("#eab308"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "捕球 (エラー回避)",
-          data: currentModalPlayerRecords.map(r => r.fielding || 50),
+          data: chartRecords.map(r => r.fielding != null ? r.fielding : 50),
           borderColor: "#a855f7",
           backgroundColor: "#a855f7",
+          pointBackgroundColor: mkPtBg("#a855f7"),
+          pointBorderColor: mkPtBorder("#a855f7"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         }
       ];
       scalesConfig = {
         y: {
           min: 0,
           max: 100,
-          title: { display: true, text: "査定能力値 (1〜100)", color: "#94a3b8" },
+          title: { display: true, text: "査定能力値 (1〜100 / 中抜き=基準未満参考値)", color: "#94a3b8" },
           grid: { color: "#334155" },
           ticks: { color: "#cbd5e1" }
         }
@@ -1794,35 +1886,44 @@ function renderModalTrendChart() {
       datasets = [
         {
           label: "OPS+ (打撃傑出度)",
-          data: currentModalPlayerRecords.map(r => r.ops_plus),
+          data: chartRecords.map(r => clampChartVal(r.ops_plus, 0, 300, r.is_sub)),
           borderColor: "#f97316",
           backgroundColor: "#f97316",
+          pointBackgroundColor: mkPtBg("#f97316"),
+          pointBorderColor: mkPtBorder("#f97316"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2.5,
-          pointRadius: 5
+          pointRadius: mkPtRadius(5)
         },
         {
           label: "OBP+ (出塁傑出度)",
-          data: currentModalPlayerRecords.map(r => r.obp_plus || 100),
+          data: chartRecords.map(r => clampChartVal(r.obp_plus != null ? r.obp_plus : 100, 0, 300, r.is_sub)),
           borderColor: "#38bdf8",
           backgroundColor: "#38bdf8",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "ISO+ (純長打傑出度)",
-          data: currentModalPlayerRecords.map(r => r.isop_plus || 100),
+          data: chartRecords.map(r => clampChartVal(r.isop_plus != null ? r.isop_plus : 100, 0, 300, r.is_sub)),
           borderColor: "#ec4899",
           backgroundColor: "#ec4899",
+          pointBackgroundColor: mkPtBg("#ec4899"),
+          pointBorderColor: mkPtBorder("#ec4899"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         }
       ];
       scalesConfig = {
         y: {
-          title: { display: true, text: "セイバー指標 (100 = リーグ平均)", color: "#94a3b8" },
+          title: { display: true, text: "セイバー指標 (100=平均 / 中抜き=基準未満・上限300表示)", color: "#94a3b8" },
           grid: { color: "#334155" },
           ticks: { color: "#cbd5e1" }
         }
@@ -1830,28 +1931,34 @@ function renderModalTrendChart() {
     } else {
       let cumH = 0;
       let cumHR = 0;
-      const cumHArr = currentModalPlayerRecords.map(r => (cumH += (r.h || 0)));
-      const cumHRArr = currentModalPlayerRecords.map(r => (cumHR += (r.hr || 0)));
+      const cumHArr = chartRecords.map(r => (cumH += (r.h || 0)));
+      const cumHRArr = chartRecords.map(r => (cumHR += (r.hr || 0)));
       datasets = [
         {
-          label: "累積安打 (対象年度)",
+          label: "累積安打",
           data: cumHArr,
           borderColor: "#38bdf8",
           backgroundColor: "rgba(56, 189, 248, 0.15)",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           fill: true,
           tension: 0.2,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: mkPtRadius(4),
           yAxisID: "y"
         },
         {
-          label: "累積本塁打 (対象年度)",
+          label: "累積本塁打",
           data: cumHRArr,
           borderColor: "#f43f5e",
           backgroundColor: "#f43f5e",
+          pointBackgroundColor: mkPtBg("#f43f5e"),
+          pointBorderColor: mkPtBorder("#f43f5e"),
+          pointBorderWidth: 2,
           tension: 0.2,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: mkPtRadius(4),
           yAxisID: "y1"
         }
       ];
@@ -1882,37 +1989,46 @@ function renderModalTrendChart() {
       datasets = [
         {
           label: "コントロール",
-          data: currentModalPlayerRecords.map(r => r.control),
+          data: chartRecords.map(r => r.control),
           borderColor: "#38bdf8",
           backgroundColor: "#38bdf8",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "球威/キレ",
-          data: currentModalPlayerRecords.map(r => r.stuff),
+          data: chartRecords.map(r => r.stuff),
           borderColor: "#ef4444",
           backgroundColor: "#ef4444",
+          pointBackgroundColor: mkPtBg("#ef4444"),
+          pointBorderColor: mkPtBorder("#ef4444"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         },
         {
           label: "スタミナ",
-          data: currentModalPlayerRecords.map(r => r.stamina),
+          data: chartRecords.map(r => r.stamina),
           borderColor: "#eab308",
           backgroundColor: "#eab308",
+          pointBackgroundColor: mkPtBg("#eab308"),
+          pointBorderColor: mkPtBorder("#eab308"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2,
-          pointRadius: 4
+          pointRadius: mkPtRadius(4)
         }
       ];
       scalesConfig = {
         y: {
           min: 0,
           max: 100,
-          title: { display: true, text: "査定能力値 (1〜100)", color: "#94a3b8" },
+          title: { display: true, text: "査定能力値 (1〜100 / 中抜き=基準未満参考値)", color: "#94a3b8" },
           grid: { color: "#334155" },
           ticks: { color: "#cbd5e1" }
         }
@@ -1921,22 +2037,28 @@ function renderModalTrendChart() {
       datasets = [
         {
           label: "FIP- (時代補正FIP・低いほど優秀)",
-          data: currentModalPlayerRecords.map(r => r.fip_minus),
+          data: chartRecords.map(r => clampChartVal(r.fip_minus, 20, 250, r.is_sub)),
           borderColor: "#ef4444",
           backgroundColor: "#ef4444",
+          pointBackgroundColor: mkPtBg("#ef4444"),
+          pointBorderColor: mkPtBorder("#ef4444"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2.5,
-          pointRadius: 5,
+          pointRadius: mkPtRadius(5),
           yAxisID: "y"
         },
         {
           label: "K-BB% (奪三振四球差率・高いほど優秀)",
-          data: currentModalPlayerRecords.map(r => r.k_bb_pct),
+          data: chartRecords.map(r => r.k_bb_pct),
           borderColor: "#38bdf8",
           backgroundColor: "#38bdf8",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           tension: 0.25,
           borderWidth: 2.5,
-          pointRadius: 5,
+          pointRadius: mkPtRadius(5),
           yAxisID: "y1"
         }
       ];
@@ -1945,7 +2067,7 @@ function renderModalTrendChart() {
           type: "linear",
           display: true,
           position: "left",
-          title: { display: true, text: "FIP- (100 = リーグ平均)", color: "#ef4444" },
+          title: { display: true, text: "FIP- (100=平均 / 中抜き=基準未満・20〜250表示)", color: "#ef4444" },
           grid: { color: "#334155" },
           ticks: { color: "#cbd5e1" }
         },
@@ -1961,28 +2083,34 @@ function renderModalTrendChart() {
     } else {
       let cumW = 0;
       let cumSO = 0;
-      const cumWArr = currentModalPlayerRecords.map(r => (cumW += (r.w || 0)));
-      const cumSOArr = currentModalPlayerRecords.map(r => (cumSO += (r.so || 0)));
+      const cumWArr = chartRecords.map(r => (cumW += (r.w || 0)));
+      const cumSOArr = chartRecords.map(r => (cumSO += (r.so || 0)));
       datasets = [
         {
-          label: "累積勝利 (対象年度)",
+          label: "累積勝利",
           data: cumWArr,
           borderColor: "#f97316",
           backgroundColor: "rgba(249, 115, 22, 0.15)",
+          pointBackgroundColor: mkPtBg("#f97316"),
+          pointBorderColor: mkPtBorder("#f97316"),
+          pointBorderWidth: 2,
           fill: true,
           tension: 0.2,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: mkPtRadius(4),
           yAxisID: "y"
         },
         {
-          label: "累積奪三振 (対象年度)",
+          label: "累積奪三振",
           data: cumSOArr,
           borderColor: "#38bdf8",
           backgroundColor: "#38bdf8",
+          pointBackgroundColor: mkPtBg("#38bdf8"),
+          pointBorderColor: mkPtBorder("#38bdf8"),
+          pointBorderWidth: 2,
           tension: 0.2,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: mkPtRadius(4),
           yAxisID: "y1"
         }
       ];
@@ -2055,6 +2183,8 @@ function renderModalCareerTable() {
         <th>球団</th>
         <th>年齢</th>
         <th>守備</th>
+        <th>試合</th>
+        <th>打席</th>
         <th>OPS+</th>
         <th>OBP+</th>
         <th>ISO+</th>
@@ -2075,22 +2205,35 @@ function renderModalCareerTable() {
     `;
 
     tbody.innerHTML = currentModalPlayerRecords.map(b => {
+      const isSub = !!b.is_sub;
+      const subTag = isSub
+        ? (b.year < 1950 ? `<span class="tag-sub tag-pre">1L</span>` : `<span class="tag-sub tag-below">基準未満</span>`)
+        : "";
       const tbBb = b.tb_bb != null ? b.tb_bb : ((b.tb || 0) + (b.bb || 0));
-      const tbBbColor = tbBb >= 350 ? '#ef4444' : tbBb >= 280 ? '#f472b6' : '#fff';
+      const tbBbColor = isSub ? '#94a3b8' : (tbBb >= 350 ? '#ef4444' : tbBb >= 280 ? '#f472b6' : '#fff');
+      const opsPlusHtml = b.ops_plus != null
+        ? `<strong style="color:${!isSub && b.ops_plus >= 150 ? '#ef4444' : (isSub ? '#94a3b8' : '#fff')};">${b.ops_plus.toFixed(1)}</strong>`
+        : '-';
+      const obpPlusStr = b.obp_plus != null ? b.obp_plus.toFixed(1) : '-';
+      const isopPlusStr = b.isop_plus != null ? b.isop_plus.toFixed(1) : '-';
+      const hasAb = (b.ab || 0) > 0;
+      const hasPa = (b.pa || 0) > 0;
       return `
-      <tr>
-        <td>${b.year}</td>
+      <tr class="${isSub ? 'sub-season-row' : ''}">
+        <td>${b.year}${subTag}</td>
         <td>${b.team}</td>
-        <td>${b.age}</td>
+        <td>${b.age || '-'}</td>
         <td><span class="pos-tag">${b.primary_pos}</span></td>
-        <td><strong style="color:${b.ops_plus >= 150 ? '#ef4444' : '#fff'};">${b.ops_plus.toFixed(1)}</strong></td>
-        <td style="color:#38bdf8;">${(b.obp_plus || 100).toFixed(1)}</td>
-        <td style="color:#f472b6;">${(b.isop_plus || 100).toFixed(1)}</td>
+        <td>${b.g != null ? b.g : '-'}</td>
+        <td>${b.pa != null ? b.pa : '-'}</td>
+        <td>${opsPlusHtml}</td>
+        <td style="color:${isSub ? '#94a3b8' : '#38bdf8'};">${obpPlusStr}</td>
+        <td style="color:${isSub ? '#94a3b8' : '#f472b6'};">${isopPlusStr}</td>
         <td><strong style="color:${tbBbColor}" title="塁打:${b.tb || 0} + 四球:${b.bb || 0}">${tbBb}</strong></td>
-        <td>.${b.avg.toFixed(3)}</td>
-        <td>.${b.obp.toFixed(3)}</td>
-        <td>.${b.slg.toFixed(3)}</td>
-        <td>.${b.ops.toFixed(3)}</td>
+        <td>${hasAb ? b.avg.toFixed(3) : '-'}</td>
+        <td>${hasPa ? b.obp.toFixed(3) : '-'}</td>
+        <td>${hasAb ? b.slg.toFixed(3) : '-'}</td>
+        <td>${hasPa ? b.ops.toFixed(3) : '-'}</td>
         <td>${b.hr}</td>
         <td>${b.rbi}</td>
         <td>${b.sb}</td>
@@ -2109,6 +2252,7 @@ function renderModalCareerTable() {
         <th>年度</th>
         <th>球団</th>
         <th>年齢</th>
+        <th>登板</th>
         <th>FIP-</th>
         <th>K-BB%</th>
         <th>K%+</th>
@@ -2118,6 +2262,7 @@ function renderModalCareerTable() {
         <th>FIP</th>
         <th>勝</th>
         <th>敗</th>
+        <th>S</th>
         <th>回数</th>
         <th>奪三振</th>
         <th>与四球</th>
@@ -2128,21 +2273,37 @@ function renderModalCareerTable() {
     `;
 
     tbody.innerHTML = currentModalPlayerRecords.map(p => {
-      const kbbColor = p.k_bb_pct >= 20 ? '#ef4444' : p.k_bb_pct >= 15 ? '#f472b6' : '#fff';
+      const isSub = !!p.is_sub;
+      const subTag = isSub
+        ? (p.year < 1950 ? `<span class="tag-sub tag-pre">1L</span>` : `<span class="tag-sub tag-below">基準未満</span>`)
+        : "";
+      const fipMinusHtml = p.fip_minus != null
+        ? `<strong style="color:${!isSub && p.fip_minus <= 70 ? '#ef4444' : (isSub ? '#94a3b8' : '#fff')};">${p.fip_minus.toFixed(1)}</strong>`
+        : '-';
+      const kbbHtml = p.k_bb_pct != null
+        ? `<strong style="color:${isSub ? '#94a3b8' : (p.k_bb_pct >= 20 ? '#ef4444' : p.k_bb_pct >= 15 ? '#f472b6' : '#fff')}" title="K-BB実数: ${(p.k_bb != null ? p.k_bb : (p.so - (p.bb || 0)))}">${p.k_bb_pct.toFixed(1)}%</strong>`
+        : '-';
+      const kPlusStr = p.k_pct_plus != null ? p.k_pct_plus.toFixed(1) : '-';
+      const bbMinusStr = p.bb_pct_minus != null ? p.bb_pct_minus.toFixed(1) : '-';
+      const hrMinusStr = p.hr_pct_minus != null ? p.hr_pct_minus.toFixed(1) : '-';
+      const fipStr = p.fip != null ? p.fip.toFixed(2) : '-';
+      const eraStr = (p.ip || 0) > 0 ? p.era.toFixed(2) : '-';
       return `
-      <tr>
-        <td>${p.year}</td>
+      <tr class="${isSub ? 'sub-season-row' : ''}">
+        <td>${p.year}${subTag}</td>
         <td>${p.team}</td>
-        <td>${p.age}</td>
-        <td><strong style="color:${p.fip_minus <= 70 ? '#ef4444' : '#fff'};">${p.fip_minus.toFixed(1)}</strong></td>
-        <td><strong style="color:${kbbColor}" title="K-BB実数: ${(p.k_bb || (p.so - (p.bb || 0)))}">${p.k_bb_pct.toFixed(1)}%</strong></td>
-        <td style="color:#38bdf8;"><strong>${(p.k_pct_plus || 100).toFixed(1)}</strong></td>
-        <td style="color:${(p.bb_pct_minus || 100) <= 70 ? '#4ade80' : '#cbd5e1'};">${(p.bb_pct_minus || 100).toFixed(1)}</td>
-        <td style="color:${(p.hr_pct_minus || 100) <= 70 ? '#4ade80' : '#cbd5e1'};">${(p.hr_pct_minus || 100).toFixed(1)}</td>
-        <td>${p.era.toFixed(2)}</td>
-        <td>${p.fip.toFixed(2)}</td>
+        <td>${p.age || '-'}</td>
+        <td>${p.g != null ? p.g : '-'}</td>
+        <td>${fipMinusHtml}</td>
+        <td>${kbbHtml}</td>
+        <td style="color:${isSub ? '#94a3b8' : '#38bdf8'};"><strong>${kPlusStr}</strong></td>
+        <td style="color:${isSub ? '#94a3b8' : ((p.bb_pct_minus || 100) <= 70 ? '#4ade80' : '#cbd5e1')};">${bbMinusStr}</td>
+        <td style="color:${isSub ? '#94a3b8' : ((p.hr_pct_minus || 100) <= 70 ? '#4ade80' : '#cbd5e1')};">${hrMinusStr}</td>
+        <td>${eraStr}</td>
+        <td>${fipStr}</td>
         <td>${p.w}</td>
         <td>${p.l}</td>
+        <td>${p.sv != null ? p.sv : 0}</td>
         <td>${p.ip.toFixed(1)}</td>
         <td>${p.so}</td>
         <td>${p.bb != null ? p.bb : '-'}</td>
